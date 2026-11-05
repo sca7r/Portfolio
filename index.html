@@ -854,8 +854,26 @@
             <h2 class="sheet-title">Built &amp; shipped</h2>
             <span class="sheet-meta">Builds.index</span>
         </div>
-        <p class="proj-lede">Ten flagship builds, hover for a scan. Eight more in the extension below.</p>
+        <p class="proj-lede">Eleven flagship builds, hover for a scan. Eight more in the extension below.</p>
         <div class="proj-grid">
+            <div class="pcard" data-tag="IMITATION · 0.98">
+                <div class="picon">🤖</div>
+                <div class="pname">Learning Based Manipulation of G1</div>
+                <div class="pdesc">A Unitree G1 with a five-finger Inspire hand learns two cylinder tasks in MuJoCo from phone videos of my own hand: pick-and-place, and standing a lying cylinder upright. 38 clips became 3,857 simulated demonstrations, keeping only replays that succeed. One ACT policy does both tasks from head and wrist cameras with no task label, while an RL balance policy keeps the robot standing. 65% success on 860 random starts; compared with Diffusion Policy on the same 380 starts.</div>
+                <div class="ptags"><span class="ptag">Python</span><span class="ptag">MuJoCo</span><span class="ptag">LeRobot</span><span class="ptag">ACT</span><span class="ptag">Diffusion Policy</span><span class="ptag">PyTorch</span></div>
+                <a href="https://github.com/sca7r/Learning-Based-Manipulation-for-the-Unitree-G1" target="_blank" class="proj-link" aria-label="View Learning Based Manipulation of G1 on GitHub">GitHub ↗</a>
+                <div class="pdemo">
+                    <div class="pdemo-label">▸ Walkthrough &amp; policy runs</div>
+                    <video class="pmedia" src="assets/journey.mp4" poster="assets/journey_thumbnail.jpg" controls preload="none"></video>
+                    <p class="pmedia-cap">Narrated walkthrough, from phone videos to a humanoid.</p>
+                    <img class="pmedia" style="margin-top:.6rem;aspect-ratio:8/3" src="assets/pick_and_place_best.gif" alt="G1 picking up a red cylinder and placing it on a green goal, seen from six cameras" loading="lazy">
+                    <p class="pmedia-cap">ACT policy alone drives the arm and hand: pick-and-place from six views.</p>
+                    <img class="pmedia" style="margin-top:.6rem;aspect-ratio:8/3" src="assets/pick_and_place_6_views.gif" alt="Diffusion Policy on the same pick-and-place task, seen from six cameras" loading="lazy">
+                    <p class="pmedia-cap">Diffusion Policy on the same task.</p>
+                    <video class="pmedia" style="margin-top:.6rem" src="assets/ten_tries.mp4" controls preload="metadata"></video>
+                    <p class="pmedia-cap">Ten tries at once, the successful one solid.</p>
+                </div>
+            </div>
             <div class="pcard" data-tag="TELEOP · 0.98">
                 <div class="picon">🫱</div>
                 <div class="pname">Chhaya - Webcam Humanoid Teleop</div>
