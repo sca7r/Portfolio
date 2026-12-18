@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Chhaya humanoid | Harsh Patil</title>
+    <meta name="description" content="A 54 cm humanoid I designed and 3D-printed. It learned to walk in simulation, then did it for real.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2216%22 fill=%22%23141414%22/><text x=%2250%22 y=%2268%22 font-family=%22Arial,sans-serif%22 font-weight=%22900%22 font-size=%2255%22 fill=%22%23e0632a%22 text-anchor=%22middle%22>H</text></svg>">
+    <meta property="og:title" content="Chhaya humanoid | Harsh Patil">
+    <meta property="og:description" content="A 54 cm humanoid I designed and 3D-printed. It learned to walk in simulation, then did it for real.">
+    <meta property="og:image" content="https://sca7r.github.io/Portfolio/robots/card-chhaya.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../site.css">
+    <script>
+        var saved = localStorage.getItem('theme');
+        document.documentElement.dataset.theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        function toggleTheme() {
+            var d = document.documentElement.dataset;
+            localStorage.setItem('theme', d.theme = d.theme === 'dark' ? 'light' : 'dark');
+        }
+    </script>
+    <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
+    <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "01a2c1a68eeb436b8fc701a3a16f463d"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+    <header class="top">
+        <nav class="page" aria-label="Main">
+            <a class="me" href="../index.html">Harsh Patil</a>
+            <a href="../index.html#robots">Robots</a>
+            <a href="../index.html#experience">Experience</a>
+            <a href="../index.html#projects">Projects</a>
+            <a href="../index.html#contact">Contact</a>
+            <button type="button" onclick="toggleTheme()" aria-label="Switch between light and dark">Light / dark</button>
+        </nav>
+    </header>
+
+    <main class="page">
+        <div class="robot-head">
+            <div>
+                <h1>Chhaya humanoid</h1>
+                <p class="lede">A 54 cm humanoid I designed and 3D-printed. It learned to walk in simulation, then did it for real.</p>
+                <div class="actions"><a class="btn main" href="https://sca7r.github.io/chhaya-humanoid/" target="_blank" rel="noopener">Walk it in your browser</a><a class="btn" href="https://github.com/sca7r/chhaya-humanoid" target="_blank" rel="noopener">GitHub</a></div>
+            </div>
+            <div>
+                <div class="view" data-view="chhaya"><canvas aria-label="3D model of Chhaya humanoid" role="img"></canvas><img src="chhaya.webp" alt=""></div>
+                <p class="cap">Chhaya’s own walking policy, recorded in simulation. Drag to look around.</p>
+            </div>
+        </div>
+        <dl class="facts"><div><dt>Size</dt><dd>54 cm, 2.42 kg</dd></div><div><dt>Joints</dt><dd>20 servos, one network, 50 Hz</dd></div><div><dt>Servo model error</dt><dd>5.5 mrad, on a test rig</dd></div><div><dt>Training</dt><dd>about 10 hours on one RTX 3060</dd></div></dl>
+        <div class="story">
+            <div id="demo"><h2>Walk Chhaya yourself</h2><div><p>Its real walking policy running live in your browser. Tap the floor and it walks there. Give it a push.</p><div class="demo"><img src="chhaya.webp" alt=""><button type="button" class="btn main" data-src="https://sca7r.github.io/chhaya-humanoid/" data-title="Walk Chhaya yourself">Start the demo</button></div><p class="cap">Or <a href="https://sca7r.github.io/chhaya-humanoid/" target="_blank" rel="noopener">open it full screen</a>. It downloads the simulator first, so give it a moment.</p></div></div>
+            <div><h2>The idea</h2><div>
+                <p><em>Chhaya</em> is Hindi for shadow. Tap the floor in the demo and it follows you around.</p>
+                <p>I designed the body around its servos, so they act as the frame, with 34 printed parts between them. A Raspberry Pi 5 and an IMU ride on board, and the parts cost about ₹58,860. Every part passes automatic checks for overlap, clearance and strength whenever a dimension changes.</p></div></div>
+            <div><h2>Learning to walk</h2><div>
+                <p>Up to 1,024 copies practised at once in Isaac Lab. Switching to model-based RL on the Newton backend cut training from several days to about 10 hours on one RTX 3060.</p>
+                <p>Two things made the difference: a mirror-symmetric network, which removed the limp, and letting the arms swing, which halved its falls in testing. Every version is checked in a second simulator before I trust it.</p><figure><img src="../assets/chhaya-skills.gif" alt="Chhaya walking forward, stepping sideways, turning and recovering from pushes" loading="lazy"><figcaption>Walking, sidestepping, turning and recovering from pushes.</figcaption></figure></div></div>
+            <div><h2>Built to survive reality</h2><div>
+                <p>A simulated servo is only useful if it behaves like the real one. I recorded the real servo 48 times on a pendulum rig and fitted the model until it tracked within 5.5 mrad, in both MuJoCo and Isaac Lab. Gear backlash and the firmware’s dead zone are modelled too.</p>
+                <p>It also trained with random changes to voltage, friction and weight. In simulation it still walks 300 g lighter or 150 g heavier than designed.</p><figure><img src="../assets/chhaya-four-views.png" alt="Chhaya mid-stride from four angles" loading="lazy"><figcaption>Mid-stride, from four sides.</figcaption></figure></div></div>
+            <div><h2>Where it stands</h2><div>
+                <p>On real hardware Chhaya stands, walks and withstands gentle pushes. I’m now training it to get up after a fall.</p></div></div>
+        </div>
+        <nav class="next" aria-label="More robots"><a href="../index.html#robots">← All robots</a><a href="adapt.html">Next: ADAPT car →</a></nav>
+    </main>
+    <script>
+        for (const b of document.querySelectorAll('.demo button')) b.onclick = () => {
+            const f = document.createElement('iframe'); f.src = b.dataset.src; f.title = b.dataset.title; f.allow = 'fullscreen'; b.parentElement.replaceChildren(f); f.focus();
+        };
+    </script>
+    <script type="module">
+        import { stage } from '../robots.js';
+        for (const view of document.querySelectorAll('[data-view]')) {
+            try {                                             // without WebGL the still image stays
+                const s = stage(view.querySelector('canvas'), [view.dataset.view], { orbit: true });
+                s.ready.then(() => view.classList.add('live'), console.error);
+                if (matchMedia('(prefers-reduced-motion: reduce)').matches) s.setLoose(false);
+            } catch (e) { console.warn(e); }
+        }
+    </script>
+    <footer class="page">Designed and built by Harsh Patil, Stuttgart, 2026. The robot models are drawn from their own CAD.</footer>
+</body>
+</html>

@@ -1,0 +1,374 @@
+// robots.js -- draws Harsh's robots from their own CAD, at true relative scale, and replays their own motion.
+// Models: robots/<name>.glb (one node per link). robots/motion.json: joint axes + recorded clips.
+// Home page: a posed line-up where everyone looks at the cursor. Let loose, the G1, Chhaya and the ADAPT car chase it
+// (drive.mjs plans the way round everything else). The walks are one averaged stride of each robot's own walking policy.
+// On its own page each robot does its job instead:
+//   g1     a recorded pick-and-place demonstration      arm    pick-and-place poses solved by inverse kinematics
+//   chhaya a lap recorded from its policy               others turn to the cursor here too
+// Units are metres, z is up, and every robot faces +x (towards the viewer).
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
+import { drive, circles, wrap, CAR } from './drive.mjs';
+import { grass } from './grass.js';
+import { ARENA, BLOCKS, FIXED, MOVERS } from './layout.mjs';
+
+const BASE = new URL('robots/', import.meta.url);
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const clamp = THREE.MathUtils.clamp, ease = t => t * t * (3 - 2 * t);
+const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+let motion;
+
+const prop = (geo, color, pos) => {
+  const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color, roughness: 0.75 }));
+  m.position.set(...pos); m.castShadow = m.receiveShadow = true;
+  return m;
+};
+const cyl = (r, h) => new THREE.CylinderGeometry(r, r, h, 40).rotateX(Math.PI / 2);
+
+async function loadRobot(name, solo) {
+  motion ??= fetch(new URL('motion.json', BASE)).then(r => { if (!r.ok) throw new Error('motion.json ' + r.status); return r.json(); });
+  const [{ scene }, { joints, clips }] = await Promise.all([loader.loadAsync(new URL(name + '.glb', BASE).href), motion]);
+  scene.traverse(o => {
+    if (!o.isMesh) return;
+    o.geometry = toCreasedNormals(o.geometry, 0.55);
+    o.material.side = THREE.DoubleSide;                      // some CAD shells are open
+    o.castShadow = o.receiveShadow = true;
+  });
+  const group = new THREE.Group(), q = new THREE.Quaternion(), table = {};
+  group.add(scene);
+  for (const [n, j] of Object.entries(joints[name])) {
+    const node = scene.getObjectByName(THREE.PropertyBinding.sanitizeNodeName(j.body));
+    if (node) table[n] = { node, slide: j.type === 'slide', axis: new THREE.Vector3(...j.axis), p0: node.position.clone(), q0: node.quaternion.clone() };
+  }
+  const set = (n, v) => {
+    const j = table[n];
+    if (!j) return;
+    if (j.slide) j.node.position.copy(j.axis).multiplyScalar(v).applyQuaternion(j.q0).add(j.p0);
+    else j.node.quaternion.copy(j.q0).multiply(q.setFromAxisAngle(j.axis, v));
+  };
+  const robot = { name, group, scene, set, t: 0, tick() {} };
+  if (solo && BEHAVIOUR[name]) BEHAVIOUR[name](robot, clips[name]);
+  else if (clips[name + 'gait']) walker(robot, clips[name + 'gait']);
+  else AIM[name](robot, clips[name]);
+  robot.tick(0, {});
+  return robot;
+}
+
+// Plays a recorded clip and blends its end back into its start, so it loops without a jump.
+function player(robot, clip, root, blend = 2) {
+  const n = clip.q.length, len = (n - 1) * clip.dt, total = len + blend;
+  const qa = new THREE.Quaternion(), qb = new THREE.Quaternion();
+  return time => {
+    const t = time % total, tail = t > len;
+    const f = tail ? ease((t - len) / blend) : t / clip.dt % 1;
+    const a = tail ? n - 1 : Math.min(Math.floor(t / clip.dt), n - 2), b = tail ? 0 : a + 1;
+    clip.joints.forEach((name, k) => robot.set(name, clip.q[a][k] + (clip.q[b][k] - clip.q[a][k]) * f));
+    if (root) {
+      const A = clip.root[a], B = clip.root[b], s = robot.scene;
+      s.position.set(A[0] + (B[0] - A[0]) * f, A[1] + (B[1] - A[1]) * f, A[2] + (B[2] - A[2]) * f);
+      s.quaternion.copy(qa.set(A[4], A[5], A[6], A[3])).slerp(qb.set(B[4], B[5], B[6], B[3]), f);
+    }
+    return { a, b, f, tail };
+  };
+}
+
+// A walking robot. robot.body (from layout.mjs) says where it is and how fast it goes; the stride follows from that.
+function walker(r, g) {
+  const n = g.q.length, qa = new THREE.Quaternion(), qb = new THREE.Quaternion(), level = new THREE.Quaternion(), s = r.scene;
+  let phase = 0, w = 0, look = 0;
+  g.joints.forEach((name, k) => r.set(name, g.stand[k]));
+  s.position.set(0, 0, 0); s.updateMatrixWorld(true);
+  const height = -new THREE.Box3().setFromObject(s, true).min.z;
+  r.tick = (dt, state) => {
+    const b = r.body ?? { v: 0, w: 0 }, stride = Math.max(Math.abs(b.v) / g.speed, Math.min(Math.abs(b.w) * 0.45, 0.5));
+    w += (Math.min(stride, 1) - w) * (1 - Math.exp(-8 * dt));
+    phase = (phase + dt / g.period * Math.max(1, stride)) % 1;              // faster than the recording: quicker steps
+    const at = phase * n, a = Math.floor(at) % n, c = (a + 1) % n, f = at % 1, A = g.root[a], B = g.root[c], mix = k => A[k] + (B[k] - A[k]) * f;
+    g.joints.forEach((name, k) => r.set(name, g.stand[k] + (g.q[a][k] + (g.q[c][k] - g.q[a][k]) * f - g.stand[k]) * w));
+    s.position.set(mix(0) * w, mix(1) * w, height + (mix(2) - height) * w);
+    s.quaternion.copy(qa.set(A[3], A[4], A[5], A[6])).slerp(qb.set(B[3], B[4], B[5], B[6]), f).slerp(level, 1 - w);
+    if (state.point && r.body) {                                            // the G1 also turns its waist to the cursor; Chhaya has none
+      const to = wrap(Math.atan2(state.point.y - b.y, state.point.x - b.x) - b.yaw);
+      look += (clamp(to, -0.9, 0.9) - look) * (1 - Math.exp(-4 * dt));
+      if (r.name === 'g1') r.set('waist_yaw_joint', look);
+    }
+  };
+}
+
+const BEHAVIOUR = {
+  chhaya(r, clip) {
+    const play = player(r, clip, true, 0.12);
+    r.tick = () => play(r.t);
+  },
+
+  g1(r, clip) {
+    // the URDF root is the pelvis; the clip carries its pose, so it drives the whole model
+    const play = player(r, clip, true), [gx, gy] = clip.goal, object = prop(cyl(0.025, 0.15), '#d43d2a', [0, 0, 0]);
+    r.group.add(prop(new THREE.BoxGeometry(0.5, 0.47, 0.03), '#b9bcc2', [0.45, -0.215, 0.71]), object);
+    for (const x of [0.23, 0.67]) for (const y of [-0.42, -0.01]) r.group.add(prop(new THREE.BoxGeometry(0.03, 0.03, 0.695), '#8b8f97', [x, y, 0.3475]));
+    const goal = prop(cyl(0.04, 0.002), '#3aa76d', [gx, gy, 0.7265]); goal.castShadow = false; r.group.add(goal);
+    r.tick = () => {
+      const { a, tail, f } = play(r.t), o = clip.object[tail && f > 0.5 ? 0 : a];
+      object.position.set(o[0], o[1], o[2]); object.quaternion.set(o[4], o[5], o[6], o[3]);
+      object.scale.setScalar(tail ? Math.max(Math.abs(f - 0.5) * 2, 0.001) : 1);      // the cylinder goes back to its start
+    };
+  },
+
+  arm(r, { joints, keys, a, b, grab, drop }) {
+    // the URDF bolts the arm to a 75 cm bench; here it is bolted to the floor
+    const tcp = r.scene.getObjectByName('tcp');
+    r.scene.position.set(-0.05, 0.3, -0.75);
+    const S = 0.04, rest = p => new THREE.Vector3(p[0] - 0.05, p[1] + 0.3, S / 2);
+    const cube = prop(new THREE.BoxGeometry(S, S, S), '#d43d2a', rest(a).toArray()); r.group.add(cube);
+    const len = keys.reduce((s, k) => s + k.t, 0), A = rest(a), B = rest(b), v = new THREE.Vector3();
+    // a lap there with the cube, then the same lap backwards, so it never has to teleport home
+    r.tick = () => {
+      let t = r.t % (2 * len); const back = t > len; if (back) t = 2 * len - t;
+      let i = 0; while (i < keys.length - 1 && t > keys[i].t) t -= keys[i++].t;
+      const from = keys[i].q, to = keys[(i + 1) % keys.length].q, f = ease(clamp(t / keys[i].t, 0, 1));
+      joints.forEach((n, k) => r.set(n, from[k] + (to[k] - from[k]) * f));
+      const held = i >= grab && i < drop - 1;
+      if (held) { r.group.updateWorldMatrix(true, true); cube.position.copy(r.group.worldToLocal(tcp.getWorldPosition(v))); cube.position.z -= 0.025; }
+      else cube.position.copy(i < grab ? A : B);
+    };
+  },
+
+  teleop(r) {
+    // Same idea as the real project: shoulder and elbow angles are copied straight across, with no inverse kinematics.
+    const cur = { x: 0, y: -0.4 };
+    r.tick = (dt, { pointer, loose }) => {
+      const t = r.t, box = loose && r.live;
+      const want = pointer ?? { x: Math.sin(t * 0.6) * 0.4, y: Math.sin(t * 0.43) * 0.35 - 0.1 };
+      const k = dt ? 1 - Math.exp(-6 * dt) : 1;
+      cur.x += (want.x - cur.x) * k; cur.y += (want.y - cur.y) * k;
+      for (const [side, s] of [['left', 1], ['right', -1]]) {       // left = the robot's left = screen right
+        const punch = box ? Math.max(0, Math.sin(t * 5 + (s > 0 ? 0 : Math.PI))) ** 3 : 0;
+        const lift = clamp(0.75 + cur.y * 1.15, -0.2, 2.1) + punch * 0.3, out = r.turns ? 0.16 : clamp(0.18 + s * cur.x * 0.75, 0, 1.2);
+        r.set(`openarm_${side}_joint1`, -s * lift);
+        r.set(`openarm_${side}_joint2`, -s * out);
+        r.set(`openarm_${side}_joint4`, clamp(1.5 - cur.y * 0.5 - punch * 1.3, 0.1, 2.3));
+        r.set(`openarm_${side}_finger_joint1`, 0.25); r.set(`openarm_${side}_finger_joint2`, 0.25);
+      }
+    };
+  },
+};
+
+// Face the pointer. Returns the eased heading of `point` in the frame of `node`, whose x axis is "straight ahead".
+function follower(node, limit) {
+  const v = new THREE.Vector3(); let yaw = 0;
+  return (dt, point) => {
+    if (point) {
+      node.worldToLocal(v.copy(point));
+      yaw += (clamp(Math.atan2(v.y, v.x), -limit, limit) - yaw) * (1 - Math.exp(-5 * dt));
+    }
+    return yaw;
+  };
+}
+const fluxAim = (r, slides) => {
+  const aim = follower(r.scene.getObjectByName('arm_base'), 2.6), at = slides.map(() => 0);
+  r.tick = (dt, s) => {
+    const yaw = aim(dt, s.point), nod = (s.pointer?.y ?? 0) * 0.3;
+    ['J1', 'J2', 'J3', 'J4', 'J5', 'J6'].forEach((n, k) => r.set(n, k ? POSE[k] : yaw));
+    r.set('J3', POSE[2] + nod);
+    slides.forEach(([n, axis, reach], k) => {
+      at[k] += ((s.pointer?.[axis] ?? 0) * reach - at[k]) * (1 - Math.exp(-3 * dt));
+      r.set(n, at[k]);
+    });
+  };
+};
+const POSE = [0, 1.3, -1.35, -0.4, 0, 0];                     // Flux at ease: upper arm raised, forearm level
+const AIM = {
+  adapt(r) {
+    const aim = follower(r.group, CAR.steer); let roll = 0;
+    r.tick = (dt, s) => {                                     // parked, the front wheels point at the cursor; driving, they steer it
+      const turn = r.body?.busy ? r.body.turn : aim(dt, s.point);
+      if (r.body && !r.body.busy) r.body.turn = turn;
+      roll += (r.body?.v ?? 0) * dt / 0.066;
+      for (const w of ['fl', 'fr']) r.set('steer_' + w, turn);
+      for (const w of ['fl', 'fr', 'rl', 'rr']) r.set('roll_' + w, roll);
+    };
+  },
+  teleop(r) {
+    r.turns = true; BEHAVIOUR.teleop(r);                      // the whole body turns, so the arms stay square to it
+    const aim = follower(r.group, 1.2), arms = r.tick;
+    r.tick = (dt, s) => { r.scene.rotation.z = aim(dt, s.point); arms(dt, s); };
+  },
+  arm(r, clip) {
+    // turned so the arm's working side faces the visitor, bolted to the floor
+    const aim = follower(r.group, 1.5), pose = [0, 0.3, 0.1, 0, 0.6, 0, -0.045, 0.045]; let reach = 0;
+    r.scene.rotation.z = Math.PI / 2; r.scene.position.set(-0.2127, -0.0756, -0.75);
+    r.tick = (dt, s) => {
+      const yaw = aim(dt, s.point);
+      reach += ((s.pointer?.y ?? 0) - reach) * (1 - Math.exp(-5 * dt));
+      clip.joints.forEach((n, k) => r.set(n, pose[k]));
+      r.set(clip.joints[0], yaw); r.set(clip.joints[1], pose[1] - reach * 0.35); r.set(clip.joints[4], pose[4] - reach * 0.5);
+    };
+  },
+  bench(r) {
+    r.scene.position.set(0, 0.18, -1.17);                       // bolted to the floor instead of its bench
+    fluxAim(r, []);
+  },
+  gantry(r) { fluxAim(r, [['slide_x', 'x', 0.4], ['slide_y', 'y', -0.12]]); },
+};
+
+/**
+ * stage(canvas, names, opts) -> { setLoose, ready }
+ * The robots start held: they look at the cursor from their places. setLoose(true) sends the three free ones after it.
+ * opts.labels: { name: element } is moved over each robot; opts.orbit: the visitor can turn the robot (story pages);
+ * opts.shift(): how far right of centre the scene sits, as a fraction of the width.
+ */
+export function stage(canvas, names, { labels = {}, orbit = false, shift = () => 0 } = {}) {
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });   // throws without WebGL: the caller keeps the still image
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(26, 1, 0.1, 40), target = new THREE.Vector3();
+  camera.up.set(0, 0, 1);
+  scene.add(new THREE.HemisphereLight('#ffffff', '#b9bdc6', 2.1));
+  const sun = new THREE.DirectionalLight('#fff6ea', 2.6); sun.position.set(3, -2.6, 5); sun.castShadow = true;
+  sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.01; sun.shadow.radius = 5;
+  Object.assign(sun.shadow.camera, { left: -2.6, right: 2.6, top: 2.6, bottom: -2.6, near: 0.5, far: 12 });
+  const rim = new THREE.DirectionalLight('#dfe8ff', 1.4); rim.position.set(-3, 3, 2.5);
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(14, 14), new THREE.ShadowMaterial({ opacity: 0.2 })); floor.receiveShadow = true;
+  scene.add(sun, rim, floor);
+
+  const robots = [], solo = names.length === 1, state = { pointer: null, point: null, floor: null, loose: solo };
+  const meadow = solo ? null : grass(reduced.matches);
+  if (meadow) {                                               // late, low sun: long shadows and a bright rim
+    floor.geometry = new THREE.CircleGeometry(1, 64); floor.scale.set(2.3, 2.45, 1); floor.position.set(-0.15, 0.25, 0);   // shadows end where the grass does
+    scene.add(meadow.group); floor.material.opacity = 0.42; sun.color.set('#ffe2b8'); sun.intensity = 3.2; sun.position.set(2.6, -4.2, 3.4); rim.intensity = 2.4;
+    Object.assign(sun.shadow.camera, { left: -3.4, right: 3.4, top: 3.2, bottom: -3.2 });
+  }
+  let controls, hover = null, visible = true, raf = 0, last = 0;
+  const bounds = new THREE.Box3();
+
+  function frame() {
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    if (!w || !h) return;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.clearViewOffset();
+    if (!controls) {
+      let half = 1.06, wide = 1.85;
+      if (solo) { const s = bounds.getSize(new THREE.Vector3()); bounds.getCenter(target); half = s.z * 0.64; wide = Math.max(s.x, s.y) * (names[0] === 'adapt' ? 0.5 : 0.8); }
+      else target.set(0, 0.12, 0.74);
+      const room = 1 - 2 * Math.abs(shift()), tan = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+      const dist = Math.max(half / tan, wide / (tan * camera.aspect * Math.max(room, 0.3))) + (solo ? bounds.getSize(new THREE.Vector3()).x / 2 : 1);
+      camera.position.copy(target).add(new THREE.Vector3(1, solo ? -0.42 : 0, solo ? 0.3 : 0.2).normalize().multiplyScalar(dist));
+      camera.lookAt(target);
+    }
+    if (shift()) camera.setViewOffset(w, h, -shift() * w, 0, w, h);
+    camera.updateProjectionMatrix();
+  }
+
+  const v = new THREE.Vector3();
+  function steer(r, dt) {
+    const b = r.body;
+    if (b.intro > 0) {                                        // the entrance: straight ahead to its mark
+      b.busy = true; b.turn = 0; b.w = 0; b.v = Math.min(b.top, b.intro * 4 + 0.03);
+      const d = Math.min(b.v * dt, b.intro); b.intro -= d; b.x += Math.cos(b.yaw) * d; b.y += Math.sin(b.yaw) * d;
+    } else if (state.loose && state.floor) {
+      const others = robots.filter(o => o.body && o !== r).flatMap(o => circles(o.body));
+      b.busy = true; drive(b, state.floor, [...BLOCKS[r.name], ...others], ARENA, dt);
+    } else {
+      b.busy = false; b.v = 0; b.w = 0;
+      if (r.name === 'chhaya' && state.point) {               // no waist joint: it steps round to look
+        const to = wrap(Math.atan2(state.point.y - b.y, state.point.x - b.x) - b.yaw);
+        b.looking = Math.abs(to) > (b.looking ? 0.08 : 0.4);
+        if (b.looking) { b.w = clamp(to * 2, -1, 1); b.yaw += b.w * dt; }
+      }
+    }
+    r.group.position.set(b.x, b.y, 0); r.group.rotation.z = b.yaw;
+  }
+  function draw(now) {
+    raf = 0;
+    const dt = Math.min((now - last) / 1000 || 0, 0.05); last = now;
+    for (const r of robots) {
+      r.live = state.loose;
+      if (r.live || !solo) r.t += dt;
+      if (r.body && !solo) steer(r, dt);
+      r.tick(dt, state);
+    }
+    meadow?.tick(dt, robots.filter(r => r.body).flatMap(r => circles(r.body)));
+    controls?.update();
+    renderer.render(scene, camera);
+    for (const r of robots) {
+      const el = labels[r.name];
+      if (!el) continue;
+      v.copy(r.group.position).setZ(r.body?.label ?? FIXED[r.name][3]).project(camera);
+      el.style.transform = `translate(${((v.x + 1) / 2 * canvas.clientWidth).toFixed(1)}px, ${((1 - v.y) / 2 * canvas.clientHeight).toFixed(1)}px) translate(-50%, -100%)`;
+    }
+    request();
+  }
+  // the spot the robots look at: where the pointer's ray meets an upright plane in front of them
+  const ray = new THREE.Raycaster(), p = new THREE.Vector2(), front = new THREE.Plane(new THREE.Vector3(-1, 0, 0), 2.1),
+    ground = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0), back = new THREE.Plane(new THREE.Vector3(-1, 0, 0), ARENA[0]);
+  const cast = e => {
+    const b = canvas.getBoundingClientRect();
+    ray.setFromCamera(p.set((e.clientX - b.left) / b.width * 2 - 1, 1 - (e.clientY - b.top) / b.height * 2), camera);
+  };
+  const request = () => { if (visible && !document.hidden && !raf) raf = requestAnimationFrame(draw); };
+  document.addEventListener('visibilitychange', request);
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; request(); }).observe(canvas);
+  new ResizeObserver(frame).observe(canvas);
+
+  addEventListener('pointermove', e => {
+    if (e.pointerType === 'touch') return;
+    const b = canvas.getBoundingClientRect(), cx = b.left + b.width * (0.5 + shift());
+    state.pointer = { x: clamp((e.clientX - cx) / (b.width * 0.35), -1, 1), y: clamp(1 - 2 * (e.clientY - b.top) / b.height, -1, 1) };
+    cast(e); state.point = ray.ray.intersectPlane(front, state.point ?? new THREE.Vector3()) ?? state.point;
+    if (!solo) {                                              // the spot on the floor under the cursor; above the horizon, as far back as they can go
+      const far = new THREE.Vector3(), hit = ray.ray.intersectPlane(ground, far);
+      const at = hit && hit.x > ARENA[0] ? hit : ray.ray.intersectPlane(back, far);
+      if (at) state.floor = { x: clamp(at.x, ARENA[0], ARENA[1]), y: clamp(at.y, ARENA[2], ARENA[3]) };
+    }
+  }, { passive: true });
+
+  if (!solo) {
+    const box = new THREE.Box3();
+    const pick = e => {                                       // boxes, not triangles: cheap, and easier to hit
+      cast(e);
+      let best = null, near = Infinity;
+      for (const r of robots) {
+        const hit = ray.ray.intersectBox(box.setFromObject(r.group), v);
+        if (hit && hit.distanceTo(camera.position) < near) { near = hit.distanceTo(camera.position); best = r.name; }
+      }
+      return best;
+    };
+    const point = name => {
+      if (hover === name) return;
+      labels[hover]?.classList.remove('on'); labels[name]?.classList.add('on');
+      hover = name; canvas.style.cursor = name ? 'pointer' : '';
+    };
+    canvas.addEventListener('pointermove', e => point(pick(e)));
+    canvas.addEventListener('pointerleave', () => point(null));
+    canvas.addEventListener('click', e => { const n = pick(e); if (n) labels[n]?.click(); });
+    for (const [n, el] of Object.entries(labels)) {
+      el.addEventListener('pointerenter', () => point(n)); el.addEventListener('focus', () => point(n));
+      el.addEventListener('pointerleave', () => point(null)); el.addEventListener('blur', () => point(null));
+    }
+  }
+
+  const ready = Promise.all(names.map(n => loadRobot(n, solo))).then(list => {
+    for (const r of list) {
+      if (solo) r.group.rotation.z = r.name === 'bench' || r.name === 'gantry' ? -Math.PI / 2 : 0;
+      else if (MOVERS[r.name]) {
+        const b = r.body = { ...MOVERS[r.name], v: 0, w: 0, turn: 0, intro: reduced.matches ? 0 : 0.8 };
+        b.x -= Math.cos(b.yaw) * b.intro; b.y -= Math.sin(b.yaw) * b.intro; steer(r, 0);
+      } else { const [x, y, deg] = FIXED[r.name]; r.group.position.set(x, y, 0); r.group.rotation.z = THREE.MathUtils.degToRad(deg); }
+      scene.add(r.group); robots.push(r);
+    }
+    scene.updateMatrixWorld(true);
+    for (const r of robots) bounds.union(new THREE.Box3().setFromObject(r.group));
+    frame();
+    if (orbit) {
+      controls = new OrbitControls(camera, canvas);
+      controls.target.copy(target); controls.enableDamping = true; controls.enablePan = false; controls.enableZoom = false;
+      controls.maxPolarAngle = Math.PI * 0.495; canvas.style.touchAction = 'pan-y';
+    }
+    request();
+  });
+  return { ready, robots, setLoose(on) { state.loose = on; request(); } };
+}

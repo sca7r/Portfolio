@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ADAPT car | Harsh Patil</title>
+    <meta name="description" content="A model car that asks the city for a free parking spot, drives there and parks itself. No human after the first tap.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2216%22 fill=%22%23141414%22/><text x=%2250%22 y=%2268%22 font-family=%22Arial,sans-serif%22 font-weight=%22900%22 font-size=%2255%22 fill=%22%23e0632a%22 text-anchor=%22middle%22>H</text></svg>">
+    <meta property="og:title" content="ADAPT car | Harsh Patil">
+    <meta property="og:description" content="A model car that asks the city for a free parking spot, drives there and parks itself. No human after the first tap.">
+    <meta property="og:image" content="https://sca7r.github.io/Portfolio/robots/card-adapt.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../site.css">
+    <script>
+        var saved = localStorage.getItem('theme');
+        document.documentElement.dataset.theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        function toggleTheme() {
+            var d = document.documentElement.dataset;
+            localStorage.setItem('theme', d.theme = d.theme === 'dark' ? 'light' : 'dark');
+        }
+    </script>
+    <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
+    <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "01a2c1a68eeb436b8fc701a3a16f463d"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+    <header class="top">
+        <nav class="page" aria-label="Main">
+            <a class="me" href="../index.html">Harsh Patil</a>
+            <a href="../index.html#robots">Robots</a>
+            <a href="../index.html#experience">Experience</a>
+            <a href="../index.html#projects">Projects</a>
+            <a href="../index.html#contact">Contact</a>
+            <button type="button" onclick="toggleTheme()" aria-label="Switch between light and dark">Light / dark</button>
+        </nav>
+    </header>
+
+    <main class="page">
+        <div class="robot-head">
+            <div>
+                <h1>ADAPT car</h1>
+                <p class="lede">A model car that asks the city for a free parking spot, drives there and parks itself. No human after the first tap.</p>
+                <div class="actions"><a class="btn main" href="https://github.com/sca7r/AD" target="_blank" rel="noopener">GitHub</a></div>
+            </div>
+            <div>
+                <div class="view" data-view="adapt"><canvas aria-label="3D model of ADAPT car" role="img"></canvas><img src="adapt.webp" alt=""></div>
+                <p class="cap">The team’s own car model. Move your cursor and it steers.</p>
+            </div>
+        </div>
+        <dl class="facts"><div><dt>My role</dt><dd>led the 8-person team</dd></div><div><dt>Object detection</dt><dd>80% mAP, under 10 ms</dd></div><div><dt>Control loop</dt><dd>100 Hz on NVIDIA Jetson</dd></div><div><dt>Where it runs</dt><dd>a scale car in a model city</dd></div></dl>
+        <div class="story">
+            <div><h2>The idea</h2><div>
+                <p>Finding a parking spot wastes time and fuel. ADAPT lets the infrastructure do the looking: cameras watch the spots, the car asks over V2X radio which one is free, and then it drives itself there.</p><figure><video src="../assets/product.mp4" controls preload="metadata" aria-label="ADAPT project film"></video><figcaption>The project film.</figcaption></figure></div></div>
+            <div><h2>Seeing</h2><div>
+                <p>A RealSense camera and a LiDAR feed one pipeline. The detector learned from 5,000 annotated images, and the LiDAR can stop the car whatever the planner says.</p><figure><img src="../assets/adapt-camera.jpg" alt="Two model cars and a plant on the model road, seen by a camera" loading="lazy"><figcaption>What the detector looks at: model cars, plants and houses.</figcaption></figure><figure><img src="../assets/adapt-lidar.jpg" alt="The car model in RViz with coloured LiDAR points around it" loading="lazy"><figcaption>LiDAR points around the car, in RViz.</figcaption></figure></div></div>
+            <div><h2>Finding the way</h2><div>
+                <p>The city is a graph of 33 junctions. A* picks the route, a spline smooths it, and Pure Pursuit steers along it.</p><figure><img src="../assets/adapt-route-graph.png" alt="Graph of 33 numbered junctions joined by directed roads" loading="lazy"><figcaption>The road graph of the model city.</figcaption></figure><figure><img src="../assets/adapt-model-city.jpg" alt="Map of the model city in RViz with two cars on it" loading="lazy"><figcaption>Two cars tracked on the map, live.</figcaption></figure></div></div>
+            <div><h2>Parking</h2><div>
+                <p>The manoeuvre is pure geometry: two arcs that touch, joined by straight lines. Drive past, swing out, reverse in.</p><figure><img src="../assets/adapt-parking.png" alt="Geometric construction of the parking path from two tangent circles" loading="lazy"><figcaption>Two circles and their shared tangent give the whole path.</figcaption></figure><figure><video src="../assets/trajectory.mp4" controls preload="metadata" aria-label="Trajectory planning and parking recording"></video><figcaption>The trajectory planner at work.</figcaption></figure></div></div>
+            <div><h2>Talking to the city</h2><div>
+                <p>Car and infrastructure exchange standard ETSI ITS messages: where I am, what I see, which spots are free. I tested the transceiver outdoors with a real roadside antenna.</p><figure><img src="../assets/v2x-field-test.jpeg" alt="Testing the V2X transceiver outdoors with a roadside antenna and a laptop" loading="lazy"><figcaption>Field test of the V2X link.</figcaption></figure></div></div>
+            <div><h2>On the real car</h2><div><figure><img src="../assets/adapt-hardware.jpeg" alt="Inside the car: LiDAR, RealSense camera and computer" loading="lazy"><figcaption>LiDAR, camera and computer under the roof.</figcaption></figure></div></div>
+            <div><h2>Credits</h2><div>
+                <p>ADAPT was a team project at Hochschule Coburg. The repository holds the modules I built or contributed to.</p></div></div>
+        </div>
+        <nav class="next" aria-label="More robots"><a href="../index.html#robots">← All robots</a><a href="teleop.html">Next: Chhaya teleop →</a></nav>
+    </main>
+    <script>
+        for (const b of document.querySelectorAll('.demo button')) b.onclick = () => {
+            const f = document.createElement('iframe'); f.src = b.dataset.src; f.title = b.dataset.title; f.allow = 'fullscreen'; b.parentElement.replaceChildren(f); f.focus();
+        };
+    </script>
+    <script type="module">
+        import { stage } from '../robots.js';
+        for (const view of document.querySelectorAll('[data-view]')) {
+            try {                                             // without WebGL the still image stays
+                const s = stage(view.querySelector('canvas'), [view.dataset.view], { orbit: true });
+                s.ready.then(() => view.classList.add('live'), console.error);
+                if (matchMedia('(prefers-reduced-motion: reduce)').matches) s.setLoose(false);
+            } catch (e) { console.warn(e); }
+        }
+    </script>
+    <footer class="page">Designed and built by Harsh Patil, Stuttgart, 2026. The robot models are drawn from their own CAD.</footer>
+</body>
+</html>

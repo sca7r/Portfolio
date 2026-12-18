@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Flux | Harsh Patil</title>
+    <meta name="description" content="A welding robot you don’t have to program. Give it a drawing and say what you want welded.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2216%22 fill=%22%23141414%22/><text x=%2250%22 y=%2268%22 font-family=%22Arial,sans-serif%22 font-weight=%22900%22 font-size=%2255%22 fill=%22%23e0632a%22 text-anchor=%22middle%22>H</text></svg>">
+    <meta property="og:title" content="Flux | Harsh Patil">
+    <meta property="og:description" content="A welding robot you don’t have to program. Give it a drawing and say what you want welded.">
+    <meta property="og:image" content="https://sca7r.github.io/Portfolio/robots/card-flux.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../site.css">
+    <script>
+        var saved = localStorage.getItem('theme');
+        document.documentElement.dataset.theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        function toggleTheme() {
+            var d = document.documentElement.dataset;
+            localStorage.setItem('theme', d.theme = d.theme === 'dark' ? 'light' : 'dark');
+        }
+    </script>
+    <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
+    <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "01a2c1a68eeb436b8fc701a3a16f463d"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+    <header class="top">
+        <nav class="page" aria-label="Main">
+            <a class="me" href="../index.html">Harsh Patil</a>
+            <a href="../index.html#robots">Robots</a>
+            <a href="../index.html#experience">Experience</a>
+            <a href="../index.html#projects">Projects</a>
+            <a href="../index.html#contact">Contact</a>
+            <button type="button" onclick="toggleTheme()" aria-label="Switch between light and dark">Light / dark</button>
+        </nav>
+    </header>
+
+    <main class="page">
+        <div class="robot-head">
+            <div>
+                <h1>Flux</h1>
+                <p class="lede">A welding robot you don’t have to program. Give it a drawing and say what you want welded.</p>
+                <div class="actions"><a class="btn main" href="https://sca7r.github.io/flux/" target="_blank" rel="noopener">Open the live demo</a><a class="btn" href="https://github.com/sca7r/flux" target="_blank" rel="noopener">GitHub</a></div>
+            </div>
+            <div>
+                <div class="view" data-view="gantry"><canvas aria-label="3D model of Flux" role="img"></canvas><img src="flux.webp" alt=""></div>
+                <p class="cap">Flux Gantry: the arm hangs from a frame. Move your cursor and it follows.</p>
+            </div>
+        </div>
+        <dl class="facts"><div><dt>Worst weld error, gantry</dt><dd>1.9 mm</dd></div><div><dt>Worst weld error, bench</dt><dd>1.0 mm</dd></div><div><dt>Collisions</dt><dd>none in 57,249 checks</dd></div><div><dt>Where it runs</dt><dd>simulation</dd></div></dl>
+        <div class="story">
+            <div id="demo"><h2>Run Flux yourself</h2><div><p>The simulated cell, live in your browser, with the same displays the operator would see.</p><div class="demo"><img src="flux.webp" alt=""><button type="button" class="btn main" data-src="https://sca7r.github.io/flux/" data-title="Run Flux yourself">Start the demo</button></div><p class="cap">Or <a href="https://sca7r.github.io/flux/" target="_blank" rel="noopener">open it full screen</a>. It downloads the simulator first, so give it a moment.</p></div></div>
+            <div><h2>The idea</h2><div>
+                <p>Say “weld the tube to the plate all round, it must hold water”. An AI picks the joints, the order and the settings. A checker compares every number with a welding guide and refuses anything outside it. Then you say yes or no.</p>
+                <p>The AI decides what to weld. Ordinary code decides where the torch goes, because that has to be right to about a millimetre every time.</p></div></div>
+            <div><h2>Finding the joint</h2><div>
+                <p>Real parts never match the drawing exactly. A camera finds the part, a laser measures each joint, and the path is worked out from those measurements.</p><figure><img src="../assets/flux-gantry.gif" alt="The gantry robot welding a pipe part" loading="lazy"><figcaption>The gantry welding a pipe part, 8 times faster than real.</figcaption></figure></div></div>
+            <div><h2>One arm, two robots</h2><div>
+                <p>The gantry reaches every side of the part by itself. The bench version is simpler, and asks you to turn the part when it can’t reach.</p><div class="view" data-view="bench"><canvas aria-label="3D model of Flux" role="img"></canvas><img src="flux-bench.webp" alt=""></div>
+                <p class="cap">Flux Bench: the same arm, mounted from below.</p></div></div>
+            <div><h2>Where it stands</h2><div>
+                <p>Flux is a simulation today. Planning and welding both work but are not joined yet, and the simulator doesn’t melt metal, so real weld quality is still unknown.</p></div></div>
+        </div>
+        <nav class="next" aria-label="More robots"><a href="../index.html#robots">← All robots</a><a href="g1.html">Next: G1 learns by video →</a></nav>
+    </main>
+    <script>
+        for (const b of document.querySelectorAll('.demo button')) b.onclick = () => {
+            const f = document.createElement('iframe'); f.src = b.dataset.src; f.title = b.dataset.title; f.allow = 'fullscreen'; b.parentElement.replaceChildren(f); f.focus();
+        };
+    </script>
+    <script type="module">
+        import { stage } from '../robots.js';
+        for (const view of document.querySelectorAll('[data-view]')) {
+            try {                                             // without WebGL the still image stays
+                const s = stage(view.querySelector('canvas'), [view.dataset.view], { orbit: true });
+                s.ready.then(() => view.classList.add('live'), console.error);
+                if (matchMedia('(prefers-reduced-motion: reduce)').matches) s.setLoose(false);
+            } catch (e) { console.warn(e); }
+        }
+    </script>
+    <footer class="page">Designed and built by Harsh Patil, Stuttgart, 2026. The robot models are drawn from their own CAD.</footer>
+</body>
+</html>

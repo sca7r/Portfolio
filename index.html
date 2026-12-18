@@ -1,22 +1,20 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Harsh Patil: AI, Mechanical & Robotics Engineer</title>
-    <meta name="description" content="Harshawardhan Patil: AI · Mechanical · Robotics · Automotive Systems Engineer, Stuttgart, Germany.">
-
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Harsh Patil: Robotics Engineer</title>
+    <meta name="description" content="Harshawardhan Patil, robotics engineer in Stuttgart. Humanoid locomotion, robot hands and sim-to-real. Open to full-time roles.">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2216%22 fill=%22%23141414%22/><text x=%2250%22 y=%2268%22 font-family=%22Arial,sans-serif%22 font-weight=%22900%22 font-size=%2255%22 fill=%22%23e0632a%22 text-anchor=%22middle%22>H</text></svg>">
-
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Harsh Patil: AI, Mechanical & Robotics Engineer">
-    <meta property="og:description" content="Harshawardhan Patil: AI · Mechanical · Robotics · Automotive Systems Engineer, Stuttgart, Germany.">
+    <meta property="og:title" content="Harsh Patil: Robotics Engineer">
+    <meta property="og:description" content="Harshawardhan Patil: Robotics engineer in Stuttgart. Humanoid locomotion, robot hands and sim-to-real.">
     <meta property="og:url" content="https://sca7r.github.io/Portfolio/">
-    <meta property="og:image" content="https://sca7r.github.io/Portfolio/assets/trek1.jpeg">
+    <meta property="og:image" content="https://sca7r.github.io/Portfolio/robots/card-all.jpg">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Harsh Patil: AI, Mechanical & Robotics Engineer">
-    <meta name="twitter:description" content="Harshawardhan Patil: AI · Mechanical · Robotics · Automotive Systems Engineer, Stuttgart, Germany.">
-    <meta name="twitter:image" content="https://sca7r.github.io/Portfolio/assets/trek1.jpeg">
+    <meta name="twitter:title" content="Harsh Patil: Robotics Engineer">
+    <meta name="twitter:description" content="Harshawardhan Patil: Robotics engineer in Stuttgart. Humanoid locomotion, robot hands and sim-to-real.">
+    <meta name="twitter:image" content="https://sca7r.github.io/Portfolio/robots/card-all.jpg">
 
     <script type="application/ld+json">
     {
@@ -26,7 +24,7 @@
         "alternateName": "Harsh Patil",
         "url": "https://sca7r.github.io/Portfolio/",
         "image": "https://sca7r.github.io/Portfolio/assets/trek1.jpeg",
-        "jobTitle": "AI, Mechanical & Robotics Engineer",
+        "jobTitle": "Robotics Engineer",
         "address": { "@type": "PostalAddress", "addressLocality": "Stuttgart", "addressCountry": "DE" },
         "alumniOf": "Hochschule Coburg",
         "sameAs": [
@@ -35,1274 +33,246 @@
         ]
     }
     </script>
-
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,500;0,700;0,800;0,900;1,700&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="site.css">
     <script>
         var saved = localStorage.getItem('theme');
-        var prefersDark = matchMedia('(prefers-color-scheme: dark)').matches;
-        document.documentElement.setAttribute('data-theme', saved ? saved : (prefersDark ? 'dark' : 'light'));
+        document.documentElement.dataset.theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        function toggleTheme() {
+            var d = document.documentElement.dataset;
+            localStorage.setItem('theme', d.theme = d.theme === 'dark' ? 'light' : 'dark');
+        }
     </script>
-
-    <style>
-        :root[data-theme="light"] {
-            --bg: oklch(98% 0.003 75);
-            --surface: oklch(100% 0 0);
-            --surface2: oklch(96% 0.006 75);
-            --ink: oklch(18% 0.01 55);
-            --ink2: oklch(36% 0.01 55);
-            --ink3: oklch(46% 0.012 55);
-            --line: oklch(88% 0.006 75);
-            --line2: oklch(78% 0.012 60);
-            --accent: oklch(63% 0.19 42);
-            --accent-text: oklch(46% 0.19 40);
-            --accent-ink: oklch(14% 0.02 40);
-            --accent-soft: oklch(63% 0.19 42 / 0.08);
-            --accent-soft2: oklch(63% 0.19 42 / 0.16);
-            --scan: oklch(62% 0.15 175);
-            --scan-soft: oklch(62% 0.15 175 / 0.12);
-        }
-
-        :root[data-theme="dark"] {
-            --bg: oklch(14% 0.006 55);
-            --surface: oklch(18% 0.009 55);
-            --surface2: oklch(23% 0.011 55);
-            --ink: oklch(95% 0.005 60);
-            --ink2: oklch(74% 0.009 60);
-            --ink3: oklch(58% 0.011 60);
-            --line: oklch(30% 0.011 55);
-            --line2: oklch(40% 0.014 55);
-            --accent: oklch(72% 0.19 45);
-            --accent-text: oklch(72% 0.19 45);
-            --accent-ink: oklch(10% 0.02 40);
-            --accent-soft: oklch(72% 0.19 45 / 0.1);
-            --accent-soft2: oklch(72% 0.19 45 / 0.2);
-            --scan: oklch(78% 0.15 175);
-            --scan-soft: oklch(78% 0.15 175 / 0.14);
-        }
-
-        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-        html { scroll-behavior: smooth; }
-
-        body {
-            font-family: "Public Sans", sans-serif;
-            font-size: 16px;
-            background: var(--bg);
-            color: var(--ink);
-            min-height: 100vh;
-            overflow-x: hidden;
-            transition: background .3s, color .3s;
-        }
-
-        ::selection { background: var(--accent); color: var(--accent-ink); }
-
-        a { color: inherit; }
-
-        h1, h2, h3 { font-family: "Archivo", sans-serif; }
-
-        .mono { font-family: "JetBrains Mono", monospace; }
-
-        /* ---------- circuit trace field + registration marks ---------- */
-
-        #grid {
-            position: fixed;
-            inset: 0;
-            z-index: 0;
-            pointer-events: none;
-            opacity: .5;
-            mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, black 0%, transparent 78%);
-        }
-        #grid svg { width: 100%; height: 100%; }
-
-        /* ---------- hero scan sweep ---------- */
-
-        #hero::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            pointer-events: none;
-            background: linear-gradient(100deg, transparent 42%, var(--scan-soft) 48%, var(--scan-soft) 50%, transparent 56%);
-            transform: translateX(-120%);
-            animation: sweep 9s cubic-bezier(.65,0,.35,1) infinite;
-            animation-delay: 1.6s;
-        }
-        @keyframes sweep {
-            0% { transform: translateX(-120%); }
-            18%, 100% { transform: translateX(120%); }
-        }
-        @media (prefers-reduced-motion: reduce) { #hero::after { display: none; } }
-
-        .reg {
-            position: fixed;
-            width: 22px;
-            height: 22px;
-            z-index: 1;
-            pointer-events: none;
-            opacity: .5;
-        }
-        .reg::before, .reg::after { content: ""; position: absolute; background: var(--line2); }
-        .reg::before { top: 50%; left: 0; right: 0; height: 1px; transform: translateY(-50%); }
-        .reg::after { left: 50%; top: 0; bottom: 0; width: 1px; transform: translateX(-50%); }
-        .reg.tl { top: 74px; left: 16px; }
-        .reg.tr { top: 74px; right: 16px; }
-        .reg.bl { bottom: 16px; left: 16px; }
-        .reg.br { bottom: 16px; right: 16px; }
-        @media (max-width: 700px) { .reg { display: none; } }
-
-        #cursor-dot {
-            position: fixed;
-            top: 0; left: 0;
-            width: 26px; height: 26px;
-            border: 1px solid var(--scan);
-            border-radius: 1px;
-            pointer-events: none;
-            z-index: 5;
-            transform: translate(-50%, -50%);
-            opacity: 0;
-            transition: opacity .3s;
-            mix-blend-mode: normal;
-        }
-        #cursor-dot::before, #cursor-dot::after { content: ""; position: absolute; background: var(--scan); }
-        #cursor-dot::before { top: 50%; left: -6px; width: 4px; height: 1px; }
-        #cursor-dot::after { left: 50%; top: -6px; width: 1px; height: 4px; }
-        @media (hover: none), (pointer: coarse) { #cursor-dot { display: none; } }
-
-        /* ---------- ruler strip ---------- */
-
-        #ruler {
-            position: fixed;
-            top: 64px;
-            left: 0; right: 0;
-            height: 18px;
-            z-index: 90;
-            display: flex;
-            background: var(--bg);
-            border-bottom: 1px solid var(--line);
-            overflow: hidden;
-        }
-        #ruler span {
-            flex: 1;
-            border-left: 1px solid var(--line);
-            position: relative;
-        }
-        #ruler span:nth-child(4n+1)::after {
-            content: attr(data-n);
-            position: absolute;
-            left: 4px;
-            top: 1px;
-            font-family: "JetBrains Mono", monospace;
-            font-size: .55rem;
-            color: var(--ink3);
-        }
-
-        /* ---------- nav ---------- */
-
-        nav {
-            position: fixed;
-            top: 0; left: 0; right: 0;
-            z-index: 100;
-            padding: 0 4%;
-            height: 64px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            background: var(--bg);
-            border-bottom: 1px solid var(--line);
-            transition: background .3s;
-        }
-
-        .nav-logo {
-            font-family: "Archivo", sans-serif;
-            font-weight: 900;
-            font-size: 1.15rem;
-            letter-spacing: -.02em;
-            text-decoration: none;
-            color: var(--ink);
-            flex-shrink: 0;
-        }
-        .nav-logo span { color: var(--accent); }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 1.6rem;
-            list-style: none;
-        }
-        .nav-links a {
-            font-family: "JetBrains Mono", monospace;
-            font-size: .68rem;
-            color: var(--ink2);
-            text-decoration: none;
-            letter-spacing: .06em;
-            text-transform: uppercase;
-            transition: color .2s;
-            white-space: nowrap;
-        }
-        .nav-links a:hover, .nav-links a.active { color: var(--accent-text); }
-
-        .theme-btn {
-            background: var(--surface2);
-            border: 1px solid var(--line2);
-            border-radius: 2px;
-            padding: 5px 12px;
-            cursor: pointer;
-            font-family: "JetBrains Mono", monospace;
-            font-size: .66rem;
-            color: var(--ink2);
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            transition: all .2s;
-            flex-shrink: 0;
-        }
-        .theme-btn:hover { border-color: var(--accent); color: var(--accent-text); }
-
-        .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; background: none; border: none; font: inherit; }
-        .hamburger span { width: 20px; height: 1.5px; background: var(--ink2); display: block; }
-
-        /* ---------- layout primitives ---------- */
-
-        section { position: relative; z-index: 2; padding: 88px 5% 70px; }
-        #hero { padding-top: 130px; }
-
-        .sheet-head {
-            display: flex;
-            align-items: baseline;
-            gap: 1.25rem;
-            flex-wrap: wrap;
-            border-bottom: 1px solid var(--line);
-            padding-bottom: 1rem;
-            margin-bottom: 2.5rem;
-        }
-        .sheet-no {
-            font-family: "JetBrains Mono", monospace;
-            font-size: .68rem;
-            letter-spacing: .12em;
-            color: var(--accent-text);
-            border: 1px solid var(--line2);
-            padding: 3px 8px;
-            border-radius: 2px;
-            flex-shrink: 0;
-        }
-        .sheet-title {
-            font-size: clamp(1.7rem, 3.6vw, 2.7rem);
-            font-weight: 800;
-            letter-spacing: -.03em;
-            line-height: 1.05;
-            flex: 1;
-            min-width: 200px;
-        }
-        .sheet-meta {
-            font-family: "JetBrains Mono", monospace;
-            font-size: .66rem;
-            letter-spacing: .1em;
-            text-transform: uppercase;
-            color: var(--ink3);
-            margin-left: auto;
-        }
-
-        .wrap { max-width: 1200px; margin: 0 auto; }
-        .wrap-tight { max-width: 900px; margin: 0 auto; }
-
-        /* ---------- motion ---------- */
-
-        @keyframes riseIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
-        @keyframes wipeIn { to { clip-path: inset(0 0 0 0); } }
-        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
-        @keyframes tick { from { stroke-dashoffset: 240; } to { stroke-dashoffset: 0; } }
-
-        .rise { opacity: 0; animation: riseIn .7s cubic-bezier(.16,1,.3,1) forwards; }
-
-        @media (prefers-reduced-motion: reduce) {
-            html { scroll-behavior: auto; }
-            .rise, .wipe span { animation: none !important; opacity: 1 !important; clip-path: none !important; }
-            *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
-        }
-
-        /* ---------- hero ---------- */
-
-        .hero-eyebrow {
-            font-family: "JetBrains Mono", monospace;
-            font-size: .74rem;
-            letter-spacing: .12em;
-            text-transform: uppercase;
-            color: var(--ink2);
-            margin-bottom: 1.4rem;
-        }
-        .hero-eyebrow .sep { color: var(--accent-text); }
-
-        .wipe { overflow: hidden; display: block; }
-        .wipe span {
-            display: inline-block;
-            clip-path: inset(0 100% 0 0);
-            animation: wipeIn .8s cubic-bezier(.16,1,.3,1) forwards;
-        }
-
-        .hero-name {
-            font-size: clamp(3rem, 9vw, 6rem);
-            font-weight: 900;
-            letter-spacing: -.035em;
-            line-height: .96;
-            margin-bottom: 1.6rem;
-            text-wrap: balance;
-        }
-        .hero-name .last { color: var(--accent); }
-
-        .typewriter-wrap {
-            font-family: "JetBrains Mono", monospace;
-            font-size: clamp(.85rem, 1.8vw, 1.05rem);
-            color: var(--ink2);
-            margin-bottom: 2.2rem;
-            height: 1.6em;
-        }
-        .cur { display: inline-block; width: 2px; height: 1em; background: var(--accent); margin-left: 2px; animation: blink 1s step-end infinite; vertical-align: middle; }
-
-        .hero-desc {
-            max-width: 620px;
-            font-size: clamp(.92rem, 1.6vw, 1.05rem);
-            color: var(--ink2);
-            line-height: 1.75;
-            margin-bottom: 2.4rem;
-            text-wrap: pretty;
-        }
-        .hero-desc strong { color: var(--ink); font-weight: 600; }
-
-        .hero-ctas { display: flex; gap: .9rem; flex-wrap: wrap; margin-bottom: 3rem; }
-
-        .btn {
-            padding: 13px 28px;
-            border-radius: 2px;
-            font-family: "Archivo", sans-serif;
-            font-weight: 700;
-            font-size: .82rem;
-            letter-spacing: .01em;
-            cursor: pointer;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            transition: all .2s cubic-bezier(.16,1,.3,1);
-            border: 1px solid transparent;
-        }
-        .btn-primary { background: var(--accent); color: var(--accent-ink); }
-        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 0 0 var(--ink); }
-        [data-theme="dark"] .btn-primary:hover { box-shadow: 0 6px 0 0 var(--line2); }
-        .btn-ghost { background: transparent; color: var(--ink); border-color: var(--line2); }
-        .btn-ghost:hover { border-color: var(--accent); color: var(--accent-text); }
-
-        .hero-readout {
-            display: flex;
-            gap: 2.2rem;
-            flex-wrap: wrap;
-            font-family: "JetBrains Mono", monospace;
-            font-size: .68rem;
-            color: var(--ink3);
-            letter-spacing: .04em;
-            border-top: 1px solid var(--line);
-            padding-top: 1.1rem;
-            max-width: 620px;
-        }
-        .hero-readout b { color: var(--accent-text); font-weight: 600; }
-
-        /* ---------- about ---------- */
-
-        #about { display: grid; grid-template-columns: .8fr 1.2fr; gap: 70px; align-items: start; }
-
-        .plate-wrap { display: flex; justify-content: center; padding-top: .5rem; }
-        .plate {
-            width: 240px; height: 240px;
-            position: relative;
-        }
-        .plate-bracket { position: absolute; width: 26px; height: 26px; border: 2px solid var(--accent); }
-        .plate-bracket.tl { top: -6px; left: -6px; border-right: none; border-bottom: none; }
-        .plate-bracket.tr { top: -6px; right: -6px; border-left: none; border-bottom: none; }
-        .plate-bracket.bl { bottom: -6px; left: -6px; border-right: none; border-top: none; }
-        .plate-bracket.br { bottom: -6px; right: -6px; border-left: none; border-top: none; }
-        .plate-ring {
-            position: absolute; inset: 16px;
-            border-radius: 50%;
-            border: 1px dashed var(--line2);
-            animation: spin 26s linear infinite;
-        }
-        @keyframes spin { to { transform: rotate(360deg); } }
-        .plate-face {
-            position: absolute; inset: 32px;
-            border-radius: 50%;
-            background: var(--surface2);
-            border: 1px solid var(--line2);
-            display: flex; align-items: center; justify-content: center;
-            font-family: "Archivo", sans-serif;
-            font-weight: 900;
-            font-size: 3.6rem;
-            color: var(--accent-text);
-            overflow: hidden;
-        }
-        .plate-face img { width: 100%; height: 100%; object-fit: cover; }
-        .plate-id {
-            text-align: center;
-            margin-top: 1rem;
-            font-family: "JetBrains Mono", monospace;
-            font-size: .62rem;
-            letter-spacing: .1em;
-            color: var(--ink3);
-        }
-
-        .about-intro { font-size: .96rem; line-height: 1.8; color: var(--ink2); margin-bottom: .95rem; }
-        .about-intro strong { color: var(--ink); font-weight: 600; }
-
-        .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: .75rem; margin-top: 1.4rem; }
-        .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 3px; padding: 1rem; transition: border-color .2s, transform .2s; }
-        .stat:hover { border-color: var(--accent); transform: translateY(-3px); }
-        .stat-num { font-family: "JetBrains Mono", monospace; font-size: 1.7rem; font-weight: 700; color: var(--accent-text); }
-        .stat-lbl { font-family: "JetBrains Mono", monospace; font-size: .62rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink3); margin-top: 3px; }
-
-        /* ---------- skills ---------- */
-
-        .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; }
-        .sg { background: var(--surface); border: 1px solid var(--line); border-radius: 3px; padding: 1.3rem; transition: border-color .2s, transform .2s; }
-        .sg:hover { border-color: var(--accent); transform: translateY(-3px); }
-        .sg-title { font-family: "JetBrains Mono", monospace; font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ink); margin-bottom: 1rem; display: flex; align-items: center; gap: 8px; }
-        .dot { width: 6px; height: 6px; flex-shrink: 0; }
-        .tags { display: flex; flex-wrap: wrap; gap: 6px; }
-        .tag { font-family: "JetBrains Mono", monospace; font-size: .72rem; padding: 4px 11px; border-radius: 2px; background: var(--surface2); border: 1px solid var(--line); color: var(--ink2); transition: all .15s; cursor: default; }
-        .tag:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
-
-        /* ---------- experience ---------- */
-
-        .tl-wrap { position: relative; padding: 2rem 0 0; }
-        .tl-axis {
-            position: relative;
-            height: 6px;
-            margin: 0 20px;
-            background: repeating-linear-gradient(90deg, var(--line2) 0 10px, transparent 10px 16px);
-            border-radius: 3px;
-        }
-        .tl-nodes { display: flex; justify-content: space-between; margin: 0 0; position: relative; top: -20px; padding: 0 4px; }
-        .tl-node { background: none; border: none; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 10px; font: inherit; color: inherit; padding: 4px; }
-        .tl-mark {
-            width: 30px; height: 30px;
-            border: 2px solid var(--line2);
-            background: var(--bg);
-            border-radius: 50%;
-            position: relative;
-            transition: all .2s;
-        }
-        .tl-mark::before, .tl-mark::after { content: ""; position: absolute; background: var(--line2); transition: background .2s; }
-        .tl-mark::before { top: 50%; left: 4px; right: 4px; height: 2px; transform: translateY(-50%); }
-        .tl-mark::after { left: 50%; top: 4px; bottom: 4px; width: 2px; transform: translateX(-50%); }
-        .tl-node:hover .tl-mark { border-color: var(--scan); }
-        .tl-node:hover .tl-mark::before, .tl-node:hover .tl-mark::after { background: var(--scan); }
-        .tl-node.active .tl-mark { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
-        .tl-node.active .tl-mark::before, .tl-node.active .tl-mark::after { background: var(--accent); }
-        .tl-label { font-family: "JetBrains Mono", monospace; font-size: .64rem; letter-spacing: .04em; color: var(--ink3); text-align: center; white-space: nowrap; }
-        .tl-node.active .tl-label { color: var(--accent-text); }
-        .tl-year { font-family: "JetBrains Mono", monospace; font-size: .58rem; color: var(--ink3); text-align: center; margin-top: -4px; }
-
-        .tl-panel {
-            margin-top: 2.6rem;
-            background: var(--surface);
-            border: 1px solid var(--line);
-            border-radius: 3px;
-            padding: 1.8rem 2rem;
-        }
-        .tl-role { font-family: "Archivo", sans-serif; font-weight: 800; font-size: 1.2rem; margin-bottom: .3rem; }
-        .tl-co { color: var(--accent-text); font-weight: 600; font-size: .9rem; margin-bottom: 4px; }
-        .tl-period { font-family: "JetBrains Mono", monospace; font-size: .72rem; color: var(--ink3); letter-spacing: .04em; }
-        .tl-desc { font-size: .88rem; color: var(--ink2); line-height: 1.75; margin-top: .9rem; max-width: 70ch; }
-
-        @media (max-width: 700px) {
-            .tl-axis { display: none; }
-            .tl-nodes { flex-direction: column; align-items: flex-start; gap: 1.1rem; top: 0; }
-            .tl-node { flex-direction: row; }
-        }
-
-        /* ---------- education ---------- */
-
-        .edu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.25rem; }
-        .edu-card { background: var(--surface); border: 1px solid var(--line); border-radius: 0; padding: 1.5rem; border-top: 3px solid var(--accent); transition: transform .2s, border-color .2s; }
-        .edu-card:hover { transform: translateY(-3px); }
-        .edu-deg { font-family: "Archivo", sans-serif; font-weight: 800; font-size: 1.02rem; margin-bottom: .3rem; line-height: 1.4; }
-        .edu-deg em { font-style: normal; color: var(--accent-text); }
-        .edu-sch { font-family: "JetBrains Mono", monospace; font-size: .74rem; color: var(--ink2); letter-spacing: .03em; margin-bottom: 1rem; }
-        .edu-detail { font-family: "JetBrains Mono", monospace; font-size: .66rem; color: var(--ink3); margin-bottom: .8rem; line-height: 1.6; }
-        .edu-meta { display: flex; gap: .6rem; flex-wrap: wrap; }
-        .ebadge { font-family: "JetBrains Mono", monospace; font-size: .68rem; padding: 4px 10px; border-radius: 2px; border: 1px solid var(--line); color: var(--ink3); }
-        .ebadge.gpa { border-color: var(--accent); color: var(--accent-text); }
-
-        .pub-card { background: var(--surface); border: 1px solid var(--line); border-radius: 3px; padding: 1.1rem 1.3rem; margin-bottom: .8rem; transition: border-color .2s; }
-        .pub-card:hover { border-color: var(--accent); }
-        a.pub-card { display: block; text-decoration: none; color: inherit; }
-        .pub-link { display: inline-flex; align-items: center; gap: 5px; font-family: "JetBrains Mono", monospace; font-size: .68rem; color: var(--accent-text); margin-top: .5rem; }
-        .pub-title { font-family: "Archivo", sans-serif; font-weight: 700; font-size: .92rem; margin-bottom: .3rem; }
-        .pub-meta { font-family: "JetBrains Mono", monospace; font-size: .7rem; color: var(--accent-text); }
-
-        /* ---------- projects ---------- */
-
-        .proj-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; align-items: stretch; }
-        .pcard { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: 3px; padding: 1.4rem; position: relative; overflow: visible; transition: border-color .2s, transform .2s, box-shadow .2s; }
-        .pcard:hover { border-color: var(--scan); transform: translateY(-4px); box-shadow: 0 0 0 1px var(--scan); }
-        .pcard[data-tag]::before {
-            content: attr(data-tag);
-            position: absolute;
-            top: -11px; left: 12px;
-            background: var(--scan);
-            color: var(--accent-ink);
-            font-family: "JetBrains Mono", monospace;
-            font-size: .6rem;
-            letter-spacing: .04em;
-            padding: 2px 8px;
-            border-radius: 2px;
-            opacity: 0;
-            transform: translateY(4px);
-            transition: opacity .2s, transform .2s;
-            pointer-events: none;
-            white-space: nowrap;
-            z-index: 3;
-        }
-        .pcard[data-tag]:hover::before { opacity: 1; transform: translateY(0); }
-        .picon { width: 40px; height: 40px; border-radius: 2px; background: var(--surface2); border: 1px solid var(--line2); display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; font-size: 1.15rem; }
-        .pdemo { margin-top: auto; padding-top: 1rem; border-top: 1px dashed var(--line2); }
-        .pdemo-label { font-family: "JetBrains Mono", monospace; font-size: .62rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-text); margin-bottom: .5rem; }
-        #promoDialog { width: min(90vw, 960px); padding: 0; border: 1px solid var(--line2); background: var(--surface2); }
-        #promoDialog video { width: 100%; display: block; background: #000; }
-        #promoDialog .btn { margin: .8rem; }
-        #promoDialog::backdrop { background: rgba(0,0,0,.7); }
-        .pmedia { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; border-radius: 2px; border: 1px solid var(--line2); background: var(--surface2); }
-        video.pmedia { object-fit: contain; background: #000; }
-        .pdemo-empty { width: 100%; aspect-ratio: 16/9; border: 1px dashed var(--line2); border-radius: 2px; background: var(--surface2); display: flex; align-items: center; justify-content: center; font-family: "JetBrains Mono", monospace; font-size: .68rem; color: var(--ink3); text-align: center; padding: 0 1rem; }
-        .pmedia-cap { font-family: "JetBrains Mono", monospace; font-size: .68rem; color: var(--ink3); line-height: 1.5; margin-top: .5rem; }
-        .pgallery { display: flex; gap: 8px; flex-wrap: wrap; }
-        .pgallery figure { flex: 1; min-width: 110px; margin: 0; }
-        .pgallery img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 2px; border: 1px solid var(--line2); display: block; }
-        .pgallery figcaption { font-family: "JetBrains Mono", monospace; font-size: .62rem; color: var(--ink3); margin-top: .4rem; }
-        .pvideos { display: flex; flex-direction: column; gap: 1rem; }
-        .pvideos video { width: 100%; aspect-ratio: 16/9; object-fit: contain; border-radius: 2px; border: 1px solid var(--line2); background: #000; display: block; }
-        .pvideos figure { margin: 0; }
-        .pvideos figcaption { font-family: "JetBrains Mono", monospace; font-size: .62rem; color: var(--ink3); margin-top: .4rem; }
-        .proj-lede { font-family: "JetBrains Mono", monospace; font-size: .68rem; color: var(--ink3); letter-spacing: .06em; text-transform: uppercase; margin-bottom: 2rem; max-width: 60ch; }
-        .more-toggle { margin-top: 2.5rem; }
-        .more-toggle summary {
-            cursor: pointer;
-            list-style: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            font-family: "JetBrains Mono", monospace;
-            font-size: .74rem;
-            letter-spacing: .06em;
-            text-transform: uppercase;
-            color: var(--ink2);
-            border: 1px solid var(--line2);
-            border-radius: 2px;
-            padding: 8px 16px;
-            transition: all .2s;
-        }
-        .more-toggle summary::-webkit-details-marker { display: none; }
-        .more-toggle summary::before { content: "+"; color: var(--scan); font-weight: 700; }
-        .more-toggle[open] summary::before { content: "–"; }
-        .more-toggle summary:hover { border-color: var(--scan); color: var(--scan); }
-        .more-grid { margin-top: 1.5rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; align-items: stretch; }
-        .more-grid .pcard { padding: 1.1rem; }
-        .more-grid .pname { font-size: .88rem; }
-        .more-grid .pdesc { font-size: .78rem; }
-        .pname { font-family: "Archivo", sans-serif; font-weight: 800; font-size: .96rem; margin-bottom: .4rem; }
-        .pdesc { font-size: .82rem; color: var(--ink2); line-height: 1.65; margin-bottom: .8rem; }
-        .ptags { display: flex; flex-wrap: wrap; gap: 5px; }
-        .ptag { font-family: "JetBrains Mono", monospace; font-size: .62rem; padding: 3px 8px; border-radius: 2px; background: var(--surface2); color: var(--ink3); border: 1px solid var(--line); }
-        .proj-link { display: inline-flex; align-items: center; gap: 6px; font-family: "JetBrains Mono", monospace; font-size: .68rem; color: var(--accent-text); border: 1px solid var(--line2); border-radius: 2px; padding: 5px 12px; text-decoration: none; transition: all .2s; margin-top: .75rem; }
-        .proj-link:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
-        .pcard-more { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; text-decoration: none; border-style: dashed; }
-
-        /* ---------- hobbies ---------- */
-
-        .hobby-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; }
-        .hobby { text-align: center; padding: 1.7rem 1.1rem; background: var(--surface); border: 1px solid var(--line); border-radius: 3px; transition: transform .2s, border-color .2s; }
-        .hobby:hover { transform: translateY(-3px); border-color: var(--accent); }
-        .hobby .ic { font-size: 1.4rem; margin-bottom: .7rem; }
-        .hobby-photo { width: 116px; height: 116px; border-radius: 50%; object-fit: cover; margin: 0 auto .8rem; display: block; border: 1px solid var(--line2); }
-        .hobby-photo-row { display: flex; justify-content: center; gap: 10px; margin-bottom: .8rem; }
-        .hobby-photo-row .hobby-photo { width: 76px; height: 76px; margin: 0; }
-        .hobby .t { font-family: "Archivo", sans-serif; font-weight: 700; font-size: .86rem; margin-bottom: .35rem; }
-        .hobby .d { font-size: .76rem; color: var(--ink2); line-height: 1.5; }
-
-        /* ---------- contact ---------- */
-
-        #contact .sheet-head { justify-content: center; text-align: center; }
-        #contact .wrap-tight { text-align: center; }
-        .contact-desc { font-size: 1rem; color: var(--ink2); line-height: 1.8; max-width: 520px; margin: 0 auto 2.2rem; }
-
-        .resume-banner { background: var(--surface); border: 1px solid var(--line); border-radius: 3px; padding: 1.7rem 2rem; display: flex; flex-direction: column; align-items: center; gap: .9rem; margin: 0 auto 2.4rem; max-width: 460px; }
-        .resume-banner .t { font-family: "Archivo", sans-serif; font-weight: 800; font-size: 1.05rem; }
-        .resume-banner .d { font-size: .84rem; color: var(--ink2); }
-
-        .citem-icon { width: 58px; height: 58px; background: var(--surface); border: 1px solid var(--line); border-radius: 3px; display: flex; align-items: center; justify-content: center; text-decoration: none; color: var(--ink2); transition: all .2s; }
-        .citem-icon:hover { border-color: var(--accent); color: var(--accent-text); transform: translateY(-3px); }
-
-        footer { position: relative; z-index: 2; text-align: center; padding: 2rem 5%; border-top: 1px solid var(--line); }
-        footer p { font-family: "JetBrains Mono", monospace; font-size: .7rem; color: var(--ink3); }
-        footer span { color: var(--accent-text); }
-
-        @media (max-width: 900px) {
-            #ruler { display: none; }
-            .nav-links { display: none; flex-direction: column; position: fixed; inset: 64px 0 0; background: var(--bg); padding: 2rem 5%; gap: 1.5rem; z-index: 99; overflow: auto; }
-            .nav-links.open { display: flex; }
-            .hamburger { display: flex; }
-            #about { grid-template-columns: 1fr; }
-            .plate-wrap { display: none; }
-            .skills-grid, .proj-grid, .edu-grid { grid-template-columns: 1fr; }
-        }
-    </style>
-
+    <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
     <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "01a2c1a68eeb436b8fc701a3a16f463d"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
 <body>
-    <div id="grid">
-        <svg xmlns="http://www.w3.org/2000/svg">
-            <defs>
-                <pattern id="circuit" width="80" height="80" patternUnits="userSpaceOnUse">
-                    <path d="M0 20H24V4H60" fill="none" stroke="var(--line)" stroke-width="1"/>
-                    <path d="M80 60H56V76H20" fill="none" stroke="var(--line)" stroke-width="1"/>
-                    <path d="M0 60H12V44H40V60H80" fill="none" stroke="var(--line)" stroke-width="1"/>
-                    <circle cx="24" cy="4" r="1.6" fill="var(--line2)"/>
-                    <circle cx="60" cy="4" r="1.6" fill="var(--line2)"/>
-                    <circle cx="56" cy="76" r="1.6" fill="var(--line2)"/>
-                    <circle cx="12" cy="44" r="1.6" fill="var(--line2)"/>
-                    <circle cx="40" cy="60" r="1.6" fill="var(--line2)"/>
-                </pattern>
-            </defs>
-            <rect width="100%" height="100%" fill="url(#circuit)"/>
-        </svg>
+    <header class="top">
+        <nav class="page" aria-label="Main">
+            <a class="me" href="#top">Harsh Patil</a>
+            <a href="#robots">Robots</a>
+            <a href="#experience">Experience</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+            <button type="button" onclick="toggleTheme()" aria-label="Switch between light and dark">Light / dark</button>
+        </nav>
+    </header>
+
+    <main id="top">
+    <div class="hero" id="hero">
+        <div class="page copy">
+            <h1>Harsh <span>Patil</span></h1>
+            <p class="lede">I build systems that don’t need me. Still looking for a job though.</p>
+            <p class="muted">Robotics engineer in Stuttgart working on humanoid locomotion, robot hands and sim-to-real. Before that, Daimler Truck and Bosch. Available now, open to relocate.</p>
+            <div class="actions">
+                <a class="btn main" href="mailto:harsh23patil96@gmail.com">Email me</a>
+                <a class="btn" href="#experience">See my experience</a>
+                <button type="button" onclick="promoDialog.showModal()">Watch promo</button>
+            </div>
+        </div>
+        <img class="still" src="robots/all.webp" alt="Harsh’s robots standing together: the Unitree G1, Chhaya, the ADAPT car, the two-armed teleop robot, the vision arm and both Flux welding robots" width="1400" height="651">
+        <canvas id="scene" aria-hidden="true"></canvas>
+        <div class="tags">
+            <a href="robots/g1.html" data-robot="g1">G1</a>
+            <a href="robots/chhaya.html" data-robot="chhaya">Chhaya</a>
+            <a href="robots/adapt.html" data-robot="adapt">ADAPT</a>
+            <a href="robots/teleop.html" data-robot="teleop">Chhaya teleop</a>
+            <a href="robots/vision-arm.html" data-robot="arm">Vision arm</a>
+            <a href="robots/flux.html" data-robot="gantry">Flux Gantry</a>
+            <a href="robots/flux.html" data-robot="bench">Flux Bench</a>
+        </div>
+        <div class="foot"><span id="hint">At true relative scale</span><button type="button" class="btn main" id="loose" hidden>Let the robots loose</button></div>
     </div>
-    <div class="reg tl"></div><div class="reg tr"></div><div class="reg bl"></div><div class="reg br"></div>
-    <div id="cursor-dot"></div>
 
-    <nav>
-        <a href="#hero" class="nav-logo">HP<span>.</span></a>
-        <ul class="nav-links" id="navLinks">
-            <li><a href="#about">About</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#experience">Experience</a></li>
-            <li><a href="#education">Education</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-        <div style="display:flex;align-items:center;gap:10px;flex-shrink:0">
-            <button class="theme-btn" onclick="toggleTheme()" aria-pressed="false" aria-label="Toggle dark mode">
-                <span id="tIcon" aria-hidden="true">☾</span>
-                <span id="tLabel">Dark</span>
-            </button>
-            <button class="hamburger" onclick="toggleMenu()" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navLinks">
-                <span></span><span></span><span></span>
-            </button>
-        </div>
-    </nav>
-    <div id="ruler"></div>
-
-    <main>
-    <section id="hero">
-        <p class="hero-eyebrow rise" style="animation-delay:.05s">AI <span class="sep">·</span> Mechanical <span class="sep">·</span> Robotics <span class="sep">·</span> Automotive Systems Engineer <span class="sep">·</span> Stuttgart, DE</p>
-        <h1 class="hero-name">
-            <span class="wipe"><span style="animation-delay:.15s">Harsh</span></span>
-            <span class="wipe"><span class="last" style="animation-delay:.3s">Patil</span></span>
-        </h1>
-        <div class="typewriter-wrap rise" style="animation-delay:.5s">
-            <span id="tw"></span><span class="cur"></span>
-        </div>
-        <p class="hero-desc rise" style="animation-delay:.6s">Building systems that don't need me. Still looking for a job though.<br><br>Mechanical engineer turned AI systems builder. I make machines <strong>see</strong>, robots <strong>move</strong>, vehicles <strong>decide</strong>, and agents <strong>reason</strong>, with the hardware background to back the software.</p>
-        <div class="hero-ctas rise" style="animation-delay:.7s">
-            <a href="#contact" class="btn btn-primary">Get in touch</a>
-            <a href="#projects" class="btn btn-ghost">See my work</a>
-            <button type="button" class="btn btn-ghost" onclick="promoDialog.showModal()">Watch promo</button>
-        </div>
-        <div class="hero-readout rise" style="animation-delay:.85s">
-            <span>LOC <b>48.7758° N, 9.1829° E</b></span>
-            <span>STATUS <b>Open to relocate</b></span>
-            <span>VISA <b>Post-study, DE</b></span>
-        </div>
-    </section>
-
-    <dialog id="promoDialog">
-        <video src="assets/promo.mp4" controls></video>
-        <button type="button" class="btn btn-ghost" onclick="promoDialog.close()">Close</button>
+    <dialog id="promoDialog" aria-label="Promo video" onclose="this.querySelector('video').pause()">
+        <video src="assets/promo.mp4" controls preload="none"></video>
+        <button type="button" onclick="promoDialog.close()">Close</button>
     </dialog>
 
-    <section id="about" class="wrap">
-        <div class="plate-wrap">
-            <div class="plate">
-                <div class="plate-bracket tl"></div><div class="plate-bracket tr"></div>
-                <div class="plate-bracket bl"></div><div class="plate-bracket br"></div>
-                <div class="plate-ring"></div>
-                <div class="plate-face"><img src="assets/trek1.jpeg" alt="Harshawardhan Patil, trekking"></div>
-            </div>
-            <div>
-                <p class="plate-id">UNIT HP // REV 2026</p>
-            </div>
-        </div>
-        <div>
-            <div class="sheet-head">
-                <span class="sheet-no">SHEET 01/07</span>
-                <h2 class="sheet-title">Engineer of things that move, sense, and decide</h2>
-                <span class="sheet-meta">Profile.spec</span>
-            </div>
-            <p class="about-intro">I'm <strong>Harshawardhan Patil</strong>, but Harsh works just fine (unless I break production, then it's "the new guy"). Recent M.Eng. grad in <strong>Autonomous Driving</strong> from Hochschule Coburg (Grade 1.9, Thesis 1.0 at Daimler AG), with a mechanical engineering backbone and a dangerous obsession with making machines intelligent.</p>
-            <p class="about-intro">From building computer vision defect-detection systems at <strong>Bosch</strong>, to developing zonal E/E architecture tools at <strong>Daimler AG</strong>, to leading an 8-person autonomous driving team building a robot from scratch: I thrive where <strong>hardware meets software meets AI</strong>. Also, I captain football teams and play in a German Kreisliga. Multitasking is kind of my thing.</p>
-            <p class="about-intro">Outside of automotive, I build with <strong>generative &amp; agentic AI</strong> for fun and for keeps: local LLM agents with tool orchestration, RAG pipelines, and eval-driven copilots that get judged on adversarial test cases before they ship, not after.</p>
-            <div class="stats">
-                <div class="stat"><div class="stat-num">1.0</div><div class="stat-lbl">Thesis Grade</div></div>
-                <div class="stat"><div class="stat-num">80%</div><div class="stat-lbl">mAP, Object Detection</div></div>
-            </div>
-        </div>
+    <section class="page" id="robots">
+        <h2>Meet the robots</h2>
+        <ul class="robots">
+            <li><a href="robots/g1.html"><img src="robots/g1.webp" alt="" loading="lazy"><h3>G1 learns by video</h3><p>A Unitree G1 picks up and places a cylinder, trained from 38 phone clips of my own hand. 65% success on 860 random starts. Won Awign’s humanoid challenge.</p><span class="go"><span aria-hidden="true">→</span></span></a></li>
+            <li><a href="robots/chhaya.html"><img src="robots/chhaya.webp" alt="" loading="lazy"><h3>Chhaya humanoid</h3><p>A 54 cm humanoid I designed, 3D-printed and taught to walk. The real one stands, walks and takes a gentle push.</p><span class="go">Live demo <span aria-hidden="true">→</span></span></a></li>
+            <li><a href="robots/adapt.html"><img src="robots/adapt.webp" alt="" loading="lazy"><h3>ADAPT car</h3><p>A model car that finds a free parking spot and parks itself. I led the 8-person team behind it.</p><span class="go"><span aria-hidden="true">→</span></span></a></li>
+            <li><a href="robots/teleop.html"><img src="robots/teleop.webp" alt="" loading="lazy"><h3>Chhaya teleop</h3><p>One ordinary webcam drives a two-armed robot. No gloves, no markers, no depth camera.</p><span class="go"><span aria-hidden="true">→</span></span></a></li>
+            <li><a href="robots/vision-arm.html"><img src="robots/vision-arm.webp" alt="" loading="lazy"><h3>Vision arm</h3><p>A 3D-printed arm with six joints that takes commands like “red left”. It places cubes within 1 to 5 mm in simulation.</p><span class="go"><span aria-hidden="true">→</span></span></a></li>
+            <li><a href="robots/flux.html"><img src="robots/flux.webp" alt="" loading="lazy"><h3>Flux</h3><p>A welding robot you don’t have to program. An AI plans the job, a checker can refuse it, and you decide.</p><span class="go">Live demo <span aria-hidden="true">→</span></span></a></li>
+        </ul>
     </section>
 
-    <section id="skills" class="wrap">
-        <div class="sheet-head">
-            <span class="sheet-no">SHEET 02/07</span>
-            <h2 class="sheet-title">The arsenal</h2>
-            <span class="sheet-meta">Capabilities.spec</span>
-        </div>
-        <div class="skills-grid">
-            <div class="sg">
-                <div class="sg-title"><span class="dot" style="background:var(--accent)"></span>Programming</div>
-                <div class="tags"><span class="tag">Python</span><span class="tag">C/C++</span><span class="tag">MATLAB</span><span class="tag">Bash</span><span class="tag">CMake</span><span class="tag">Go</span></div>
-            </div>
-            <div class="sg">
-                <div class="sg-title"><span class="dot" style="background:#0284c7"></span>Generative &amp; Agentic AI</div>
-                <div class="tags"><span class="tag">LangChain</span><span class="tag">Ollama</span><span class="tag">Agentic Workflows (ReAct)</span><span class="tag">RAG</span><span class="tag">Vector DBs (Qdrant)</span><span class="tag">Prompt Engineering</span><span class="tag">Context Engineering</span><span class="tag">LLM Evals</span><span class="tag">Transformers</span><span class="tag">Multi-Agent Systems</span></div>
-            </div>
-            <div class="sg">
-                <div class="sg-title"><span class="dot" style="background:#7c3aed"></span>AI / Computer Vision / Deep Learning</div>
-                <div class="tags"><span class="tag">PyTorch</span><span class="tag">TensorFlow</span><span class="tag">OpenCV</span><span class="tag">MediaPipe</span><span class="tag">Scikit-learn</span><span class="tag">YOLO</span><span class="tag">DetectNet</span><span class="tag">ONNX</span><span class="tag">CNNs</span><span class="tag">Model Optimization</span></div>
-            </div>
-            <div class="sg">
-                <div class="sg-title"><span class="dot" style="background:#047857"></span>Robotics &amp; Autonomous Driving</div>
-                <div class="tags"><span class="tag">ROS2</span><span class="tag">Sensor Fusion</span><span class="tag">SLAM</span><span class="tag">Path Planning</span><span class="tag">LiDAR</span><span class="tag">V2X (ETSI ITS)</span><span class="tag">CARLA</span><span class="tag">SUMO</span><span class="tag">NVIDIA Jetson</span><span class="tag">OptiTrack</span><span class="tag">CAN Bus</span><span class="tag">Trajectory Planning</span></div>
-            </div>
-            <div class="sg">
-                <div class="sg-title"><span class="dot" style="background:#b45309"></span>Automotive Standards</div>
-                <div class="tags"><span class="tag">AUTOSAR</span><span class="tag">ISO 26262</span><span class="tag">A-SPICE</span><span class="tag">Zonal E/E Architecture</span><span class="tag">V-Model</span><span class="tag">Requirements Engineering</span><span class="tag">FMEA</span></div>
-            </div>
-            <div class="sg">
-                <div class="sg-title"><span class="dot" style="background:#be185d"></span>Mechanical / CAD / CAE</div>
-                <div class="tags"><span class="tag">SolidWorks</span><span class="tag">Siemens NX</span><span class="tag">CATIA V5</span><span class="tag">AutoCAD</span><span class="tag">ANSYS</span><span class="tag">PTC Creo</span><span class="tag">Simulink</span></div>
-            </div>
-            <div class="sg">
-                <div class="sg-title"><span class="dot" style="background:#334155"></span>DevOps &amp; Tools</div>
-                <div class="tags"><span class="tag">Git / GitHub</span><span class="tag">Docker</span><span class="tag">Linux</span><span class="tag">CI/CD</span><span class="tag">FastAPI</span><span class="tag">Flask</span><span class="tag">PyQt5</span><span class="tag">REST APIs</span><span class="tag">Agile / Scrum</span></div>
-            </div>
-        </div>
+    <section class="page" id="experience">
+        <h2>Experience</h2>
+        <ol class="jobs" style="list-style:none">
+            <li><p class="when">Mar 2026 to present</p><div><h3>Independent robotics development</h3><p class="where">Stuttgart</p><ul><li>Designing a family of joint actuators in FreeCAD with forced-air cooling. An RL policy controls cooling together with motion, using a thermal model of the motors to balance heat, power and performance.</li><li>Training a whole-body get-up policy for <a href="robots/chhaya.html">Chhaya</a> with keyframe-based rewards.</li><li>Developing <a href="robots/flux.html">Flux</a>, an autonomous welding arm. An AI agent reads the part from camera images and plans the weld sequence and path.</li></ul></div></li>
+            <li><p class="when">Apr 2025 to Sep 2025</p><div><h3>ML Engineer, Master’s thesis</h3><p class="where">Daimler Truck AG, Stuttgart</p><ul><li>Built ConvIO, a Python framework that decides where sensors and actuators connect in an electric truck, using K-Means clustering and Dijkstra’s algorithm. Thesis grade 1.0.</li><li>Cut wiring harness length by 62.8% against the baseline, on real truck data with 377 I/O points.</li><li>Worked with senior engineers and technicians to find the bottlenecks in their workflow that machine learning could remove.</li></ul></div></li>
+            <li><p class="when">Oct 2023 to Mar 2025</p><div><h3>Research Assistant</h3><p class="where">Hochschule Coburg, Kronach</p><ul><li>Led an 8-person team building perception, localization, planning and control for <a href="robots/adapt.html">ADAPT</a>, an autonomous vehicle on NVIDIA Jetson.</li><li>Built a C++ and Python LiDAR-camera pipeline with inference under 10 ms, feeding a 100 Hz control loop.</li><li>Trained the detection model on 5,000 annotated images, reaching 80% mAP.</li><li>Implemented A* planning, spline trajectories and Pure Pursuit control for driving and parking.</li></ul></div></li>
+            <li><p class="when">Jan 2023 to Jul 2023</p><div><h3>Robotics Trainee</h3><p class="where">Bosch Ltd., Nashik, India</p><ul><li>Developed computer vision for automated inspection, turning camera data into real-time decisions for production equipment.</li><li>Integrated Cognex vision systems with the production line.</li><li>Debugged and validated on the physical equipment, cutting false detections by 90%.</li></ul></div></li>
+        </ol>
+
+        <h3 class="sub">Education</h3>
+        <ul class="jobs">
+            <li><p class="when">Oct 2023 to Mar 2026</p><div><h3>M.Eng. Autonomous Driving, grade 1.9</h3><p class="where">Hochschule Coburg, Germany</p><p>Deep learning, robotics, computer vision, sensor data processing, perception and spatial transforms. Thesis at Daimler Truck AG, grade 1.0.</p></div></li>
+            <li><p class="when">Jun 2019 to Jul 2023</p><div><h3>B.Eng. Mechanical Engineering, grade A</h3><p class="where">KLS Gogte Institute of Technology, India</p><p>Kinematics, dynamics, control engineering and CAD. Second place in the EV Challenge, top 15 finalist in the Smart India Hackathon.</p></div></li>
+        </ul>
+
+        <h3 class="sub">Publications</h3>
+        <ul class="jobs">
+            <li><p class="when">Jun 2026</p><div><h3><a href="https://ieeexplore.ieee.org/ielx8/6287639/11323511/11585779.pdf?tp=&amp;arnumber=11585779&amp;isnumber=11323511&amp;ref=aHR0cHM6Ly93d3cubGlua2VkaW4uY29tLw==" target="_blank" rel="noopener">ConvIO: A Framework for Convergence of I/Os in Automotive Zonal E/E Architectures</a></h3><p>IEEE Access</p></div></li>
+            <li><p class="when">Jan 2025</p><div><h3><a href="https://journals.pan.pl/dlibra/publication/153803/edition/135495/content" target="_blank" rel="noopener">Optimizing Cold Box Core Making: Sustainable Approach with Taguchi Technique</a></h3><p>Polish Academy of Sciences</p></div></li>
+        </ul>
+
+        <h3 class="sub">Skills</h3>
+        <dl class="skills">
+            <div><dt>Simulation and RL</dt><dd>Isaac Lab, MuJoCo, Newton, PPO, SAC, model-based RL, reward design, domain randomisation, sim-to-real, actuator modelling</dd></div>
+            <div><dt>Robot learning</dt><dd>PyTorch, LeRobot, imitation learning, ACT, Diffusion Policy, ONNX</dd></div>
+            <div><dt>Robotics</dt><dd>ROS 2, inverse kinematics, motion planning (OMPL, MoveIt 2), robot control, URDF and MJCF, CAN bus</dd></div>
+            <div><dt>Computer vision</dt><dd>OpenCV, object detection, tracking, camera calibration, point clouds, LiDAR-camera fusion, RealSense</dd></div>
+            <div><dt>Programming and tools</dt><dd>Python, C++, Git, Docker, Linux, CI/CD, SolidWorks, FreeCAD</dd></div>
+            <div><dt>Also</dt><dd>LLM agents and RAG, V2X (ETSI ITS), ISO 26262, A-SPICE, ANSYS, CATIA V5</dd></div>
+            <div><dt>Languages</dt><dd>English C2, German B1 (learning B2)</dd></div>
+        </dl>
     </section>
 
-    <section id="experience" class="wrap">
-        <div class="sheet-head">
-            <span class="sheet-no">SHEET 03/07</span>
-            <h2 class="sheet-title">Mission log</h2>
-            <span class="sheet-meta">Timeline.log</span>
-        </div>
-        <div class="tl-wrap">
-            <div class="tl-axis"></div>
-            <div class="tl-nodes" id="tlNodes"></div>
-            <div class="tl-panel" id="tlPanel"></div>
-        </div>
-    </section>
-
-    <section id="education" class="wrap">
-        <div class="sheet-head">
-            <span class="sheet-no">SHEET 04/07</span>
-            <h2 class="sheet-title">Academic orbit</h2>
-            <span class="sheet-meta">Credentials.spec</span>
-        </div>
-        <div class="edu-grid">
-            <div class="edu-card">
-                <div class="edu-deg">Master of Engineering<br><em>Autonomous Driving</em></div>
-                <div class="edu-sch">Hochschule Coburg · Germany</div>
-                <div class="edu-detail">Thesis at Daimler AG (Grade 1.0) · Perception · ROS2 · Sensor Fusion · Path Planning</div>
-                <div class="edu-meta">
-                    <span class="ebadge">Oct 2023 - Mar 2026</span>
-                    <span class="ebadge gpa">Grade 1.9</span>
-                </div>
-            </div>
-            <div class="edu-card">
-                <div class="edu-deg">Bachelor of Engineering<br><em>Mechanical Engineering</em></div>
-                <div class="edu-sch">KLS Gogte Institute of Technology · Belgaum, India</div>
-                <div class="edu-detail">SAE · ASME · EV Challenge (2nd Place) · Smart India Hackathon Finalist (Top 15)</div>
-                <div class="edu-meta">
-                    <span class="ebadge">Jun 2019 - Jul 2023</span>
-                    <span class="ebadge gpa">Grade A</span>
-                </div>
-            </div>
-        </div>
-        <div style="margin-top:2.6rem">
-            <p class="sheet-meta" style="margin-bottom:1rem;display:block">Publications</p>
-            <a class="pub-card" href="https://ieeexplore.ieee.org/ielx8/6287639/11323511/11585779.pdf?tp=&amp;arnumber=11585779&amp;isnumber=11323511&amp;ref=aHR0cHM6Ly93d3cubGlua2VkaW4uY29tLw==" target="_blank">
-                <div class="pub-title">ConvIO: A Framework for Convergence of I/Os in Automotive Zonal E/E Architectures</div>
-                <div class="pub-meta">IEEE Access · Published Jun 2026</div>
-                <div class="pub-link">Read on IEEE Xplore ↗</div>
-            </a>
-            <a class="pub-card" href="https://journals.pan.pl/dlibra/publication/153803/edition/135495/content" target="_blank">
-                <div class="pub-title">Optimizing Cold Box Core Making: Sustainable Approach with Taguchi Technique</div>
-                <div class="pub-meta">Polish Academy of Sciences · Published Jan 2025</div>
-                <div class="pub-link">Read paper ↗</div>
-            </a>
-        </div>
-    </section>
-
-    <section id="projects" class="wrap">
-        <div class="sheet-head">
-            <span class="sheet-no">SHEET 05/07</span>
-            <h2 class="sheet-title">Built &amp; shipped</h2>
-            <span class="sheet-meta">Builds.index</span>
-        </div>
-        <p class="proj-lede">Eleven flagship builds, hover for a scan. Eight more in the extension below.</p>
-        <div class="proj-grid">
-            <div class="pcard" data-tag="IMITATION · 0.98">
-                <div class="picon">🤖</div>
-                <div class="pname">Learning Based Manipulation of G1</div>
-                <div class="pdesc">A Unitree G1 with a five-finger Inspire hand learns two cylinder tasks in MuJoCo from phone videos of my own hand: pick-and-place, and standing a lying cylinder upright. 38 clips became 3,857 simulated demonstrations, keeping only replays that succeed. One ACT policy does both tasks from head and wrist cameras with no task label, while an RL balance policy keeps the robot standing. 65% success on 860 random starts; compared with Diffusion Policy on the same 380 starts.</div>
-                <div class="ptags"><span class="ptag">Python</span><span class="ptag">MuJoCo</span><span class="ptag">LeRobot</span><span class="ptag">ACT</span><span class="ptag">Diffusion Policy</span><span class="ptag">PyTorch</span></div>
-                <a href="https://github.com/sca7r/Learning-Based-Manipulation-for-the-Unitree-G1" target="_blank" class="proj-link" aria-label="View Learning Based Manipulation of G1 on GitHub">GitHub ↗</a>
-                <div class="pdemo">
-                    <div class="pdemo-label">▸ Walkthrough &amp; policy runs</div>
-                    <video class="pmedia" src="assets/journey.mp4" poster="assets/journey_thumbnail.jpg" controls preload="none"></video>
-                    <p class="pmedia-cap">Narrated walkthrough, from phone videos to a humanoid.</p>
-                    <img class="pmedia" style="margin-top:.6rem;aspect-ratio:8/3" src="assets/pick_and_place_best.gif" alt="G1 picking up a red cylinder and placing it on a green goal, seen from six cameras" loading="lazy">
-                    <p class="pmedia-cap">ACT policy alone drives the arm and hand: pick-and-place from six views.</p>
-                    <img class="pmedia" style="margin-top:.6rem;aspect-ratio:8/3" src="assets/pick_and_place_6_views.gif" alt="Diffusion Policy on the same pick-and-place task, seen from six cameras" loading="lazy">
-                    <p class="pmedia-cap">Diffusion Policy on the same task.</p>
-                    
-                </div>
-            </div>
-            <div class="pcard" data-tag="TELEOP · 0.98">
-                <div class="picon">🫱</div>
-                <div class="pname">Chhaya - Webcam Humanoid Teleop</div>
-                <div class="pdesc">Bimanual robot teleoperation from one ordinary webcam. No gloves, markers, leader arm or depth sensor. MediaPipe body tracking copies shoulder and elbow angles straight onto an OpenArm v2.0 (no IK needed); a hand-tracking path solves 2-link IK from palm position with pinch-to-grip. ROS 2 / RViz, LeRobot and mock backends, 252 hardware-free tests.</div>
-                <div class="ptags"><span class="ptag">Python</span><span class="ptag">MediaPipe</span><span class="ptag">ROS 2</span><span class="ptag">OpenCV</span><span class="ptag">LeRobot</span><span class="ptag">IK</span></div>
-                <a href="https://github.com/sca7r/chaya-Humanoid-teleop" target="_blank" class="proj-link" aria-label="View Chhaya - Webcam Humanoid Teleop on GitHub">GitHub ↗</a>
-                <div class="pdemo">
-                    <div class="pdemo-label">▸ RViz</div>
-                    <img class="pmedia" src="assets/chaya_boxing_pose.png" alt="Chhaya in RViz with both arms raised, driven live from a webcam" loading="lazy">
-                    <p class="pmedia-cap">Both arms up, mirroring whatever the operator was doing in front of the camera. No hardware in the loop.</p>
-                    <div class="pgallery" style="margin-top:.6rem">
-                        <figure><img src="assets/chaya_front_view.png" alt="OpenArm v2.0 seen head-on in RViz, both arms at rest" loading="lazy"><figcaption>Front, at rest</figcaption></figure>
-                        <figure><img src="assets/chaya_iso_view.png" alt="The same OpenArm v2.0 robot from a three-quarter angle" loading="lazy"><figcaption>Isometric</figcaption></figure>
-                    </div>
-                </div>
-            </div>
-            <div class="pcard" data-tag="AV.SYSTEM · 0.97">
-                <div class="picon">🚗</div>
-                <div class="pname">ADAPT - Autonomous Vehicle</div>
-                <div class="pdesc">Full-stack AD with smart parking. YOLO (80% mAP), sensor fusion, V2X, pure-pursuit control, CAN actuation. Deployed on NVIDIA Jetson hardware. Led an 8-engineer team end to end.</div>
-                <div class="ptags"><span class="ptag">ROS2</span><span class="ptag">C++</span><span class="ptag">Python</span><span class="ptag">YOLO</span><span class="ptag">Jetson</span><span class="ptag">V2X</span></div>
-                <a href="https://github.com/sca7r/work-in-autonomous-driving" target="_blank" class="proj-link" aria-label="View ADAPT - Autonomous Vehicle on GitHub">GitHub ↗</a>
-                <div class="pdemo">
-                    <div class="pdemo-label">▸ Hardware &amp; teaser</div>
-                    <video class="pmedia" src="assets/product.mp4" controls preload="metadata"></video>
-                    <p class="pmedia-cap">Project teaser.</p>
-                    <img class="pmedia" style="margin-top:.6rem" src="assets/adapt-hardware.jpeg" alt="ADAPT vehicle compute stack: Jetson, RealSense camera and LiDAR mounted in the chassis" loading="lazy">
-                    <p class="pmedia-cap">Onboard stack: Jetson compute, RealSense depth camera and LiDAR mounted in the 3D-printed chassis.</p>
-                </div>
-            </div>
-            <div class="pcard" data-tag="EE.TOOL · 0.95">
-                <div class="picon">🔧</div>
-                <div class="pname">ConvIO - Zonal E/E Tool</div>
-                <div class="pdesc">ML optimization for SDV architectures. 5-stage pipeline: KD-Tree, Dijkstra, K-means clustering. 62.8% wiring harness reduction on a real electric truck. Built at Daimler AG.</div>
-                <div class="ptags"><span class="ptag">Python</span><span class="ptag">PyQt5</span><span class="ptag">scikit-learn</span><span class="ptag">NetworkX</span><span class="ptag">Dijkstra</span></div>
-                <a href="https://github.com/sca7r/Zonal-convergence-gui" target="_blank" class="proj-link" aria-label="View ConvIO - Zonal E/E Tool on GitHub">GitHub ↗</a>
-                <div class="pdemo">
-                    <div class="pdemo-label">▸ Tool</div>
-                    <img class="pmedia" src="assets/convio.jpeg" alt="ConvIO GUI showing the zonal wiring harness network graph" loading="lazy">
-                    <p class="pmedia-cap">The control panel: chassis network graph, clustering controls, and wiring cost/weight comparison against the baseline.</p>
-                </div>
-            </div>
-            <div class="pcard" data-tag="AGENT · 0.98">
-                <div class="picon">🤖</div>
-                <div class="pname">LokalAgent - Agentic AI</div>
-                <div class="pdesc">Local privacy-first MoE AI system. ReAct reasoning, dynamic RAM management (8–10 GB), tool orchestration. Runs fully offline on consumer hardware.</div>
-                <div class="ptags"><span class="ptag">Python</span><span class="ptag">LangChain</span><span class="ptag">Ollama</span><span class="ptag">Docker</span><span class="ptag">REST APIs</span></div>
-                <a href="https://github.com/sca7r/LokalAgent--Local-Agentic-AI-with-Ollama-LangChain" target="_blank" class="proj-link" aria-label="View LokalAgent - Agentic AI on GitHub">GitHub ↗</a>
-                <div class="pdemo">
-                    <div class="pdemo-label">▸ UI</div>
-                    <img class="pmedia" src="assets/lokalagent-3.jpg" alt="LokalAgent chat interface landing screen" loading="lazy">
-                    <p class="pmedia-cap">Local chat UI: model picker, suggested prompts, and a fully offline inference pipeline.</p>
-                    <img class="pmedia" style="margin-top:.6rem" src="assets/lokalagent-2.jpg" alt="LokalAgent answering a reasoning question about quantum entanglement" loading="lazy">
-                    <p class="pmedia-cap">ReAct reasoning in action, running entirely on local hardware.</p>
-                </div>
-            </div>
-            <div class="pcard" data-tag="COPILOT · 0.96">
-                <div class="picon">🛡️</div>
-                <div class="pname">Claims Copilot - AI Context Engineering</div>
-                <div class="pdesc">AI copilot for insurance claims handlers, built on context engineering principles. Skill-based routing, regulatory guardrails, streaming inference, and a fully local eval pipeline with Claude-as-judge scoring on adversarial test cases.</div>
-                <div class="ptags"><span class="ptag">Python</span><span class="ptag">Ollama</span><span class="ptag">deepseek-r1</span><span class="ptag">Streamlit</span><span class="ptag">Context Engineering</span><span class="ptag">LLM Evals</span></div>
-                <a href="https://github.com/sca7r/claims-copilot" target="_blank" class="proj-link" aria-label="View Claims Copilot - AI Context Engineering on GitHub">GitHub ↗</a>
-                <div class="pdemo">
-                    <div class="pdemo-label">▸ Repo</div>
-                    <div class="pdemo-empty">Walkthrough in the repo README</div>
-                </div>
-            </div>
-            <div class="pcard" data-tag="MANIPULATOR · 0.94">
-                <div class="picon">🦾</div>
-                <div class="pname">Vision-Guided Robotic Manipulation</div>
-                <div class="pdesc">End-to-end robotic manipulation framework: custom 6-DOF arm, ROS 2 Jazzy, MoveIt 2 motion planning, Gazebo simulation, RGB-D perception, sim-to-real pick-and-place.</div>
-                <div class="ptags"><span class="ptag">ROS 2</span><span class="ptag">MoveIt 2</span><span class="ptag">Gazebo Harmonic</span><span class="ptag">RGB-D Vision</span></div>
-                <a href="https://github.com/sca7r/vision-robotic-arm" target="_blank" class="proj-link" aria-label="View Vision-Guided Robotic Manipulation on GitHub">GitHub ↗</a>
-                <div class="pdemo">
-                    <div class="pdemo-label">▸ RViz</div>
-                    <img class="pmedia" src="assets/visionarm.png" alt="Custom 6-DOF robotic arm URDF visualized in RViz with joint-state controls" loading="lazy">
-                    <p class="pmedia-cap">The 6-DOF arm URDF in RViz, joint-by-joint control before it goes into the Gazebo pick-and-place loop.</p>
-                </div>
-            </div>
-            <div class="pcard" data-tag="PERCEPTION · 0.97">
-                <div class="picon">🚗</div>
-                <div class="pname">DepthTrack - 3D Dashcam Perception</div>
-                <div class="pdesc">Real-time monocular perception pipeline. YOLOv8 detection, Depth Anything V2 depth estimation, ByteTrack tracking, collision-risk scoring, bird's-eye-view rendering, all from a single camera, no LiDAR.</div>
-                <div class="ptags"><span class="ptag">Python</span><span class="ptag">PyTorch</span><span class="ptag">YOLOv8</span><span class="ptag">OpenCV</span><span class="ptag">Transformers</span></div>
-                <a href="https://github.com/sca7r/DepthTrack" target="_blank" class="proj-link" aria-label="View DepthTrack - 3D Dashcam Perception on GitHub">GitHub ↗</a>
-                <div class="pdemo">
-                    <div class="pdemo-label">▸ Demo</div>
-                    <video class="pmedia" src="assets/depthtrack-sim.mp4" controls preload="metadata"></video>
-                    <p class="pmedia-cap">Live run: detection boxes, depth-based distance, and bird's-eye-view all rendered from one dashcam feed.</p>
-                </div>
-            </div>
-            <div class="pcard" data-tag="CHASSIS · 0.93">
-                <div class="picon">⚙️</div>
-                <div class="pname">Six-Wheel All-Terrain Robotic Chassis</div>
-                <div class="pdesc">Modular six-wheel chassis for off-road mobility and future autonomous use. Full CAD assembly: chassis frame, drivetrain, battery enclosure, motor mounts, wheel modules. Built for lightweight packaging and Design for Manufacturing.</div>
-                <div class="ptags"><span class="ptag">SolidWorks</span><span class="ptag">CAD Assembly</span><span class="ptag">DFM</span><span class="ptag">Drivetrain Design</span></div>
-                <div class="pdemo">
-                    <div class="pdemo-label">▸ CAD</div>
-                    <img class="pmedia" src="assets/6wheel.jpeg" alt="Six-wheel all-terrain robotic chassis CAD render" loading="lazy">
-                    <p class="pmedia-cap">Full assembly: rocker-style six-wheel drivetrain, motor mounts, and the battery/electronics enclosure up top.</p>
-                </div>
-            </div>
-            <div class="pcard" data-tag="EV.CHASSIS · 0.92">
-                <div class="picon">🔋</div>
-                <div class="pname">Electric Utility Vehicle</div>
-                <div class="pdesc">Design and analysis of a small EV: chassis, steering, suspension, braking, battery packaging. Backed by engineering calculations for steering geometry, braking, suspension, and battery sizing, validated via CAD and FEA.</div>
-                <div class="ptags"><span class="ptag">SolidWorks</span><span class="ptag">ANSYS</span><span class="ptag">FEA</span><span class="ptag">Suspension Design</span></div>
-                <div class="pdemo">
-                    <div class="pdemo-label">▸ Built &amp; simulated</div>
-                    <div class="pgallery">
-                        <figure><img src="assets/ev-challenge-1.jpeg" alt="Finished electric utility vehicle prototype" loading="lazy"><figcaption>Finished prototype</figcaption></figure>
-                        <figure><img src="assets/ev-challenge-2.jpeg" alt="Electric utility vehicle chassis frame CAD render" loading="lazy"><figcaption>Chassis frame, CAD</figcaption></figure>
-                    </div>
-                </div>
-            </div>
-            <div class="pcard" data-tag="MPC · 0.95">
-                <div class="picon">🏎️</div>
-                <div class="pname">Dynamic Bicycle MPC</div>
-                <div class="pdesc">Real-time autonomous driving controller with iterative MPC, LiDAR perception, Kalman tracking, obstacle avoidance, adaptive speed planning, and CARLA deployment.</div>
-                <div class="ptags"><span class="ptag">Python</span><span class="ptag">MPC</span><span class="ptag">CARLA</span><span class="ptag">CVXPY</span><span class="ptag">LiDAR</span></div>
-                <a href="https://github.com/sca7r/dynamic-car-mpc" target="_blank" class="proj-link" aria-label="View Dynamic Bicycle MPC on GitHub">GitHub ↗</a>
-                <div class="pdemo">
-                    <div class="pdemo-label">▸ Sims</div>
-                    <div class="pvideos">
-                        <figure><video src="assets/dynamic-mpc-carla-sim.mp4" controls preload="metadata"></video><figcaption>CARLA closed-loop deployment</figcaption></figure>
-                        <figure><video src="assets/dynamic-mpc-pygame-sim.mp4" controls preload="metadata"></video><figcaption>Pygame kinematic bicycle-model testbed</figcaption></figure>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <details class="more-toggle">
-            <summary>+ 8 more builds</summary>
-            <div class="more-grid">
-                <div class="pcard" data-tag="RAG · 0.93">
-                    <div class="picon">📄</div>
-                    <div class="pname">Local RAG for PDFs</div>
-                    <div class="pdesc">Document Q&amp;A with local LLMs, Qdrant vector DB, Docker. ONNX INT8 quantized cross-encoder for 3–4x speedup. Server-Sent Events for real-time streaming.</div>
-                    <div class="ptags"><span class="ptag">Python</span><span class="ptag">FastAPI</span><span class="ptag">Qdrant</span><span class="ptag">Docker</span><span class="ptag">ONNX</span></div>
-                    <a href="https://github.com/sca7r/Local-Embeddings-RAG" target="_blank" class="proj-link" aria-label="View Local RAG for PDFs on GitHub">GitHub ↗</a>
-                    <div class="pdemo">
-                        <div class="pdemo-label">▸ UI</div>
-                        <img class="pmedia" src="assets/local-rag-1.jpg" alt="Local RAG assistant answering a question over an uploaded PDF" loading="lazy">
-                        <p class="pmedia-cap">Ask-your-document UI: answers grounded in the indexed PDF, sources cited inline.</p>
-                        <img class="pmedia" style="margin-top:.6rem" src="assets/local-rag-2.jpg" alt="Local RAG assistant empty state prompting a PDF upload" loading="lazy">
-                        <p class="pmedia-cap">Landing state: drop a PDF, get suggested questions to start from.</p>
-                    </div>
-                </div>
-                <div class="pcard" data-tag="DMS · 0.96">
-                    <div class="picon">👁</div>
-                    <div class="pname">Driver Monitoring System</div>
-                    <div class="pdesc">Real-time CV tracking 478 facial + 21 hand landmarks. Eye Aspect Ratio drowsiness detection. FastAPI dashboard with MJPEG streaming &amp; alerts.</div>
-                    <div class="ptags"><span class="ptag">Python</span><span class="ptag">OpenCV</span><span class="ptag">MediaPipe</span><span class="ptag">FastAPI</span><span class="ptag">Qt</span></div>
-                    <a href="https://github.com/sca7r/hand-and-face-tracking-with-sleep-awake-detection" target="_blank" class="proj-link" aria-label="View Driver Monitoring System on GitHub">GitHub ↗</a>
-                    <div class="pdemo">
-                        <div class="pdemo-label">▸ Demo</div>
-                        <video class="pmedia" src="assets/driver-monitor.mp4" controls preload="none"></video>
-                        <p class="pmedia-cap">Live dashboard: landmark tracking and Eye Aspect Ratio flagging drowsiness in real time.</p>
-                    </div>
-                </div>
-                <div class="pcard" data-tag="FUSION · 0.95">
-                    <div class="picon">📡</div>
-                    <div class="pname">Multi-Sensor Fusion</div>
-                    <div class="pdesc">LiDAR-camera fusion for object detection. Temporal sync &amp; spatial alignment. Enhanced reliability under dynamic lighting.</div>
-                    <div class="ptags"><span class="ptag">C++</span><span class="ptag">Python</span><span class="ptag">LiDAR</span><span class="ptag">Sensor Fusion</span></div>
-                    <a href="https://github.com/sca7r/work-in-autonomous-driving" target="_blank" class="proj-link" aria-label="View Multi-Sensor Fusion on GitHub">GitHub ↗</a>
-                    <div class="pdemo">
-                        <div class="pdemo-label">▸ RViz</div>
-                        <img class="pmedia" src="assets/multi-sensor-fusion.png" alt="RViz view of fused LiDAR and camera detections around the vehicle" loading="lazy">
-                        <p class="pmedia-cap">Fused detections: color-coded clusters from LiDAR and camera aligned in a shared frame.</p>
-                    </div>
-                </div>
-                <div class="pcard" data-tag="EV.KIT · 0.91">
-                    <div class="picon">🔌</div>
-                    <div class="pname">Aakruti - Universal EV Conversion Kit</div>
-                    <div class="pdesc">Universal electric powertrain conversion kit for retrofitting existing vehicle platforms. CAD packaging of motor, battery, inverter, transfer case, and VCU with centre-of-gravity and structural layout constraints, plus engineering calculations for drivetrain integration, battery placement, and component selection.</div>
-                    <div class="ptags"><span class="ptag">SolidWorks</span><span class="ptag">Powertrain Integration</span><span class="ptag">Component Packaging</span></div>
-                    <div class="pdemo">
-                        <div class="pdemo-label">▸ CAD</div>
-                        <div class="pgallery">
-                            <figure><img src="assets/aakruti-side.jpeg" alt="Aakruti EV conversion kit chassis, side view" loading="lazy"><figcaption>Side view</figcaption></figure>
-                            <figure><img src="assets/aakruti-top.jpeg" alt="Aakruti EV conversion kit, top view showing motor and battery layout" loading="lazy"><figcaption>Top view - motor &amp; battery layout</figcaption></figure>
-                            <figure><img src="assets/aakruti-1.jpeg" alt="Aakruti EV conversion kit, isometric view" loading="lazy"><figcaption>Isometric</figcaption></figure>
-                        </div>
-                    </div>
-                </div>
-                <div class="pcard" data-tag="AEB · 0.94">
-                    <div class="picon">🛑</div>
-                    <div class="pname">Autonomous Emergency Braking</div>
-                    <div class="pdesc">Real-time AEB with LiDAR obstacle detection &amp; distance estimation. Braking decision logic with data logging &amp; performance evaluation.</div>
-                    <div class="ptags"><span class="ptag">Python</span><span class="ptag">LiDAR</span><span class="ptag">Safety Systems</span></div>
-                    <a href="https://github.com/sca7r/work-in-autonomous-driving" target="_blank" class="proj-link" aria-label="View Autonomous Emergency Braking on GitHub">GitHub ↗</a>
-                    <div class="pdemo">
-                        <div class="pdemo-label">▸ Trigger &amp; RViz</div>
-                        <img class="pmedia" src="assets/aeb-rviz.png" alt="RViz view of AEB obstacle detections and path in front of the vehicle" loading="lazy">
-                        <p class="pmedia-cap">Detections ahead of the vehicle feeding the braking decision logic.</p>
-                        <img class="pmedia" style="margin-top:.6rem" src="assets/aeb-stop-signal.png" alt="Terminal output of the /stop ROS2 topic toggling between false and true" loading="lazy">
-                        <p class="pmedia-cap">Braking decision verified live over the <code>/stop</code> topic.</p>
-                    </div>
-                </div>
-                <div class="pcard" data-tag="TRAJ · 0.93">
-                    <div class="picon">🛤</div>
-                    <div class="pname">Trajectory Planning &amp; Parking</div>
-                    <div class="pdesc">Waypoint pathfinding with parking maneuvers. Real-time obstacle avoidance via multi-sensor fusion. Smooth transitions &amp; space alignment.</div>
-                    <div class="ptags"><span class="ptag">Python</span><span class="ptag">ROS2</span><span class="ptag">Path Planning</span></div>
-                    <a href="https://github.com/sca7r/work-in-autonomous-driving/tree/main/trajectory" target="_blank" class="proj-link" aria-label="View Trajectory Planning &amp; Parking on GitHub">GitHub ↗</a>
-                    <div class="pdemo">
-                        <div class="pdemo-label">▸ Sims</div>
-                        <div class="pvideos">
-                            <figure><video class="pmedia" src="assets/trajectory.mp4" controls preload="none"></video><figcaption>Waypoint pathfinding with real-time obstacle avoidance.</figcaption></figure>
-                            <figure><video class="pmedia" src="assets/parking.mp4" controls preload="none"></video><figcaption>Parking maneuver: smooth transitions into the target space.</figcaption></figure>
-                        </div>
-                    </div>
-                </div>
-                <div class="pcard" data-tag="V2X · 0.96">
-                    <div class="picon">📶</div>
-                    <div class="pname">V2X Transceiver Module</div>
-                    <div class="pdesc">ETSI ITS messaging hub (CAM, CPM, EVCSN). Serialization over ROS2 with low latency &amp; robust error handling for infrastructure-vehicle comms.</div>
-                    <div class="ptags"><span class="ptag">C++</span><span class="ptag">ROS2</span><span class="ptag">V2X</span><span class="ptag">ETSI ITS</span></div>
-                    <a href="https://github.com/sca7r/work-in-autonomous-driving/tree/main/transceiver" target="_blank" class="proj-link" aria-label="View V2X Transceiver Module on GitHub">GitHub ↗</a>
-                    <div class="pdemo">
-                        <div class="pdemo-label">▸ Field test</div>
-                        <img class="pmedia" src="assets/v2x-field-test.jpeg" alt="Field-testing the V2X transceiver rig with a roadside unit antenna, on a laptop outdoors" loading="lazy">
-                        <p class="pmedia-cap">Outdoor test rig: roadside-unit antenna and cellular V2X modem streaming into the transceiver over a live laptop session.</p>
-                        <img class="pmedia" style="margin-top:.6rem" src="assets/v2x-architecture.jpeg" alt="V2X system architecture diagram showing perception-to-CPM pipeline between two OBUs" loading="lazy">
-                        <p class="pmedia-cap">Pipeline: detections serialized into an ETSI CPM, sent raw over the air, and rebuilt into ROS2 markers on the receiving OBU.</p>
-                    </div>
-                </div>
-                <div class="pcard" data-tag="REQ.TRACK · 0.90">
-                    <div class="picon">📊</div>
-                    <div class="pname">Requirements Tracker - Full-Stack System</div>
-                    <div class="pdesc">Requirements management platform with MoSCoW prioritization, lifecycle workflows, and effort estimation. Built on ASP.NET Core and React with a strongly typed API contract.</div>
-                    <div class="ptags"><span class="ptag">ASP.NET Core</span><span class="ptag">C#</span><span class="ptag">React</span><span class="ptag">TypeScript</span><span class="ptag">PostgreSQL</span></div>
-                    <a href="https://github.com/sca7r/Requirements-Tracker" target="_blank" class="proj-link" aria-label="View Requirements Tracker - Full-Stack System on GitHub">GitHub ↗</a>
-                    <div class="pdemo">
-                        <div class="pdemo-label">▸ Repo</div>
-                        <div class="pdemo-empty">Walkthrough in the repo README</div>
-                    </div>
-                </div>
-                <a href="https://github.com/sca7r" target="_blank" class="pcard pcard-more">
-                    <div class="picon" style="border-radius:50%">🔗</div>
-                    <div class="pname">More on GitHub</div>
-                    <div class="pdesc" style="font-size:.8rem">Explore all repos &amp; experiments</div>
-                    <div class="mono" style="margin-top:.4rem;font-size:.68rem;color:var(--accent-text)">github.com/sca7r ↗</div>
-                </a>
-            </div>
+    <section class="page" id="projects">
+        <h2>Other things I’ve built</h2>
+        <ul class="projects">
+            <li>
+                <div class="media"><img src="assets/convio.jpeg" alt="ConvIO GUI showing the zonal wiring harness network graph" loading="lazy"></div>
+                <h3>ConvIO: Zonal E/E Tool</h3>
+                <p>ML optimization for SDV architectures. 5-stage pipeline: KD-Tree, Dijkstra, K-means clustering. 62.8% wiring harness reduction on a real electric truck. Built at Daimler Truck AG.</p>
+                <p class="with">Python, PyQt5, scikit-learn, NetworkX, Dijkstra</p>
+                <a href="https://github.com/sca7r/Zonal-convergence-gui" target="_blank" rel="noopener" aria-label="ConvIO: Zonal E/E Tool on GitHub">GitHub ↗</a>
+            </li>
+            <li>
+                <div class="media"><img src="assets/lokalagent-3.jpg" alt="LokalAgent chat interface landing screen" loading="lazy"></div>
+                <h3>LokalAgent: Agentic AI</h3>
+                <p>Local privacy-first MoE AI system. ReAct reasoning, dynamic RAM management (8–10 GB), tool orchestration. Runs fully offline on consumer hardware.</p>
+                <p class="with">Python, LangChain, Ollama, Docker, REST APIs</p>
+                <a href="https://github.com/sca7r/LokalAgent--Local-Agentic-AI-with-Ollama-LangChain" target="_blank" rel="noopener" aria-label="LokalAgent: Agentic AI on GitHub">GitHub ↗</a>
+            </li>
+            <li>
+                <h3>Claims Copilot: AI Context Engineering</h3>
+                <p>AI copilot for insurance claims handlers, built on context engineering principles. Skill-based routing, regulatory guardrails, streaming inference, and a fully local eval pipeline with Claude-as-judge scoring on adversarial test cases.</p>
+                <p class="with">Python, Ollama, deepseek-r1, Streamlit, Context Engineering, LLM Evals</p>
+                <a href="https://github.com/sca7r/claims-copilot" target="_blank" rel="noopener" aria-label="Claims Copilot: AI Context Engineering on GitHub">GitHub ↗</a>
+            </li>
+            <li>
+                <div class="media"><video src="assets/depthtrack-sim.mp4" controls preload="metadata"></video></div>
+                <h3>DepthTrack: 3D Dashcam Perception</h3>
+                <p>Real-time monocular perception pipeline. YOLOv8 detection, Depth Anything V2 depth estimation, ByteTrack tracking, collision-risk scoring, bird's-eye-view rendering, all from a single camera, no LiDAR.</p>
+                <p class="with">Python, PyTorch, YOLOv8, OpenCV, Transformers</p>
+                <a href="https://github.com/sca7r/DepthTrack" target="_blank" rel="noopener" aria-label="DepthTrack: 3D Dashcam Perception on GitHub">GitHub ↗</a>
+            </li>
+            <li>
+                <div class="media"><img src="assets/6wheel.jpeg" alt="Six-wheel all-terrain robotic chassis CAD render" loading="lazy"></div>
+                <h3>Six-Wheel All-Terrain Robotic Chassis</h3>
+                <p>Modular six-wheel chassis for off-road mobility and future autonomous use. Full CAD assembly: chassis frame, drivetrain, battery enclosure, motor mounts, wheel modules. Built for lightweight packaging and Design for Manufacturing.</p>
+                <p class="with">SolidWorks, CAD Assembly, DFM, Drivetrain Design</p>
+            </li>
+            <li>
+                <div class="media"><img src="assets/ev-challenge-1.jpeg" alt="Finished electric utility vehicle prototype" loading="lazy"></div>
+                <h3>Electric Utility Vehicle</h3>
+                <p>Design and analysis of a small EV: chassis, steering, suspension, braking, battery packaging. Backed by engineering calculations for steering geometry, braking, suspension, and battery sizing, validated via CAD and FEA.</p>
+                <p class="with">SolidWorks, ANSYS, FEA, Suspension Design</p>
+            </li>
+            <li>
+                <div class="media"><video src="assets/dynamic-mpc-carla-sim.mp4" controls preload="metadata"></video></div>
+                <h3>Dynamic Bicycle MPC</h3>
+                <p>Real-time autonomous driving controller with iterative MPC, LiDAR perception, Kalman tracking, obstacle avoidance, adaptive speed planning, and CARLA deployment.</p>
+                <p class="with">Python, MPC, CARLA, CVXPY, LiDAR</p>
+                <a href="https://github.com/sca7r/dynamic-car-mpc" target="_blank" rel="noopener" aria-label="Dynamic Bicycle MPC on GitHub">GitHub ↗</a>
+            </li>
+        </ul>
+        <details>
+            <summary>4 more projects</summary>
+            <ul class="projects">
+            <li>
+                <div class="media"><img src="assets/local-rag-1.jpg" alt="Local RAG assistant answering a question over an uploaded PDF" loading="lazy"></div>
+                <h3>Local RAG for PDFs</h3>
+                <p>Document Q&amp;A with local LLMs, Qdrant vector DB, Docker. ONNX INT8 quantized cross-encoder for 3–4x speedup. Server-Sent Events for real-time streaming.</p>
+                <p class="with">Python, FastAPI, Qdrant, Docker, ONNX</p>
+                <a href="https://github.com/sca7r/Local-Embeddings-RAG" target="_blank" rel="noopener" aria-label="Local RAG for PDFs on GitHub">GitHub ↗</a>
+            </li>
+            <li>
+                <div class="media"><video src="assets/driver-monitor.mp4" controls preload="none"></video></div>
+                <h3>Driver Monitoring System</h3>
+                <p>Real-time CV tracking 478 facial + 21 hand landmarks. Eye Aspect Ratio drowsiness detection. FastAPI dashboard with MJPEG streaming &amp; alerts.</p>
+                <p class="with">Python, OpenCV, MediaPipe, FastAPI, Qt</p>
+                <a href="https://github.com/sca7r/hand-and-face-tracking-with-sleep-awake-detection" target="_blank" rel="noopener" aria-label="Driver Monitoring System on GitHub">GitHub ↗</a>
+            </li>
+            <li>
+                <div class="media"><img src="assets/aakruti-side.jpeg" alt="Aakruti EV conversion kit chassis, side view" loading="lazy"></div>
+                <h3>Aakruti: Universal EV Conversion Kit</h3>
+                <p>Universal electric powertrain conversion kit for retrofitting existing vehicle platforms. CAD packaging of motor, battery, inverter, transfer case, and VCU with centre-of-gravity and structural layout constraints, plus engineering calculations for drivetrain integration, battery placement, and component selection.</p>
+                <p class="with">SolidWorks, Powertrain Integration, Component Packaging</p>
+            </li>
+            <li>
+                <h3>Requirements Tracker: Full-Stack System</h3>
+                <p>Requirements management platform with MoSCoW prioritization, lifecycle workflows, and effort estimation. Built on ASP.NET Core and React with a strongly typed API contract.</p>
+                <p class="with">ASP.NET Core, C#, React, TypeScript, PostgreSQL</p>
+                <a href="https://github.com/sca7r/Requirements-Tracker" target="_blank" rel="noopener" aria-label="Requirements Tracker: Full-Stack System on GitHub">GitHub ↗</a>
+            </li>
+            </ul>
         </details>
     </section>
 
-    <section id="hobbies" class="wrap">
-        <div class="sheet-head">
-            <span class="sheet-no">SHEET 06/07</span>
-            <h2 class="sheet-title">When the compiler is resting</h2>
-            <span class="sheet-meta">Off-duty.log</span>
-        </div>
-        <div class="hobby-grid">
-            <div class="hobby"><img class="hobby-photo" src="assets/football.jpeg" alt="Playing football" loading="lazy"><div class="t">Football</div><div class="d">Playing Kreisliga in Germany. Former captain &amp; Player of the Match at Reliance Cup.</div></div>
-            <div class="hobby"><div class="hobby-photo-row"><img class="hobby-photo" src="assets/skydiving.jpeg" alt="Skydiving" loading="lazy"><img class="hobby-photo" src="assets/scubadiving.jpeg" alt="Scuba diving" loading="lazy"><img class="hobby-photo" src="assets/bungee.jpeg" alt="Bungee jumping" loading="lazy"></div><div class="t">Trekking &amp; Extreme Sports</div><div class="d">Mountains, altitude, skydiving, scuba diving, and questionable decisions at high speeds.</div></div>
-            <div class="hobby"><img class="hobby-photo" src="assets/running.jpeg" alt="Running" loading="lazy"><div class="t">Running</div><div class="d">Chasing PRs and sunrise views through Stuttgart's trails.</div></div>
-            <div class="hobby"><div class="hobby-photo-row"><img class="hobby-photo" src="assets/explore1.jpeg" alt="German Christmas market" loading="lazy"><img class="hobby-photo" src="assets/explore2.jpeg" alt="Porsche museum, Stuttgart" loading="lazy"><img class="hobby-photo" src="assets/explore3.jpeg" alt="Eiffel Tower, Paris" loading="lazy"></div><div class="t">Exploring</div><div class="d">Always planning the next trip across Europe.</div></div>
-            <div class="hobby"><div class="ic">🍳</div><div class="t">Cooking</div><div class="d">Indian spices meet German efficiency, experimental kitchen engineer.</div></div>
-            <div class="hobby"><div class="ic">💻</div><div class="t">Building Stuff</div><div class="d">Side projects, hobby robots, and this very portfolio.</div></div>
-        </div>
-    </section>
-
-    <section id="contact" class="wrap-tight">
-        <div class="sheet-head">
-            <span class="sheet-no">SHEET 07/07</span>
-            <h2 class="sheet-title">Let's build something</h2>
-            <span class="sheet-meta">Transmit</span>
-        </div>
-        <p class="contact-desc">Open to full-time roles in AI, robotics, autonomous driving, mechanical &amp; software engineering. Based in Stuttgart, Germany. Open to relocate. Post-study visa, eligible for immediate employment.</p>
-        <div class="resume-banner">
-            <p class="t">Want my résumé?</p>
-            <p class="d">Drop me a line ✦</p>
-            <a href="mailto:harsh23patil96@gmail.com" class="btn btn-primary">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 7l10 7 10-7"/></svg>
-                Send me an email
-            </a>
-        </div>
-        <div style="display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;margin-bottom:2rem">
-            <a href="mailto:harsh23patil96@gmail.com" class="citem-icon" title="Email">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 7l10 7 10-7"/></svg>
-            </a>
-            <a href="https://www.linkedin.com/in/ha7shpatil" target="_blank" class="citem-icon" title="LinkedIn">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-            </a>
-            <a href="https://github.com/sca7r" target="_blank" class="citem-icon" title="GitHub">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
-            </a>
+    <section class="page" id="about">
+        <h2>About me</h2>
+        <div class="about">
+            <img src="assets/trek1.jpeg" alt="Harshawardhan Patil, trekking" loading="lazy">
+            <div>
+                <p>I'm <strong>Harshawardhan Patil</strong>, but Harsh works just fine (unless I break production, then it's "the new guy"). Recent M.Eng. grad in <strong>Autonomous Driving</strong> from Hochschule Coburg (Grade 1.9, Thesis 1.0 at Daimler Truck AG), with a mechanical engineering backbone and a dangerous obsession with making machines intelligent.</p>
+                <p>From building computer vision defect-detection systems at <strong>Bosch</strong>, to developing zonal E/E architecture tools at <strong>Daimler Truck AG</strong>, to leading an 8-person autonomous driving team building a robot from scratch: I thrive where <strong>hardware meets software meets AI</strong>. Also, I captain football teams and play in a German Kreisliga. Multitasking is kind of my thing.</p>
+                <p>Outside of automotive, I build with <strong>generative &amp; agentic AI</strong> for fun and for keeps: local LLM agents with tool orchestration, RAG pipelines, and eval-driven copilots that get judged on adversarial test cases before they ship, not after.</p>
+                <div class="off">
+                    <figure><img src="assets/football.jpeg" alt="Playing football" loading="lazy"><figcaption>Football, in the Kreisliga</figcaption></figure>
+                    <figure><img src="assets/skydiving.jpeg" alt="Skydiving" loading="lazy"><figcaption>Skydiving</figcaption></figure>
+                    <figure><img src="assets/scubadiving.jpeg" alt="Scuba diving" loading="lazy"><figcaption>Scuba diving</figcaption></figure>
+                    <figure><img src="assets/running.jpeg" alt="Running" loading="lazy"><figcaption>Running around Stuttgart</figcaption></figure>
+                    <figure><img src="assets/explore2.jpeg" alt="Porsche museum, Stuttgart" loading="lazy"><figcaption>Exploring Europe</figcaption></figure>
+                </div>
+            </div>
         </div>
     </section>
     </main>
 
-    <footer>
-        <p>Designed &amp; built by <span>Harsh Patil</span> · Stuttgart, Germany · 2026</p>
-    </footer>
+    <div class="contact" id="contact">
+        <section class="page">
+            <h2>Let’s build something</h2>
+            <p>I’m open to full-time roles in robotics, robot learning and autonomous driving. Based in Stuttgart, open to relocate. I have a post-study visa and can start immediately. Email me and I’ll send my résumé.</p>
+            <div class="actions">
+                <a class="btn main" href="mailto:harsh23patil96@gmail.com">Email me</a>
+                <a class="btn" href="https://www.linkedin.com/in/ha7shpatil" target="_blank" rel="noopener">LinkedIn</a>
+                <a class="btn" href="https://github.com/sca7r" target="_blank" rel="noopener">GitHub</a>
+            </div>
+        </section>
+    </div>
 
-    <script>
-        // ruler ticks
-        (function () {
-            var ruler = document.getElementById('ruler');
-            var n = Math.ceil(innerWidth / 24);
-            var html = '';
-            for (var i = 0; i < n; i++) html += '<span data-n="' + (i * 24) + '"></span>';
-            ruler.innerHTML = html;
-        })();
-
-        // typewriter
-        var phrases = ["AI & Robotics Engineer", "Mechanical Systems Engineer", "Autonomous Driving Specialist", "Computer Vision & ML", "Daimler AG · Bosch · HS Coburg", "Stuttgart, Germany 🇩🇪"];
-        var pi = 0, ci = 0, del = false;
-        var tw = document.getElementById("tw");
-        var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-        function type() {
-            var ph = phrases[pi];
-            if (!del) {
-                tw.textContent = ph.slice(0, ++ci);
-                if (ci === ph.length) { del = true; setTimeout(type, 2000); return; }
-            } else {
-                tw.textContent = ph.slice(0, --ci);
-                if (ci === 0) { del = false; pi = (pi + 1) % phrases.length; }
-            }
-            setTimeout(type, del ? 45 : 75);
+    <script type="module">
+        // Live 3D on wide screens only; phones, old browsers and failed loads keep the still image.
+        const hero = document.getElementById('hero');
+        const wide = matchMedia('(min-width: 1001px)');
+        async function start() {
+            if (!wide.matches) return;
+            const { stage } = await import('./robots.js');
+            const labels = Object.fromEntries([...document.querySelectorAll('[data-robot]')].map(a => [a.dataset.robot, a]));
+            const s = stage(document.getElementById('scene'), Object.keys(labels), { labels, shift: () => 0.17 });
+            await s.ready;
+            hero.classList.add('live');
+            const loose = document.getElementById('loose'), hint = document.getElementById('hint'); let on = false;
+            loose.hidden = false;
+            loose.onclick = () => {
+                s.setLoose(on = !on);
+                loose.textContent = on ? 'Hold still' : 'Let the robots loose';
+                hint.textContent = on ? 'They follow your cursor' : 'At true relative scale';
+            };
         }
-        if (reduced) { tw.textContent = phrases[0]; } else { type(); }
-
-        // theme toggle
-        var h = document.documentElement, tIcon = document.getElementById("tIcon"), tLabel = document.getElementById("tLabel");
-        var themeBtn = document.querySelector(".theme-btn");
-        function syncThemeBtn() {
-            var dark = h.getAttribute("data-theme") === "dark";
-            tIcon.textContent = dark ? "☀" : "☾";
-            tLabel.textContent = dark ? "Light" : "Dark";
-            themeBtn.setAttribute("aria-pressed", dark);
-        }
-        function toggleTheme() {
-            var newTheme = h.getAttribute("data-theme") === "dark" ? "light" : "dark";
-            h.setAttribute("data-theme", newTheme);
-            localStorage.setItem("theme", newTheme);
-            syncThemeBtn();
-        }
-        syncThemeBtn();
-
-        // mobile menu
-        function toggleMenu() {
-            var open = document.getElementById("navLinks").classList.toggle("open");
-            document.querySelector(".hamburger").setAttribute("aria-expanded", open);
-        }
-
-        // nav active state
-        var secs = document.querySelectorAll("section[id]");
-        var navA = document.querySelectorAll(".nav-links a");
-        addEventListener("scroll", function () {
-            var c = "";
-            secs.forEach(function (s) { if (scrollY >= s.offsetTop - 140) c = s.id; });
-            navA.forEach(function (a) { a.classList.toggle("active", a.getAttribute("href") === "#" + c); });
-        }, { passive: true });
-        navA.forEach(function (a) { a.addEventListener("click", function () {
-            document.getElementById("navLinks").classList.remove("open");
-            document.querySelector(".hamburger").setAttribute("aria-expanded", "false");
-        }); });
-
-        // stat count-up
-        var statEls = document.querySelectorAll(".stat-num");
-        var statData = [];
-        statEls.forEach(function (el) {
-            var m = el.textContent.match(/^([\d.]+)(.*)$/);
-            if (!m) return;
-            statData.push({ el: el, target: parseFloat(m[1]), decimals: (m[1].split('.')[1] || '').length, suffix: m[2] });
-            el.textContent = '0' + m[2];
-        });
-        if (reduced) {
-            statData.forEach(function (d) { d.el.textContent = d.target + d.suffix; });
-        } else if ('IntersectionObserver' in window && statData.length) {
-            var io = new IntersectionObserver(function (entries, obs) {
-                entries.forEach(function (entry) {
-                    if (!entry.isIntersecting) return;
-                    obs.unobserve(entry.target);
-                    var d = statData.find(function (x) { return x.el === entry.target; });
-                    var start = performance.now(), dur = 900;
-                    function frame(t) {
-                        var p = Math.min(1, (t - start) / dur);
-                        var eased = 1 - Math.pow(1 - p, 3);
-                        d.el.textContent = (d.target * eased).toFixed(d.decimals) + d.suffix;
-                        if (p < 1) requestAnimationFrame(frame);
-                    }
-                    requestAnimationFrame(frame);
-                });
-            }, { threshold: .6 });
-            statEls.forEach(function (el) { io.observe(el); });
-        } else {
-            statData.forEach(function (d) { d.el.textContent = d.target + d.suffix; });
-        }
-
-        // experience timeline
-        var tlData = [
-            { id: 'bosch', year: '2023', role: 'Project Trainee', co: 'Bosch Ltd. · Nashik, India', period: 'Jan 2023 - Jul 2023', desc: 'Designed & deployed a Cognex-based 2D CV pipeline for real-time defect detection of fuel injectors on high-speed conveyors. Integrated camera, lighting & optics for industrial-grade image acquisition.' },
-            { id: 'coburg', year: "'23–'25", role: 'Autonomous Systems Engineer & Scrum Master', co: 'Hochschule Coburg · Germany', period: 'Oct 2023 - Feb 2025', desc: 'Led an 8-engineer team building ADAPT, a full-stack AD & automated parking solution with ROS2. YOLO object detection (80% mAP), LiDAR/camera sensor fusion, V2X comms, trajectory planning, CAN actuation. Deployed on NVIDIA Jetson.' },
-            { id: 'daimler', year: '2025', role: 'Software & Systems Engineer', co: 'Daimler AG · Stuttgart, Germany', period: 'Apr 2025 - Sep 2025', desc: 'Developed ConvIO, an ML framework automating domain-to-zonal E/E architecture for SDVs. 62.8% wiring harness reduction on a real electric truck (377 I/O points). PyQt5 MVC GUI, 10K Monte Carlo validation, Dijkstra routing. International team across DE, US, TR, BR, CN, IN. Thesis grade: 1.0.' },
-            { id: 'next', year: '2026', role: 'Your Next Engineer', co: 'Could be your company ✦', period: 'Available now', desc: 'Ready for full-time roles in AI, robotics, autonomous driving, and mechanical/software engineering. Post-study visa in Germany, eligible for immediate employment, open to relocate.' }
-        ];
-        var tlNodes = document.getElementById('tlNodes'), tlPanel = document.getElementById('tlPanel');
-        tlNodes.innerHTML = tlData.map(function (d) {
-            return '<button class="tl-node" data-id="' + d.id + '"><span class="tl-mark"></span><span class="tl-label">' + d.co.split('·')[0].trim() + '</span><span class="tl-year">' + d.year + '</span></button>';
-        }).join('');
-        function renderTl(id) {
-            var d = tlData.find(function (x) { return x.id === id; });
-            document.querySelectorAll('.tl-node').forEach(function (n) { n.classList.toggle('active', n.dataset.id === id); });
-            tlPanel.innerHTML = '<div class="tl-role">' + d.role + '</div><div class="tl-co">' + d.co + '</div><div class="tl-period mono">' + d.period + '</div><div class="tl-desc">' + d.desc + '</div>';
-        }
-        tlNodes.querySelectorAll('.tl-node').forEach(function (btn) {
-            btn.addEventListener('click', function () { renderTl(btn.dataset.id); });
-        });
-        renderTl('daimler');
-
-        // crosshair cursor (desktop, fine pointer only)
-        if (matchMedia('(hover: hover) and (pointer: fine)').matches && !reduced) {
-            var dot = document.getElementById('cursor-dot');
-            var raf = null, tx = 0, ty = 0;
-            addEventListener('mousemove', function (e) {
-                tx = e.clientX; ty = e.clientY;
-                dot.style.opacity = '.6';
-                if (!raf) raf = requestAnimationFrame(function () {
-                    dot.style.transform = 'translate(' + tx + 'px,' + ty + 'px) translate(-50%,-50%)';
-                    raf = null;
-                });
-            }, { passive: true });
-            document.addEventListener('mouseleave', function () { dot.style.opacity = '0'; });
-        }
+        wide.addEventListener('change', () => start().catch(console.warn), { once: true });
+        start().catch(console.warn);
     </script>
+    <footer class="page">Designed and built by Harsh Patil, Stuttgart, 2026. The robot models are drawn from their own CAD.</footer>
 </body>
 </html>

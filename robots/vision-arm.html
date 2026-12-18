@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Vision arm | Harsh Patil</title>
+    <meta name="description" content="A 3D-printed arm that takes a command like “red left”, picks up the red cube and puts it where you asked.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2216%22 fill=%22%23141414%22/><text x=%2250%22 y=%2268%22 font-family=%22Arial,sans-serif%22 font-weight=%22900%22 font-size=%2255%22 fill=%22%23e0632a%22 text-anchor=%22middle%22>H</text></svg>">
+    <meta property="og:title" content="Vision arm | Harsh Patil">
+    <meta property="og:description" content="A 3D-printed arm that takes a command like “red left”, picks up the red cube and puts it where you asked.">
+    <meta property="og:image" content="https://sca7r.github.io/Portfolio/robots/card-vision-arm.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../site.css">
+    <script>
+        var saved = localStorage.getItem('theme');
+        document.documentElement.dataset.theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        function toggleTheme() {
+            var d = document.documentElement.dataset;
+            localStorage.setItem('theme', d.theme = d.theme === 'dark' ? 'light' : 'dark');
+        }
+    </script>
+    <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
+    <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "01a2c1a68eeb436b8fc701a3a16f463d"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+    <header class="top">
+        <nav class="page" aria-label="Main">
+            <a class="me" href="../index.html">Harsh Patil</a>
+            <a href="../index.html#robots">Robots</a>
+            <a href="../index.html#experience">Experience</a>
+            <a href="../index.html#projects">Projects</a>
+            <a href="../index.html#contact">Contact</a>
+            <button type="button" onclick="toggleTheme()" aria-label="Switch between light and dark">Light / dark</button>
+        </nav>
+    </header>
+
+    <main class="page">
+        <div class="robot-head">
+            <div>
+                <h1>Vision arm</h1>
+                <p class="lede">A 3D-printed arm that takes a command like “red left”, picks up the red cube and puts it where you asked.</p>
+                <div class="actions"><a class="btn main" href="https://github.com/sca7r/vision-robotic-arm" target="_blank" rel="noopener">GitHub</a></div>
+            </div>
+            <div>
+                <div class="view" data-view="arm"><canvas aria-label="3D model of Vision arm" role="img"></canvas><img src="vision-arm.webp" alt=""></div>
+                <p class="cap">A pick-and-place cycle drawn from the arm’s own kinematics. Drag to look around.</p>
+            </div>
+        </div>
+        <dl class="facts"><div><dt>Placement</dt><dd>within 1 to 5 mm</dd></div><div><dt>Cube detection</dt><dd>within 1.5 to 2.4 mm</dd></div><div><dt>Stack</dt><dd>ROS 2 Jazzy, MoveIt 2, Gazebo</dd></div><div><dt>Where it runs</dt><dd>simulation</dd></div></dl>
+        <div class="story">
+            <div><h2>The idea</h2><div>
+                <p>A 3D-printed arm with six joints, a two-jaw gripper and a depth camera on its wrist. It had no ROS support at all, so I built the whole stack from the robot model up: simulation, control, motion planning, perception and tasks.</p></div></div>
+            <div><h2>How a job runs</h2><div>
+                <ul><li>It goes home, so the camera has a clear view.</li><li>It detects the cubes and works out where each one is.</li><li>It plans a collision-free path, picks up the cube and places it.</li><li>It reports how far off it was.</li></ul></div></div>
+            <div><h2>In RViz</h2><div><figure><img src="../assets/visionarm.png" alt="The six-joint arm model in RViz" loading="lazy"><figcaption>The arm and gripper model.</figcaption></figure></div></div>
+            <div><h2>A bug worth telling</h2><div>
+                <p>Early on, turning the base joint also turned the base. The arm stood loose on the floor and absorbed about half of every commanded angle. Bolting it down fixed the physics and matched how a real arm is mounted.</p></div></div>
+            <div><h2>Where it stands</h2><div>
+                <p>Detection and pick-and-place each work. Running both in one loop, plain-language commands and real hardware come next.</p></div></div>
+        </div>
+        <nav class="next" aria-label="More robots"><a href="../index.html#robots">← All robots</a><a href="flux.html">Next: Flux →</a></nav>
+    </main>
+    <script>
+        for (const b of document.querySelectorAll('.demo button')) b.onclick = () => {
+            const f = document.createElement('iframe'); f.src = b.dataset.src; f.title = b.dataset.title; f.allow = 'fullscreen'; b.parentElement.replaceChildren(f); f.focus();
+        };
+    </script>
+    <script type="module">
+        import { stage } from '../robots.js';
+        for (const view of document.querySelectorAll('[data-view]')) {
+            try {                                             // without WebGL the still image stays
+                const s = stage(view.querySelector('canvas'), [view.dataset.view], { orbit: true });
+                s.ready.then(() => view.classList.add('live'), console.error);
+                if (matchMedia('(prefers-reduced-motion: reduce)').matches) s.setLoose(false);
+            } catch (e) { console.warn(e); }
+        }
+    </script>
+    <footer class="page">Designed and built by Harsh Patil, Stuttgart, 2026. The robot models are drawn from their own CAD.</footer>
+</body>
+</html>
