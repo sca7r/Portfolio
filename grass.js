@@ -1,13 +1,13 @@
 // grass.js -- a patch of meadow in the wind. Scenery only: the planner in drive.mjs knows nothing about it.
 import * as THREE from 'three';
 
-const BLADES = 42000, RX = 2.75, RY = 2.9, MID = [-0.15, 0.25];       // an oval with a ragged, fading edge
+const BLADES = 20000, RX = 2.75, RY = 2.9, MID = [-0.15, 0.25];       // an oval with a ragged, fading edge
 const WIND = new THREE.Vector2(0.4, 1).normalize();                   // from the left, a little towards the viewer
 
 export function grass(still) {
-  const blade = new THREE.InstancedBufferGeometry(), pos = [], index = [], rows = [0, 0.4, 0.75];
+  const blade = new THREE.InstancedBufferGeometry(), pos = [], index = [], rows = [0, 0.55];
   for (const h of rows) pos.push(-1 + h * 0.5, 0, h, 1 - h * 0.5, 0, h);
-  pos.push(0, 0, 1); index.push(0, 1, 2, 1, 3, 2, 2, 3, 4, 3, 5, 4, 4, 5, 6);
+  pos.push(0, 0, 1); index.push(0, 1, 2, 1, 3, 2, 2, 3, 4);
   blade.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
   blade.setAttribute('normal', new THREE.Float32BufferAttribute(pos.map((_, i) => i % 3 === 2 ? 1 : 0), 3));
   blade.setIndex(index);
@@ -44,7 +44,7 @@ export function grass(still) {
       }
       vec2 dir = normalize(wind + away * 1.5 + 0.35 * vec2(cos(tint * 50.0), sin(tint * 50.0)));
       float bend = lean * h;
-      vec3 transformed = vec3(root.xy + vec2(cos(root.w), sin(root.w)) * position.x * 0.0042 + dir * tall * h * sin(bend), tall * h * cos(bend));
+      vec3 transformed = vec3(root.xy + vec2(cos(root.w), sin(root.w)) * position.x * 0.006 + dir * tall * h * sin(bend), tall * h * cos(bend));
       vec3 low = vec3(0.035, 0.075, 0.018), high = mix(vec3(0.16, 0.33, 0.05), vec3(0.42, 0.45, 0.12), tint * tint);
       vGrass = mix(low, high, h) * (1.0 + 1.1 * g * h);        // a gust shows its pale side`);
     s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vGrass;').replace('#include <color_fragment>', 'diffuseColor.rgb = vGrass;');
@@ -70,6 +70,8 @@ export function grass(still) {
   const group = new THREE.Group(); group.add(lid, earth, field, seeds);
   return {
     group,
+    night(on) { earth.material.color.set(on ? '#5c6f8c' : '#ffffff'); seeds.material.color.set(on ? '#ffe680' : '#b98a35'); seeds.material.size = on ? 0.04 : 0.016; },   // seeds by day, fireflies by night
+    thin(part) { blade.instanceCount = Math.round(BLADES * part); },
     tick(dt, circles) {
       if (!still) uniforms.time.value += dt;
       circles.slice(0, 5).forEach(([px, py, r], i) => uniforms.feet.value[i].set(px, py, r));

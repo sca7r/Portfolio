@@ -65,14 +65,15 @@
         <div class="page copy">
             <h1>Harsh <span>Patil</span></h1>
             <p class="lede">I build systems that don’t need me. Still looking for a job though.</p>
-            <p class="muted">Robotics engineer in Stuttgart working on humanoid locomotion, robot hands and sim-to-real. Before that, Daimler Truck and Bosch. Available now, open to relocate.</p>
+            <p class="muted">Robotics engineer in Stuttgart working on humanoid locomotion, robot manipulation, robot hands, computer vision, autonomous driving and sim-to-real. Before that, Daimler Truck and Bosch. Available now, open to relocate.</p>
             <div class="actions">
                 <a class="btn main" href="mailto:harsh23patil96@gmail.com">Email me</a>
                 <a class="btn" href="#experience">See my experience</a>
                 <button type="button" onclick="promoDialog.showModal()">Watch promo</button>
             </div>
         </div>
-        <img class="still" src="robots/all.webp" alt="Harsh’s robots standing together: the Unitree G1, Chhaya, the ADAPT car, the two-armed teleop robot, the vision arm and both Flux welding robots" width="1400" height="651">
+        <img class="still day" src="robots/all.webp" alt="Harsh’s robots standing together: the Unitree G1, Chhaya, the ADAPT car, the two-armed teleop robot, the vision arm and both Flux welding robots" width="1400" height="907" loading="lazy">
+        <img class="still night" src="robots/all-night.webp" alt="Harsh’s robots standing together: the Unitree G1, Chhaya, the ADAPT car, the two-armed teleop robot, the vision arm and both Flux welding robots" width="1400" height="907" loading="lazy">
         <canvas id="scene" aria-hidden="true"></canvas>
         <div class="tags">
             <a href="robots/g1.html" data-robot="g1">G1</a>
@@ -83,7 +84,7 @@
             <a href="robots/flux.html" data-robot="gantry">Flux Gantry</a>
             <a href="robots/flux.html" data-robot="bench">Flux Bench</a>
         </div>
-        <div class="foot"><span id="hint">At true relative scale</span><button type="button" class="btn main" id="loose" hidden>Let the robots loose</button></div>
+        <div class="foot"><button type="button" class="btn main" id="loose" hidden>Let the robots loose</button></div>
     </div>
 
     <dialog id="promoDialog" aria-label="Promo video" onclose="this.querySelector('video').pause()">
@@ -126,12 +127,14 @@
 
         <h3 class="sub">Skills</h3>
         <dl class="skills">
-            <div><dt>Simulation and RL</dt><dd>Isaac Lab, MuJoCo, Newton, PPO, SAC, model-based RL, reward design, domain randomisation, sim-to-real, actuator modelling</dd></div>
-            <div><dt>Robot learning</dt><dd>PyTorch, LeRobot, imitation learning, ACT, Diffusion Policy, ONNX</dd></div>
-            <div><dt>Robotics</dt><dd>ROS 2, inverse kinematics, motion planning (OMPL, MoveIt 2), robot control, URDF and MJCF, CAN bus</dd></div>
-            <div><dt>Computer vision</dt><dd>OpenCV, object detection, tracking, camera calibration, point clouds, LiDAR-camera fusion, RealSense</dd></div>
-            <div><dt>Programming and tools</dt><dd>Python, C++, Git, Docker, Linux, CI/CD, SolidWorks, FreeCAD</dd></div>
-            <div><dt>Also</dt><dd>LLM agents and RAG, V2X (ETSI ITS), ISO 26262, A-SPICE, ANSYS, CATIA V5</dd></div>
+            <div><dt>Simulation and RL</dt><dd>Isaac Lab, MuJoCo, Newton, reinforcement learning (PPO, SAC, model-based), reward design, domain randomisation, sim-to-real, actuator modelling</dd></div>
+            <div><dt>Robot learning</dt><dd>PyTorch, TensorFlow, Scikit-learn, LeRobot, imitation learning (ACT, Diffusion Policy), ONNX</dd></div>
+            <div><dt>Robotics</dt><dd>ROS 2, motion and trajectory planning (OMPL, MoveIt 2), inverse kinematics, SLAM, URDF and MJCF, NVIDIA Jetson, OptiTrack</dd></div>
+            <div><dt>Computer vision</dt><dd>OpenCV, object detection (YOLO, DetectNet), tracking, MediaPipe, camera calibration, point clouds, LiDAR-camera fusion, RealSense</dd></div>
+            <div><dt>Autonomous driving</dt><dd>CARLA, SUMO, V2X (ETSI ITS), CAN bus, AUTOSAR, ISO 26262, zonal E/E architecture, V-Model, requirements engineering</dd></div>
+            <div><dt>LLMs and agents</dt><dd>LangChain, Ollama, RAG (Qdrant), multi-agent systems (ReAct), LLM evals</dd></div>
+            <div><dt>Programming and tools</dt><dd>Python, C++, MATLAB, Simulink, Bash, CMake, FastAPI, Git, Docker, Linux, CI/CD</dd></div>
+            <div><dt>CAD</dt><dd>SolidWorks, Siemens NX, PTC Creo, FreeCAD</dd></div>
             <div><dt>Languages</dt><dd>English C2, German B1 (learning B2)</dd></div>
         </dl>
     </section>
@@ -222,7 +225,7 @@
     <section class="page" id="about">
         <h2>About me</h2>
         <div class="about">
-            <img src="assets/trek1.jpeg" alt="Harshawardhan Patil, trekking" loading="lazy">
+            <img src="assets/harsh-ink.svg" alt="Ink drawing of Harsh, hands on hips on a rock above the forest, an orange sun behind" loading="lazy">
             <div>
                 <p>I'm <strong>Harshawardhan Patil</strong>, but Harsh works just fine (unless I break production, then it's "the new guy"). Recent M.Eng. grad in <strong>Autonomous Driving</strong> from Hochschule Coburg (Grade 1.9, Thesis 1.0 at Daimler Truck AG), with a mechanical engineering backbone and a dangerous obsession with making machines intelligent.</p>
                 <p>From building computer vision defect-detection systems at <strong>Bosch</strong>, to developing zonal E/E architecture tools at <strong>Daimler Truck AG</strong>, to leading an 8-person autonomous driving team building a robot from scratch: I thrive where <strong>hardware meets software meets AI</strong>. Also, I captain football teams and play in a German Kreisliga. Multitasking is kind of my thing.</p>
@@ -262,12 +265,11 @@
             const s = stage(document.getElementById('scene'), Object.keys(labels), { labels, shift: () => 0.17 });
             await s.ready;
             hero.classList.add('live');
-            const loose = document.getElementById('loose'), hint = document.getElementById('hint'); let on = false;
+            const loose = document.getElementById('loose'); let on = false;
             loose.hidden = false;
             loose.onclick = () => {
                 s.setLoose(on = !on);
                 loose.textContent = on ? 'Hold still' : 'Let the robots loose';
-                hint.textContent = on ? 'They follow your cursor' : 'At true relative scale';
             };
         }
         wide.addEventListener('change', () => start().catch(console.warn), { once: true });

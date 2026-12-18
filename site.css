@@ -55,8 +55,10 @@ button, .btn {
     transition: background .2s, color .2s, border-color .2s;
 }
 button:hover, .btn:hover { border-color: var(--accent); color: var(--accent-text); }
+[hidden] { display: none !important; }
 .btn.main { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 .btn.main:hover { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.back { position: sticky; top: 4.4rem; z-index: 10; margin-top: 1rem; padding: .5rem .9rem; }
 .top button { padding: .35rem .7rem; font-size: .85rem; border-color: var(--line); }
 .actions { display: flex; flex-wrap: wrap; gap: .7rem; }
 
@@ -64,9 +66,11 @@ button:hover, .btn:hover { border-color: var(--accent); color: var(--accent-text
 
 .hero { position: relative; height: calc(100svh - 3.6rem); min-height: 560px; max-height: 1000px; overflow: clip; }
 .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .7s ease-out; }
+.hero canvas { mask-image: linear-gradient(transparent, #000 14%); }          /* the sky melts into the top bar */
 .hero.live canvas { opacity: 1; }
 .hero .still { position: absolute; inset: 0 max(1.25rem, 50% - 590px) 0 auto; width: min(60%, 760px); height: 100%; object-fit: contain; object-position: 100% 60%; transition: opacity .7s; }
 .hero.live .still { opacity: 0; }
+[data-theme="dark"] .still.day, html:not([data-theme="dark"]) .still.night { display: none; }
 .hero .copy { position: relative; z-index: 3; height: 100%; display: flex; flex-direction: column; justify-content: center; gap: 1.3rem; pointer-events: none; }
 .hero .copy > * { max-width: 23.5rem; }
 .hero .copy a, .hero .copy button { pointer-events: auto; }
@@ -185,6 +189,7 @@ dialog video { width: 100%; background: #000; margin-bottom: .8rem; }
     .robots .go { display: none; }
     .robot-head { grid-template-columns: 1fr; padding-top: 1.5rem; }
     .view { height: 60svh; }
+    .back { position: static; }
 }
 @media (max-width: 720px) {
     .jobs > li, .skills > div, .story > div, .about { grid-template-columns: minmax(0, 1fr); }

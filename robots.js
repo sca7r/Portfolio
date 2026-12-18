@@ -10,9 +10,10 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
-import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
+import { mergeGeometries, mergeVertices, toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
 import { drive, circles, wrap, CAR } from './drive.mjs';
 import { grass } from './grass.js';
+import { sky } from './sky.js';
 import { ARENA, BLOCKS, FIXED, MOVERS } from './layout.mjs';
 
 const BASE = new URL('robots/', import.meta.url);
@@ -20,6 +21,7 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const clamp = THREE.MathUtils.clamp, ease = t => t * t * (3 - 2 * t);
 const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
 let motion;
+const PAINT = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.6, metalness: 0.1, side: THREE.DoubleSide });   // some CAD shells are open
 
 const prop = (geo, color, pos) => {
   const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color, roughness: 0.75 }));
@@ -31,12 +33,23 @@ const cyl = (r, h) => new THREE.CylinderGeometry(r, r, h, 40).rotateX(Math.PI / 
 async function loadRobot(name, solo) {
   motion ??= fetch(new URL('motion.json', BASE)).then(r => { if (!r.ok) throw new Error('motion.json ' + r.status); return r.json(); });
   const [{ scene }, { joints, clips }] = await Promise.all([loader.loadAsync(new URL(name + '.glb', BASE).href), motion]);
-  scene.traverse(o => {
-    if (!o.isMesh) return;
-    o.geometry = toCreasedNormals(o.geometry, 0.55);
-    o.material.side = THREE.DoubleSide;                      // some CAD shells are open
-    o.castShadow = o.receiveShadow = true;
-  });
+  // One mesh per link, with its colours baked in: far fewer draw calls. Meshes that are joints themselves stay whole.
+  const jointed = new Set(Object.values(joints[name]).map(j => THREE.PropertyBinding.sanitizeNodeName(j.body))), links = new Map();
+  scene.updateMatrixWorld(true);
+  scene.traverse(o => { if (o.isMesh) { let k = o; while (k !== scene && !jointed.has(k.name)) k = k.parent; links.set(k, [...links.get(k) ?? [], o]); } });
+  for (const [link, meshes] of links) {
+    const geo = mergeVertices(mergeGeometries(meshes.map(o => {
+      const from = toCreasedNormals(o.geometry, 0.55), p = from.attributes.position, n = p.count, c = o.material.color.toArray(), at = new Float32Array(n * 3), v = new THREE.Vector3();
+      for (let i = 0; i < n; i++) v.fromBufferAttribute(p, i).toArray(at, i * 3);      // the file stores them as small integers
+      const g = new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(at, 3)).setAttribute('normal', from.attributes.normal)
+        .setAttribute('color', new THREE.BufferAttribute(Float32Array.from({ length: n * 3 }, (_, i) => c[i % 3]), 3));
+      if (o !== link) g.applyMatrix4(link.matrixWorld.clone().invert().multiply(o.matrixWorld));
+      return g;
+    })), 1e-5);
+    const m = link.isMesh ? link : new THREE.Mesh();
+    meshes.forEach(o => { if (o !== link) o.removeFromParent(); }); if (m !== link) link.add(m);
+    m.geometry = geo; m.material = PAINT; m.castShadow = m.receiveShadow = true;
+  }
   const group = new THREE.Group(), q = new THREE.Quaternion(), table = {};
   group.add(scene);
   for (const [n, j] of Object.entries(joints[name])) {
@@ -123,7 +136,15 @@ const BEHAVIOUR = {
     r.scene.position.set(-0.05, 0.3, -0.75);
     const S = 0.04, rest = p => new THREE.Vector3(p[0] - 0.05, p[1] + 0.3, S / 2);
     const cube = prop(new THREE.BoxGeometry(S, S, S), '#d43d2a', rest(a).toArray()); r.group.add(cube);
-    const len = keys.reduce((s, k) => s + k.t, 0), A = rest(a), B = rest(b), v = new THREE.Vector3();
+    const len = keys.reduce((s, k) => s + k.t, 0), A = rest(a), B = rest(b), v = new THREE.Vector3(), w = new THREE.Vector3();
+    const jaw = r.scene.getObjectByName('jaw1');
+    const grip = () => {                                      // where the fingertips are, and which way the jaws close
+      r.group.updateWorldMatrix(true, true); r.group.worldToLocal(tcp.getWorldPosition(v));
+      r.group.worldToLocal(jaw.localToWorld(w.set(0, 1, 0))).sub(r.group.worldToLocal(jaw.getWorldPosition(new THREE.Vector3())));
+      return Math.atan2(w.y, w.x);
+    };
+    const at = k => { joints.forEach((n, i) => r.set(n, keys[k].q[i])); return grip(); };
+    const turnB = at(drop), turnA = at(grab), low = v.z - S / 2;     // the cube waits square to the jaws, at the height they grip it
     // a lap there with the cube, then the same lap backwards, so it never has to teleport home
     r.tick = () => {
       let t = r.t % (2 * len); const back = t > len; if (back) t = 2 * len - t;
@@ -131,8 +152,8 @@ const BEHAVIOUR = {
       const from = keys[i].q, to = keys[(i + 1) % keys.length].q, f = ease(clamp(t / keys[i].t, 0, 1));
       joints.forEach((n, k) => r.set(n, from[k] + (to[k] - from[k]) * f));
       const held = i >= grab && i < drop - 1;
-      if (held) { r.group.updateWorldMatrix(true, true); cube.position.copy(r.group.worldToLocal(tcp.getWorldPosition(v))); cube.position.z -= 0.025; }
-      else cube.position.copy(i < grab ? A : B);
+      if (held) { cube.rotation.z = grip(); cube.position.copy(v); cube.position.z -= low; }
+      else { cube.position.copy(i < grab ? A : B); cube.rotation.z = i < grab ? turnA : turnB; }
     };
   },
 
@@ -222,24 +243,33 @@ const AIM = {
  */
 export function stage(canvas, names, { labels = {}, orbit = false, shift = () => 0 } = {}) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });   // throws without WebGL: the caller keeps the still image
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  let sharp = Math.min(devicePixelRatio, 1.5), frames = 0, spent = 0, before = Infinity;
+  renderer.setPixelRatio(sharp);
+  renderer.shadowMap.enabled = true; renderer.shadowMap.autoUpdate = false;
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(26, 1, 0.1, 40), target = new THREE.Vector3();
   camera.up.set(0, 0, 1);
-  scene.add(new THREE.HemisphereLight('#ffffff', '#b9bdc6', 2.1));
+  const air = new THREE.HemisphereLight('#ffffff', '#b9bdc6', 2.1); scene.add(air);
   const sun = new THREE.DirectionalLight('#fff6ea', 2.6); sun.position.set(3, -2.6, 5); sun.castShadow = true;
-  sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.01; sun.shadow.radius = 5;
+  sun.shadow.mapSize.set(1024, 1024); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.01; sun.shadow.radius = 2;
   Object.assign(sun.shadow.camera, { left: -2.6, right: 2.6, top: 2.6, bottom: -2.6, near: 0.5, far: 12 });
   const rim = new THREE.DirectionalLight('#dfe8ff', 1.4); rim.position.set(-3, 3, 2.5);
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(14, 14), new THREE.ShadowMaterial({ opacity: 0.2 })); floor.receiveShadow = true;
   scene.add(sun, rim, floor);
 
   const robots = [], solo = names.length === 1, state = { pointer: null, point: null, floor: null, loose: solo };
-  const meadow = solo ? null : grass(reduced.matches);
-  if (meadow) {                                               // late, low sun: long shadows and a bright rim
+  const meadow = solo ? null : grass(reduced.matches), heaven = solo ? null : sky(reduced.matches);
+  if (meadow) {                                               // a bright, breezy day
     floor.geometry = new THREE.CircleGeometry(1, 64); floor.scale.set(2.3, 2.45, 1); floor.position.set(-0.15, 0.25, 0);   // shadows end where the grass does
-    scene.add(meadow.group); floor.material.opacity = 0.42; sun.color.set('#ffe2b8'); sun.intensity = 3.2; sun.position.set(2.6, -4.2, 3.4); rim.intensity = 2.4;
+    scene.add(heaven.group, meadow.group); floor.material.opacity = 0.42; sun.position.set(2.6, -4.2, 3.4);
     Object.assign(sun.shadow.camera, { left: -3.4, right: 3.4, top: 3.2, bottom: -3.2 });
+    const light = () => {                                     // dark mode is a moonlit night
+      const night = document.documentElement.dataset.theme === 'dark';
+      heaven.night(night); meadow.night(night);
+      air.color.set(night ? '#a9c0ee' : '#ffffff'); air.groundColor.set(night ? '#39455c' : '#b9bdc6'); air.intensity = night ? 1.25 : 2.1;
+      sun.color.set(night ? '#c3d4ff' : '#fff1d6'); sun.intensity = night ? 1.7 : 3.2;
+      rim.color.set(night ? '#d6e4ff' : '#dfe8ff'); rim.intensity = night ? 3.2 : 2.4;
+    };
+    light(); new MutationObserver(light).observe(document.documentElement, { attributeFilter: ['data-theme'] });
   }
   let controls, hover = null, visible = true, raf = 0, last = 0;
   const bounds = new THREE.Box3();
@@ -282,17 +312,32 @@ export function stage(canvas, names, { labels = {}, orbit = false, shift = () =>
     }
     r.group.position.set(b.x, b.y, 0); r.group.rotation.z = b.yaw;
   }
+  // Slow machine? Draw fewer pixels and less grass until it keeps up. The first frames don't count: shaders are still compiling.
+  function settle(gone) {
+    if (++frames < 10) return;
+    spent += gone;
+    if (frames % 10 || !gone) return;
+    const each = spent / 10; spent = 0;
+    if (each < 26 || sharp <= 0.5 || each > before * 0.9) return;      // fast enough, or the last cut didn't help (a 30 Hz screen, say)
+    before = each; if (each > 200) meadow?.thin(0);           // no graphics chip at all: the grass is most of the work
+    else meadow?.thin(clamp(sharp, 0.5, 1));
+    sharp = Math.max(0.5, sharp * clamp(Math.sqrt(20 / each), 0.5, 0.9));
+    renderer.setPixelRatio(sharp); frame();
+  }
   function draw(now) {
     raf = 0;
-    const dt = Math.min((now - last) / 1000 || 0, 0.05); last = now;
+    const gone = last ? now - last : 0, dt = Math.min(gone / 1000, 0.25); last = now;
+    settle(gone);
     for (const r of robots) {
       r.live = state.loose;
       if (r.live || !solo) r.t += dt;
-      if (r.body && !solo) steer(r, dt);
+      if (r.body && !solo) for (let left = dt; left > 1e-6; left -= 0.05) steer(r, Math.min(left, 0.05));   // small steps even when frames are slow
       r.tick(dt, state);
     }
+    heaven?.tick(dt);
     meadow?.tick(dt, robots.filter(r => r.body).flatMap(r => circles(r.body)));
     controls?.update();
+    renderer.shadowMap.needsUpdate = frames % 2 === 1;
     renderer.render(scene, camera);
     for (const r of robots) {
       const el = labels[r.name];
@@ -309,7 +354,10 @@ export function stage(canvas, names, { labels = {}, orbit = false, shift = () =>
     const b = canvas.getBoundingClientRect();
     ray.setFromCamera(p.set((e.clientX - b.left) / b.width * 2 - 1, 1 - (e.clientY - b.top) / b.height * 2), camera);
   };
-  const request = () => { if (visible && !document.hidden && !raf) raf = requestAnimationFrame(draw); };
+  const request = () => {
+    if (visible && !document.hidden) raf ||= requestAnimationFrame(draw);
+    else last = spent = 0;                                    // time spent out of sight is not a slow frame
+  };
   document.addEventListener('visibilitychange', request);
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; request(); }).observe(canvas);
   new ResizeObserver(frame).observe(canvas);

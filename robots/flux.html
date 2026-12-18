@@ -38,6 +38,7 @@
     </header>
 
     <main class="page">
+        <a class="btn back" href="../index.html#robots"><span aria-hidden="true">←</span> Back to all robots</a>
         <div class="robot-head">
             <div>
                 <h1>Flux</h1>
@@ -46,7 +47,6 @@
             </div>
             <div>
                 <div class="view" data-view="gantry"><canvas aria-label="3D model of Flux" role="img"></canvas><img src="flux.webp" alt=""></div>
-                <p class="cap">Flux Gantry: the arm hangs from a frame. Move your cursor and it follows.</p>
             </div>
         </div>
         <dl class="facts"><div><dt>Worst weld error, gantry</dt><dd>1.9 mm</dd></div><div><dt>Worst weld error, bench</dt><dd>1.0 mm</dd></div><div><dt>Collisions</dt><dd>none in 57,249 checks</dd></div><div><dt>Where it runs</dt><dd>simulation</dd></div></dl>
@@ -58,8 +58,7 @@
             <div><h2>Finding the joint</h2><div>
                 <p>Real parts never match the drawing exactly. A camera finds the part, a laser measures each joint, and the path is worked out from those measurements.</p><figure><img src="../assets/flux-gantry.gif" alt="The gantry robot welding a pipe part" loading="lazy"><figcaption>The gantry welding a pipe part, 8 times faster than real.</figcaption></figure></div></div>
             <div><h2>One arm, two robots</h2><div>
-                <p>The gantry reaches every side of the part by itself. The bench version is simpler, and asks you to turn the part when it can’t reach.</p><div class="view" data-view="bench"><canvas aria-label="3D model of Flux" role="img"></canvas><img src="flux-bench.webp" alt=""></div>
-                <p class="cap">Flux Bench: the same arm, mounted from below.</p></div></div>
+                <p>The gantry reaches every side of the part by itself. The bench version is simpler, and asks you to turn the part when it can’t reach.</p><div class="view" data-view="bench"><canvas aria-label="3D model of Flux" role="img"></canvas><img src="flux-bench.webp" alt=""></div></div></div>
             <div><h2>Where it stands</h2><div>
                 <p>Flux is a simulation today. Planning and welding both work but are not joined yet, and the simulator doesn’t melt metal, so real weld quality is still unknown.</p></div></div>
         </div>

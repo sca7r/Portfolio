@@ -38,6 +38,7 @@
     </header>
 
     <main class="page">
+        <a class="btn back" href="../index.html#robots"><span aria-hidden="true">←</span> Back to all robots</a>
         <div class="robot-head">
             <div>
                 <h1>G1 learns by video</h1>
@@ -46,7 +47,6 @@
             </div>
             <div>
                 <div class="view" data-view="g1"><canvas aria-label="3D model of G1 learns by video" role="img"></canvas><img src="g1.webp" alt=""></div>
-                <p class="cap">One of the recorded training demonstrations, replayed. Drag to look around.</p>
             </div>
         </div>
         <dl class="facts"><div><dt>Success, random starts</dt><dd>559 of 860 (65%)</dd></div><div><dt>Training data</dt><dd>3,857 simulated demos from 38 clips</dd></div><div><dt>Award</dt><dd>Won Awign’s humanoid challenge</dd></div><div><dt>Where it runs</dt><dd>MuJoCo simulation</dd></div></dl>
@@ -62,8 +62,6 @@
                 <p>Diffusion was slightly ahead on pick and place, though not clearly. ACT was far better at standing the cylinder up. The Diffusion Policy had a shorter training run, which may explain part of that.</p></div></div>
             <div><h2>What still fails</h2><div>
                 <p>Lying cylinders turned 15 to 30 degrees: 9 of 40. The policy learned grips tied to specific clips, and at an in-between angle it seems to blend them into one that fits none.</p></div></div>
-            <div><h2>Credits</h2><div>
-                <p>The G1’s walking and balance come from a pretrained policy by <a href="https://huggingface.co/josabb/G1-humanoid-6dof-hands-locomotion-rl">josabb</a>. It keeps the robot standing here, and walks it around on the home page. My work is the manipulation.</p></div></div>
         </div>
         <nav class="next" aria-label="More robots"><a href="../index.html#robots">← All robots</a><a href="chhaya.html">Next: Chhaya humanoid →</a></nav>
     </main>
