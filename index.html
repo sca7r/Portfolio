@@ -256,7 +256,7 @@
         const saving = navigator.connection?.saveData;
         async function start() {
             if (light && (saving || navigator.deviceMemory < 4 || matchMedia('(prefers-reduced-motion: reduce)').matches)) throw 'keeping the still image';
-            const { stage } = await import('./robots.js?v=2');
+            const { stage } = await import('./robots.js?v=3');
             const labels = Object.fromEntries([...document.querySelectorAll('[data-robot]')].map(a => [a.dataset.robot, a]));
             const s = stage(canvas, Object.keys(labels), { labels, light, shift: () => narrow.matches ? 0 : 0.17 });
             await s.ready;

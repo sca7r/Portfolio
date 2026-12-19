@@ -160,18 +160,19 @@ const BEHAVIOUR = {
 
   teleop(r) {
     // Same idea as the real project: shoulder and elbow angles are copied straight across, with no inverse kinematics.
-    const cur = { x: 0, y: -0.4 };
+    const cur = { x: 0, y: -0.4, idle: 1 };
     r.tick = (dt, { pointer, loose }) => {
-      const t = r.t, box = loose && r.live;
-      const want = pointer ?? { x: Math.sin(t * 0.6) * 0.4, y: Math.sin(t * 0.43) * 0.35 - 0.1 };
+      const t = r.t, box = loose && r.live && !r.turns;          // on the home page a punch could reach Chhaya
+      const want = pointer ?? { x: Math.sin(t * 0.6) * 0.4, y: -0.1 };
       const k = dt ? 1 - Math.exp(-6 * dt) : 1;
-      cur.x += (want.x - cur.x) * k; cur.y += (want.y - cur.y) * k;
+      cur.x += (want.x - cur.x) * k; cur.y += (want.y - cur.y) * k; cur.idle += ((pointer ? 0 : 1) - cur.idle) * k;
       for (const [side, s] of [['left', 1], ['right', -1]]) {       // left = the robot's left = screen right
         const punch = box ? Math.max(0, Math.sin(t * 5 + (s > 0 ? 0 : Math.PI))) ** 3 : 0;
-        const lift = clamp(0.75 + cur.y * 1.15, -0.2, 2.1) + punch * 0.3, out = r.turns ? 0.16 : clamp(0.18 + s * cur.x * 0.75, 0, 1.2);
+        const idle = cur.idle * Math.sin(t * 0.43 + s * 1.2) * 0.3;            // nobody at the controls: each arm reaches about on its own
+        const up = clamp(0.75 + cur.y * 1.15 + idle, -0.2, 2.1), lift = up + (1.5 - up) * punch, out = r.turns ? 0.16 : clamp(0.18 + s * cur.x * 0.75, 0, 1.2);
         r.set(`openarm_${side}_joint1`, -s * lift);
         r.set(`openarm_${side}_joint2`, -s * out);
-        r.set(`openarm_${side}_joint4`, clamp(1.5 - cur.y * 0.5 - punch * 1.3, 0.1, 2.3));
+        r.set(`openarm_${side}_joint4`, clamp(1.5 - cur.y * 0.5 - idle * 1.5, 0.1, 2.3) * (1 - punch) + 0.1 * punch);
         r.set(`openarm_${side}_finger_joint1`, 0.25); r.set(`openarm_${side}_finger_joint2`, 0.25);
       }
     };

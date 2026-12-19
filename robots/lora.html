@@ -70,7 +70,7 @@
         };
     </script>
     <script type="module">
-        import { stage } from '../robots.js?v=2';
+        import { stage } from '../robots.js?v=3';
         for (const view of document.querySelectorAll('[data-view]')) {
             try {                                             // without WebGL the still image stays
                 const s = stage(view.querySelector('canvas'), [view.dataset.view], { orbit: true });
