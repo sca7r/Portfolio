@@ -13,7 +13,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../site.css?v=3">
+    <link rel="stylesheet" href="../site.css?v=4">
     <script>
         var saved = localStorage.getItem('theme');
         document.documentElement.dataset.theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
@@ -55,6 +55,8 @@
             <div><h2>The idea</h2><div>
                 <p>Say “weld the tube to the plate all round, it must hold water”. An AI picks the joints, the order and the settings. A checker compares every number with a welding guide and refuses anything outside it. Then you say yes or no.</p>
                 <p>The AI decides what to weld. Ordinary code decides where the torch goes, because that has to be right to about a millimetre every time.</p></div></div>
+            <div><h2>Where it helps</h2><div>
+                <p>Skilled welders are hard to find, and for a one-off part, programming a robot can take longer than the weld itself.</p><ul><li><strong>Small workshops.</strong> Single parts and short runs, where a classic welding robot doesn’t pay off.</li><li><strong>Repairs.</strong> Every part is different, so the robot has to look and plan each time.</li><li><strong>Welders’ health.</strong> The operator stays away from the fumes, heat and glare.</li></ul></div></div>
             <div><h2>Finding the joint</h2><div>
                 <p>Real parts never match the drawing exactly. A camera finds the part, a laser measures each joint, and the path is worked out from those measurements.</p><figure><img src="../assets/flux-gantry.webp" alt="The gantry robot welding a pipe part" loading="lazy"><figcaption>The gantry welding a pipe part, 8 times faster than real.</figcaption></figure></div></div>
             <div><h2>One arm, two robots</h2><div>
@@ -70,7 +72,7 @@
         };
     </script>
     <script type="module">
-        import { stage } from '../robots.js?v=4';
+        import { stage } from '../robots.js?v=5';
         for (const view of document.querySelectorAll('[data-view]')) {
             try {                                             // without WebGL the still image stays
                 const s = stage(view.querySelector('canvas'), [view.dataset.view], { orbit: true });

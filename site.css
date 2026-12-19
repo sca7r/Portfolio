@@ -113,7 +113,6 @@ body:has(.hero) .top .page, .hero .copy { width: min(1700px, 100% - 2.5rem); }  
 .lane { height: 190px; margin-top: clamp(-4.5rem, -5vw, -2rem); overflow: clip; pointer-events: none; border-bottom: 1px solid var(--line); }
 .lane canvas { display: block; width: 100%; height: 100%; }
 @media (max-width: 1000px) { .lane { height: 140px; } }
-.intro { margin: -.8rem 0 2rem; }
 .robots li { border-top: 1px solid var(--line); }
 .robots li:last-child { border-bottom: 1px solid var(--line); }
 .robots a { display: grid; grid-template-columns: 9rem 15rem 1fr auto; gap: 1rem 2rem; align-items: center; padding-block: 1rem; text-decoration: none; }

@@ -13,7 +13,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../site.css?v=3">
+    <link rel="stylesheet" href="../site.css?v=4">
     <script>
         var saved = localStorage.getItem('theme');
         document.documentElement.dataset.theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
@@ -53,6 +53,8 @@
         <div class="story">
             <div><h2>The idea</h2><div>
                 <p>No gloves, no markers, no leader arm, no depth camera. The robot stands behind you and follows, like a shadow.</p></div></div>
+            <div><h2>Where it helps</h2><div>
+                <p>Controlling two robot arms usually takes special gloves, a second pair of arms or a motion capture room. Here a laptop with a webcam is enough.</p><ul><li><strong>Dangerous places.</strong> Handling hot, toxic or contaminated things from a safe distance.</li><li><strong>Teaching robots.</strong> A cheap way to show a robot a task, so it can learn it.</li></ul></div></div>
             <div><h2>Two ways to drive it</h2><div>
                 <ul><li><strong>With your body.</strong> The camera measures your shoulder and elbow angles and the robot copies them. There is nothing to solve: your joint angles are already the answer.</li><li><strong>With your hand.</strong> Your palm’s position becomes a target and a two-link solver finds the joints. Pinch to close the gripper. Make a fist to let go and reposition, like lifting a mouse.</li></ul></div></div>
             <div><h2>In RViz</h2><div><figure><img src="../assets/chaya_boxing_pose.png" alt="The robot in RViz with both arms raised" loading="lazy"><figcaption>Both arms up, driven live from a webcam. No hardware in the loop.</figcaption></figure></div></div>
@@ -69,7 +71,7 @@
         };
     </script>
     <script type="module">
-        import { stage } from '../robots.js?v=4';
+        import { stage } from '../robots.js?v=5';
         for (const view of document.querySelectorAll('[data-view]')) {
             try {                                             // without WebGL the still image stays
                 const s = stage(view.querySelector('canvas'), [view.dataset.view], { orbit: true });

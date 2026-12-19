@@ -13,7 +13,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../site.css?v=3">
+    <link rel="stylesheet" href="../site.css?v=4">
     <script>
         var saved = localStorage.getItem('theme');
         document.documentElement.dataset.theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
@@ -53,6 +53,8 @@
         <div class="story">
             <div><h2>The idea</h2><div>
                 <p>Finding a parking spot wastes time, fuel and friendships. ADAPT lets the infrastructure do the looking: cameras watch the spots, the car asks over V2X radio which one is free, and then it drives itself there.</p><figure><video src="../assets/product.mp4" controls preload="metadata" aria-label="ADAPT project film"></video><figcaption>The project film.</figcaption></figure></div></div>
+            <div><h2>Where it helps</h2><div>
+                <p>Cars circling for a space clog up city centres. A car that already knows where the free spot is drives straight there.</p><ul><li><strong>Car parks.</strong> Get out at the entrance and let the car park itself.</li><li><strong>Depots and yards.</strong> The same idea can move vans and trucks between parking bays and loading docks.</li></ul></div></div>
             <div><h2>Seeing</h2><div>
                 <p>A RealSense camera and a LiDAR feed one pipeline. The detector learned from 5,000 annotated images, and the LiDAR can stop the car whatever the planner says.</p><figure><img src="../assets/adapt-camera.jpg" alt="Two model cars and a plant on the model road, seen by a camera" loading="lazy"><figcaption>What the detector looks at: model cars, plants and houses.</figcaption></figure><figure><img src="../assets/adapt-lidar.jpg" alt="The car model in RViz with coloured LiDAR points around it" loading="lazy"><figcaption>LiDAR points around the car, in RViz.</figcaption></figure></div></div>
             <div><h2>Finding the way</h2><div>
@@ -73,7 +75,7 @@
         };
     </script>
     <script type="module">
-        import { stage } from '../robots.js?v=4';
+        import { stage } from '../robots.js?v=5';
         for (const view of document.querySelectorAll('[data-view]')) {
             try {                                             // without WebGL the still image stays
                 const s = stage(view.querySelector('canvas'), [view.dataset.view], { orbit: true });

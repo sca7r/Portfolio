@@ -13,7 +13,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../site.css?v=3">
+    <link rel="stylesheet" href="../site.css?v=4">
     <script>
         var saved = localStorage.getItem('theme');
         document.documentElement.dataset.theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
@@ -55,6 +55,8 @@
             <div><h2>The idea</h2><div>
                 <p><em>Chhaya</em> is Hindi for shadow. Tap the floor in the demo and it follows you around.</p>
                 <p>I designed the body around its servos, so they act as the frame, with 34 printed parts between them. A Raspberry Pi 5 and an IMU ride on board, and the parts cost about ₹58,860. Every part passes automatic checks for overlap, clearance and strength whenever a dimension changes.</p></div></div>
+            <div><h2>Where it helps</h2><div>
+                <p>Full-size humanoids are expensive, and a fall can break them. Chhaya is small and cheap enough to fall over and try again.</p><ul><li><strong>Universities and labs.</strong> A low-cost robot for testing walking and balance on real hardware.</li><li><strong>Bigger humanoids.</strong> The same training and servo modelling methods carry over to larger robots.</li></ul></div></div>
             <div><h2>Learning to walk</h2><div>
                 <p>Up to 1,024 copies practised at once in Isaac Lab. Switching to model-based RL on the Newton backend cut training from several days to about 10 hours on one RTX 3060.</p>
                 <p>Two things made the difference: a mirror-symmetric network, which removed the limp, and letting the arms swing, which halved its falls in testing. Every version is checked in a second simulator before I trust it.</p><figure><img src="../assets/chhaya-skills.webp" alt="Chhaya walking forward, stepping sideways, turning and recovering from pushes" loading="lazy"><figcaption>Walking, sidestepping, turning and recovering from pushes.</figcaption></figure></div></div>
@@ -72,7 +74,7 @@
         };
     </script>
     <script type="module">
-        import { stage } from '../robots.js?v=4';
+        import { stage } from '../robots.js?v=5';
         for (const view of document.querySelectorAll('[data-view]')) {
             try {                                             // without WebGL the still image stays
                 const s = stage(view.querySelector('canvas'), [view.dataset.view], { orbit: true });

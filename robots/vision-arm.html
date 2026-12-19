@@ -13,7 +13,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../site.css?v=3">
+    <link rel="stylesheet" href="../site.css?v=4">
     <script>
         var saved = localStorage.getItem('theme');
         document.documentElement.dataset.theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
@@ -53,6 +53,8 @@
         <div class="story">
             <div><h2>The idea</h2><div>
                 <p>A 3D-printed arm with six joints, a two-jaw gripper and a depth camera on its wrist. It had no ROS support at all, so I built the whole stack from the robot model up: simulation, control, motion planning, perception and tasks.</p></div></div>
+            <div><h2>Where it helps</h2><div>
+                <p>Most robot arms repeat fixed positions, so every new job means new programming. This one looks first and takes its orders in words.</p><ul><li><strong>Small factories.</strong> Sorting and kitting parts that never lie in the same place twice.</li><li><strong>Labs.</strong> Moving samples and small containers between stations.</li></ul></div></div>
             <div><h2>How a job runs</h2><div>
                 <ul><li>It goes home, so the camera has a clear view.</li><li>It detects the cubes and works out where each one is.</li><li>It plans a collision-free path, picks up the cube and places it.</li><li>It reports how far off it was.</li></ul></div></div>
             <div><h2>In RViz</h2><div><figure><img src="../assets/visionarm.webp" alt="The six-joint arm model in RViz" loading="lazy"><figcaption>The arm and gripper model.</figcaption></figure></div></div>
@@ -69,7 +71,7 @@
         };
     </script>
     <script type="module">
-        import { stage } from '../robots.js?v=4';
+        import { stage } from '../robots.js?v=5';
         for (const view of document.querySelectorAll('[data-view]')) {
             try {                                             // without WebGL the still image stays
                 const s = stage(view.querySelector('canvas'), [view.dataset.view], { orbit: true });

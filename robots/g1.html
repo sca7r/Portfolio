@@ -13,7 +13,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../site.css?v=3">
+    <link rel="stylesheet" href="../site.css?v=4">
     <script>
         var saved = localStorage.getItem('theme');
         document.documentElement.dataset.theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
@@ -54,6 +54,8 @@
             <div><h2>The idea</h2><div>
                 <p>I filmed my own hand moving a cylinder: 54 phone clips, 38 of them used. Each clip became many randomized trials on a simulated G1, and only the trials that worked were kept as training data.</p>
                 <p>One policy does both tasks, picking up a standing cylinder and standing up a lying one. Nobody tells it which task it has. It works that out from its head and wrist cameras.</p></div></div>
+            <div><h2>Where he helps</h2><div>
+                <p>Teaching a robot hand normally means hours of driving the robot itself. Filming your own hand with a phone is far quicker, and anyone can do it.</p><ul><li><strong>Factories.</strong> Loading machines and moving parts at benches built for people.</li><li><strong>Labs and hospital pharmacies.</strong> Picking up tubes and bottles and setting them upright.</li></ul></div></div>
             <div><h2>Walkthrough</h2><div><figure><video src="../assets/journey.mp4" poster="../assets/journey_thumbnail.jpg" controls preload="none" aria-label="Narrated project walkthrough"></video><figcaption>The whole project in under three minutes, narrated.</figcaption></figure></div></div>
             <div><h2>What it does</h2><div><figure><img src="../assets/pick_and_place_best.webp" alt="G1 picking up a red cylinder and placing it on a green goal, from six cameras" loading="lazy"><figcaption>The policy alone drives the arm and hand.</figcaption></figure><figure><video src="../assets/ten_tries.mp4" controls preload="metadata" aria-label="Ten attempts at the same clip played together"></video><figcaption>Ten tries at once. The successful one is solid.</figcaption></figure></div></div>
             <div><h2>ACT or diffusion?</h2><div>
@@ -71,7 +73,7 @@
         };
     </script>
     <script type="module">
-        import { stage } from '../robots.js?v=4';
+        import { stage } from '../robots.js?v=5';
         for (const view of document.querySelectorAll('[data-view]')) {
             try {                                             // without WebGL the still image stays
                 const s = stage(view.querySelector('canvas'), [view.dataset.view], { orbit: true });

@@ -4,16 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Zing | Harsh Patil</title>
-    <meta name="description" content="The newest of the family: two wheels, two arms and one job, carrying boxes. The body is designed, the brain is next.">
+    <meta name="description" content="Two wheels, two arms and one job: carrying boxes. The body is designed, the brain is next.">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2216%22 fill=%22%23141414%22/><text x=%2250%22 y=%2268%22 font-family=%22Arial,sans-serif%22 font-weight=%22900%22 font-size=%2255%22 fill=%22%23e0632a%22 text-anchor=%22middle%22>H</text></svg>">
     <meta property="og:title" content="Zing | Harsh Patil">
-    <meta property="og:description" content="The newest of the family: two wheels, two arms and one job, carrying boxes. The body is designed, the brain is next.">
+    <meta property="og:description" content="Two wheels, two arms and one job: carrying boxes. The body is designed, the brain is next.">
     <meta property="og:image" content="https://sca7r.github.io/Portfolio/robots/card-zing.jpg">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../site.css?v=3">
+    <link rel="stylesheet" href="../site.css?v=4">
     <script>
         var saved = localStorage.getItem('theme');
         document.documentElement.dataset.theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
@@ -42,17 +42,20 @@
         <div class="robot-head">
             <div>
                 <h1>Zing</h1>
-                <p class="lede">The newest of the family: two wheels, two arms and one job, carrying boxes. The body is designed, the brain is next.</p>
+                <p class="lede">Two wheels, two arms and one job: carrying boxes. The body is designed, the brain is next.</p>
                 <p class="muted">Under development.</p>
             </div>
             <div>
-                <div class="view" data-view="zing"><canvas aria-label="3D model of Zing" role="img"></canvas><img src="zing.webp" alt=""></div>
+                <div class="view" data-view="zing"><canvas aria-label="3D model of Zing with his sister Ming" role="img"></canvas><img src="zing.webp" alt=""></div>
             </div>
         </div>
         <dl class="facts"><div><dt>Status</dt><dd>V1 finished in CAD</dd></div><div><dt>Size</dt><dd>about 70 cm with his arms up, 4.4 kg</dd></div><div><dt>Built to carry</dt><dd>1 kg</dd></div><div><dt>Motors</dt><dd>5</dd></div></dl>
         <div class="story">
             <div><h2>The idea</h2><div>
                 <p>Zing balances on two wheels, squeezes a box between two pads and rolls off with it. The idea comes from Fraunhofer’s evoBOT. I wanted one that is small, cheap and mostly 3D-printed.</p></div></div>
+            <div><h2>Where he helps</h2><div>
+                <p>People still walk miles a day carrying small things from one place to another. Zing is about 44 cm wide and turns on the spot, so he fits where a pallet robot doesn’t.</p><ul><li><strong>Warehouses.</strong> Taking single boxes from the shelf to the packing table, through narrow aisles.</li><li><strong>Hospitals.</strong> Bringing medicine, samples and linen to the ward, so nurses can stay with patients.</li><li><strong>Factories.</strong> Keeping workstations supplied with small parts.</li></ul>
+                <p>V1 is small and carries 1 kg. The CAD model is parametric, so a bigger Zing starts from the same design, with stronger motors for heavier boxes.</p></div></div>
             <div><h2>The full turn</h2><div>
                 <p>His arms go all the way round: front, over the top, behind, then down between his own legs and back to the front, box included. Nothing joins his legs except the tube at the hip, so the box swings through like a skipping rope.</p></div></div>
             <div><h2>What’s done</h2><div>
@@ -61,9 +64,9 @@
             <div><h2>What still goes wrong</h2><div>
                 <p>In simulation, the box creeps about 2.4 cm through his grip during a full swing. I’m working out whether that is Zing or the simulator.</p></div></div>
             <div><h2>What’s next</h2><div>
-                <ol><li><strong>Reinforcement learning.</strong> A policy that drives, balances and swings the box at the same time, because its weight moves his balance point all the way round.</li><li><strong>Visual SLAM.</strong> Cameras to build a map and find his place in it, so he can drive to a goal on his own.</li><li><strong>A real body.</strong> Print him, build him and test him.</li></ol></div></div>
+                <ol><li><strong>Reinforcement learning.</strong> A policy that drives, balances and swings the box at the same time, because its weight moves his balance point all the way round.</li><li><strong>Visual SLAM.</strong> Cameras to build a map and find his place in it, so he can drive to a goal on his own.</li><li><strong>A real body.</strong> Print him, build him and test him.</li><li><strong><a href="ming.html">Ming</a>.</strong> His sister. Their arms lock together, so the two can carry more than one can.</li></ol></div></div>
         </div>
-        <nav class="next" aria-label="More robots"><a href="../index.html#robots">← All robots</a><a href="adapt.html">Next: ADAPT car →</a></nav>
+        <nav class="next" aria-label="More robots"><a href="../index.html#robots">← All robots</a><a href="ming.html">Next: Ming →</a></nav>
     </main>
     <script>
         for (const b of document.querySelectorAll('.demo button')) b.onclick = () => {
@@ -71,7 +74,7 @@
         };
     </script>
     <script type="module">
-        import { stage } from '../robots.js?v=4';
+        import { stage } from '../robots.js?v=5';
         for (const view of document.querySelectorAll('[data-view]')) {
             try {                                             // without WebGL the still image stays
                 const s = stage(view.querySelector('canvas'), [view.dataset.view], { orbit: true });

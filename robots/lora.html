@@ -13,7 +13,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../site.css?v=3">
+    <link rel="stylesheet" href="../site.css?v=4">
     <script>
         var saved = localStorage.getItem('theme');
         document.documentElement.dataset.theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
@@ -53,6 +53,8 @@
         <div class="story">
             <div><h2>The drive</h2><div>
                 <p>Lora follows her lane through a CARLA city, slows for corners and passes three stalled cars on the way.</p><figure><video src="../assets/dynamic-mpc-carla-sim.mp4" controls preload="metadata" aria-label="Lora driving through a CARLA city, with her LiDAR view beside it"></video><figcaption>Left: what her LiDAR sees. Right: the drive.</figcaption></figure></div></div>
+            <div><h2>Where she helps</h2><div>
+                <p>A stalled car or a parked van blocks the lane, and a car that can only follow its lane stops behind it. Lora plans a way round and comes back.</p><ul><li><strong>City shuttles and delivery vans.</strong> They meet double-parked cars all day.</li><li><strong>Motorways.</strong> Getting past a breakdown without waiting for a human to take over.</li></ul></div></div>
             <div><h2>Thinking ahead</h2><div>
                 <p>The controller is an MPC: it predicts the next three seconds, picks the best steering and speed, does the first bit, then plans again. Its model of the car lets the tyres slip, so it knows the car won’t go exactly where the wheels point.</p><figure><video src="../assets/dynamic-mpc-pygame-sim.mp4" controls preload="metadata" aria-label="The controller driving a test track in a simple simulator"></video><figcaption>The same controller on a test track, before CARLA.</figcaption></figure></div></div>
             <div><h2>Getting past things</h2><div>
@@ -70,7 +72,7 @@
         };
     </script>
     <script type="module">
-        import { stage } from '../robots.js?v=4';
+        import { stage } from '../robots.js?v=5';
         for (const view of document.querySelectorAll('[data-view]')) {
             try {                                             // without WebGL the still image stays
                 const s = stage(view.querySelector('canvas'), [view.dataset.view], { orbit: true });

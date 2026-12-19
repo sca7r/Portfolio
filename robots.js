@@ -1,10 +1,10 @@
 // robots.js -- draws Harsh's robots from their own CAD, at true relative scale, and replays their own motion.
 // Models: robots/<name>.glb (one node per link). robots/motion.json: joint axes + recorded clips.
-// Home page: a posed line-up where everyone looks at the cursor. Let loose, Kim (the G1), Chhaya, Zing and the two cars chase it
+// Home page: a posed line-up where everyone looks at the cursor. Let loose, Kim (the G1), Chhaya, Zing, Ming and the two cars chase it
 // (drive.mjs plans the way round everything else). The walks are one averaged stride of each robot's own walking policy.
 // On its own page each robot does its job instead:
 //   g1     a recorded pick-and-place demonstration      arm    pick-and-place poses solved by inverse kinematics
-//   chhaya a lap recorded from its policy               zing   drives laps and swings a box all the way round (animated, not recorded)
+//   chhaya a lap recorded from its policy               zing, ming   drive laps, swing their arms all the way round and lock together (animated)
 //   others turn to the cursor here too
 // Units are metres, z is up, and every robot faces +x (towards the viewer).
 import * as THREE from 'three';
@@ -16,7 +16,7 @@ import { drive, circles, wrap, CAR } from './drive.mjs?v=2';
 import { grass } from './grass.js?v=3';
 import { sky } from './sky.js?v=2';
 import { lora } from './lora.js?v=2';
-import { ARENA, BLOCKS, FIXED, MOVERS } from './layout.mjs?v=3';
+import { ARENA, BLOCKS, FIXED, MOVERS } from './layout.mjs?v=4';
 
 const BASE = new URL('robots/', import.meta.url);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -32,16 +32,20 @@ const prop = (geo, color, pos) => {
 };
 const cyl = (r, h) => new THREE.CylinderGeometry(r, r, h, 40).rotateX(Math.PI / 2);
 
-async function loadRobot(name, solo) {
+// Ming is Zing's sister: the same file in her own colours
+const TWIN = { ming: 'zing' }, MATE = { ming: 'zing', zing: 'ming' }, COLOURS = { ming: { navy: '#4a2a6b', teal: '#8a62cf', amber: '#7fd6b5', orange: '#7fd6b5', coral: '#4aa8e0' } };
+
+async function loadRobot(name, solo, bare) {
+  const file = TWIN[name] ?? name, paint = COLOURS[name] ?? {};
   motion ??= fetch(new URL('motion.json?v=3', BASE)).then(r => { if (!r.ok) throw new Error('motion.json ' + r.status); return r.json(); });
-  const [{ scene }, { joints, clips }] = await Promise.all([name === 'lora' ? { scene: lora() } : loader.loadAsync(new URL(name + '.glb', BASE).href), motion]);
+  const [{ scene }, { joints, clips }] = await Promise.all([name === 'lora' ? { scene: lora() } : loader.loadAsync(new URL(file + '.glb', BASE).href), motion]);
   // One mesh per link, with its colours baked in: far fewer draw calls. Meshes that are joints themselves stay whole.
-  const jointed = new Set(Object.values(joints[name]).map(j => THREE.PropertyBinding.sanitizeNodeName(j.body))), links = new Map();
+  const jointed = new Set(Object.values(joints[file]).map(j => THREE.PropertyBinding.sanitizeNodeName(j.body))), links = new Map();
   scene.updateMatrixWorld(true);
   scene.traverse(o => { if (o.isMesh) { let k = o; while (k !== scene && !jointed.has(k.name)) k = k.parent; links.set(k, [...links.get(k) ?? [], o]); } });
   for (const [link, meshes] of links) {
     const geo = mergeVertices(mergeGeometries(meshes.map(o => {
-      const from = toCreasedNormals(o.geometry, 0.55), p = from.attributes.position, n = p.count, c = o.material.color.toArray(), at = new Float32Array(n * 3), v = new THREE.Vector3();
+      const from = toCreasedNormals(o.geometry, 0.55), p = from.attributes.position, n = p.count, c = (paint[o.material.name] ? new THREE.Color(paint[o.material.name]) : o.material.color).toArray(), at = new Float32Array(n * 3), v = new THREE.Vector3();
       for (let i = 0; i < n; i++) v.fromBufferAttribute(p, i).toArray(at, i * 3);      // the file stores them as small integers
       const g = new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(at, 3)).setAttribute('normal', from.attributes.normal)
         .setAttribute('color', new THREE.BufferAttribute(Float32Array.from({ length: n * 3 }, (_, i) => c[i % 3]), 3));
@@ -54,7 +58,7 @@ async function loadRobot(name, solo) {
   }
   const group = new THREE.Group(), q = new THREE.Quaternion(), table = {};
   group.add(scene);
-  for (const [n, j] of Object.entries(joints[name])) {
+  for (const [n, j] of Object.entries(joints[file])) {
     const node = scene.getObjectByName(THREE.PropertyBinding.sanitizeNodeName(j.body));
     if (node) table[n] = { node, slide: j.type === 'slide', axis: new THREE.Vector3(...j.axis), p0: node.position.clone(), q0: node.quaternion.clone() };
   }
@@ -65,7 +69,8 @@ async function loadRobot(name, solo) {
     else j.node.quaternion.copy(j.q0).multiply(q.setFromAxisAngle(j.axis, v));
   };
   const robot = { name, group, scene, set, t: 0, tick() {} };
-  if (solo && BEHAVIOUR[name]) BEHAVIOUR[name](robot, clips[name]);
+  if (bare) return robot;                                     // someone else moves this one
+  if (solo && BEHAVIOUR[name]) BEHAVIOUR[name](robot, clips[name], MATE[name] ? await loadRobot(MATE[name], false, true) : null);
   else if (clips[name + 'gait']) walker(robot, clips[name + 'gait']);
   else AIM[name](robot, clips[name]);
   robot.tick(0, {});
@@ -113,32 +118,70 @@ function walker(r, g) {
   };
 }
 
-// Zing holds a box and balances. The lean is worked out, not recorded: it keeps his centre of mass over the axle, with the masses from his CAD.
-function zing(r) {
-  const box = prop(new THREE.BoxGeometry(0.14, 0.14, 0.14), '#b98a55', [0.32, 0, 0]), tape = prop(new THREE.BoxGeometry(0.142, 0.03, 0.142), '#e0c79a', [0, 0, 0]);
-  box.add(tape); r.scene.getObjectByName('yoke').add(box);                     // 14 cm wide: the pads just touch it when open
-  const HUB = 0.05, AXLE = 0.37, TRACK = 0.1975, BODY = 2.54, ARMS = 0.9646, BOX = 1;     // m and kg
-  r.pose = (q, push, roll, spin) => {
-    const out = ARMS * 0.1308 + BOX * 0.32, x = BODY * 0.0021 + out * Math.cos(q), z = BODY * (AXLE - 0.146) + (ARMS + BOX) * AXLE + out * Math.sin(q);
-    const lean = push - Math.atan2(x, z);
+// Zing and Ming balance. The lean is worked out, not recorded: it keeps the centre of mass over the axle, with the masses from Zing's CAD.
+const HUB = 0.05, LEG = 0.37;
+function balancer(r, load) {
+  const TRACK = 0.1975, BODY = 2.54, ARMS = 0.9646;                            // m and kg
+  if (load) {
+    const box = r.box = prop(new THREE.BoxGeometry(0.14, 0.14, 0.14), '#b98a55', [0.32, 0, 0]);
+    box.add(prop(new THREE.BoxGeometry(0.142, 0.03, 0.142), '#e0c79a', [0, 0, 0])); r.scene.getObjectByName('yoke').add(box);      // 14 cm wide: the pads just touch it when open
+  }
+  r.load = load;
+  // hold: 0 balancing on two wheels, 1 held upright by the other robot. Returns the lean.
+  r.pose = (q, push, roll, spin, hold = 0) => {
+    const out = ARMS * 0.1308 + r.load * 0.32, x = BODY * 0.0021 + out * Math.cos(q), z = BODY * (LEG - 0.146) + (ARMS + r.load) * LEG + out * Math.sin(q);
+    const lean = (push - Math.atan2(x, z)) * (1 - hold);
     r.set('swing', q); r.set('wheel_L', roll - spin * TRACK / HUB - lean); r.set('wheel_R', roll + spin * TRACK / HUB - lean);
-    r.scene.rotation.y = lean; r.scene.position.set(-HUB * Math.sin(lean), 0, HUB * (1 - Math.cos(lean)));       // he tips about the axle, not the floor
+    r.scene.rotation.y = lean; r.scene.position.set(-HUB * Math.sin(lean), 0, HUB * (1 - Math.cos(lean)));       // tips about the axle, not the floor
+    return lean;
+  };
+}
+// The joint: the last 5 cm of Zing's arms are tongues, of Ming's sockets. Any longer and the arms could not swing through between the legs.
+function joint(r, socket) {
+  const yoke = r.scene.getObjectByName('yoke');
+  for (const y of [-0.094, 0.094]) {
+    if (!socket) { yoke.add(prop(new THREE.BoxGeometry(0.005, 0.026, 0.05), '#f8ab33', [0.33, y, 0])); continue; }
+    yoke.add(prop(new THREE.BoxGeometry(0.052, 0.027, 0.052), '#4aa8e0', [0.358, y, 0]), prop(new THREE.BoxGeometry(0.001, 0.021, 0.04), '#17131f', [0.3845, y, 0]));
+  }
+}
+// One full turn of the arms and back to where they were: up, over, behind, down between the legs. +-190 degrees: the cables don't like more.
+const TURN = 6.4;
+function fullTurn(t, from) {
+  const end = 190 * Math.PI / 180, go = (a, b, f) => a + (b - a) * ease(clamp(f, 0, 1));
+  return t < 1.6 ? go(from, end, t / 1.6) : t < 4.8 ? go(end, -end, (t - 1.6) / 3.2) : go(-end, from, (t - 4.8) / 1.6);
+}
+
+const REACH = 0.357;                                        // locked: from the middle of the pair to a hip
+function bigCrate() {
+  const crate = prop(new THREE.BoxGeometry(0.46, 0.3, 0.2), '#b98a55', [0, 0, 0]);
+  for (const x of [-0.15, 0.15]) crate.add(prop(new THREE.BoxGeometry(0.04, 0.304, 0.204), '#8a6238', [x, 0, 0]));
+  return crate;
+}
+
+// Zing and Ming on their own pages: two laps each with a full turn of the arms, then they lock arms into one body on four legs,
+// take a crate on top, turn on the spot like a tank and part again.
+function duo(r, _, mate) {
+  const GAP = 0.22, R = 0.2, END = 28, crate = bigCrate();
+  const pair = [r, mate].map(o => { const at = new THREE.Group(), ming = o.name === 'ming'; balancer(o, ming ? 0 : 1); joint(o, ming); at.add(o.scene); r.group.add(at); return { o, at, s: ming ? 1 : -1 }; });
+  r.group.add(crate); r.roams = 0.74;
+  const step = (t, from, to) => ease(clamp((t - from) / (to - from), 0, 1));
+  r.tick = () => {
+    const t = reduced.matches ? 16.3 : r.t % END, way = 4 * Math.PI * step(t, 0, 11.5), gap = GAP * (1 - step(t, 12, 14) + step(t, 25.5, 27.5));
+    const hold = step(t, 14, 14.8) - step(t, 24.7, 25.5), on = step(t, 14.9, 16.1) - step(t, 23.5, 24.7), yaw = 2 * Math.PI * step(t, 16.5, 23), parcel = 1 - step(t, 11.3, 12) + step(t, 27.3, 28);
+    for (const { o, at, s } of pair) {
+      if (o.box) { o.load = parcel; o.box.scale.setScalar(Math.max(parcel, 0.001)); }
+      const level = -0.142 * (1 - hold), turn = t - 4.2;
+      const lean = o.pose(turn > 0 && turn < TURN ? fullTurn(turn, level) : level, Math.sin(r.t * 2.1 + s) * 0.006 * (1 - hold), (R * way - gap) / HUB, yaw + way, hold);
+      const back = LEG * Math.sin(lean), face = way + (s > 0 ? Math.PI : 0);      // the hips follow the path, so the arms line up whatever the lean
+      at.rotation.z = face;
+      at.position.set(s * (REACH + gap) - s * R * Math.sin(way) - back * Math.cos(face), -s * R * (1 - Math.cos(way)) - back * Math.sin(face), 0);
+    }
+    crate.position.z = 0.554 + 0.3 * (1 - on); crate.scale.setScalar(Math.max(on, 0.001)); r.group.rotation.z = yaw + 0.5;
   };
 }
 
 const BEHAVIOUR = {
-  zing(r) {
-    zing(r);
-    // laps, with the arms going all the way round every few seconds. The stops are his real limits, +-190 degrees: his cables don't like more
-    const turn = Math.PI / 180, stops = [45, 190, -190, 45], secs = [2, 5, 3.2], cruise = 3.5, total = cruise + secs.reduce((a, b) => a + b), R = 0.28, V = 0.3;
-    r.roams = 0.46;
-    r.tick = () => {
-      let t = r.t % total - cruise, i = 0; while (i < 2 && t > secs[i]) t -= secs[i++];
-      const q = stops[i] + (stops[i + 1] - stops[i]) * ease(clamp(t / secs[i], 0, 1)), way = r.t * V / R, a = way - 1.95;
-      r.group.position.set(R * Math.cos(a), R * Math.sin(a), 0); r.group.rotation.z = a + Math.PI / 2;
-      r.pose(q * turn, Math.sin(r.t * 2.1) * 0.008, r.t * V / 0.05, way);
-    };
-  },
+  zing: duo, ming: duo,
 
   chhaya(r, clip) {
     const play = player(r, clip, true, 0.12);
@@ -262,13 +305,19 @@ const AIM = {
     };
   },
   zing(r) {
-    zing(r);
-    let lift = 0.6, push = 0, was = 0, roll = 0, spin = 0;
+    const ming = r.name === 'ming'; balancer(r, ming ? 0 : 1); if (ming) joint(r, true);
+    const wait = ming ? 12 : 4;                                // every 16 seconds, one after the other
+    let turn = -1, done = -1, q = 0.6, lift = 0.6, push = 0, was = 0, roll = 0, spin = 0;
     r.tick = (dt, s) => {                                     // the box follows the cursor up and down; on the move it goes overhead
       const b = r.body, k = 1 - Math.exp(-5 * dt);
       lift += ((b?.busy ? 1.35 : 0.6 + (s.pointer?.y ?? 0) * 0.7) - lift) * k;
       if (dt && b) { push += (clamp((b.v - was) / dt / 9.81, -0.2, 0.2) - push) * k; was = b.v; roll += b.v * dt / 0.05; spin += b.w * dt; }
-      r.pose(lift, push + (reduced.matches ? 0 : Math.sin(r.t * 2.1) * 0.012), roll, spin);
+      // a full turn of the arms, but only with room all round; if someone comes close, the arms go back up
+      const slot = Math.floor((r.t - wait) / 16), room = s.room?.(r) ?? 1;
+      if (turn < 0 && slot > done && !reduced.matches && room > (b?.busy ? 0.15 : 0)) { turn = 0; done = slot; }
+      if (turn >= 0) { turn += dt; if (turn > TURN || room < (b?.busy ? 0.06 : -0.04)) turn = -1; }
+      q = turn >= 0 ? fullTurn(turn, lift) : q + (lift - q) * (1 - Math.exp(-8 * dt));
+      r.pose(q, push + (reduced.matches ? 0 : Math.sin(r.t * 2.1) * 0.012), roll, spin);
     };
   },
   bench(r) {
@@ -277,11 +326,11 @@ const AIM = {
   },
   gantry(r) { fluxAim(r, [['slide_x', 'x', 0.4], ['slide_y', 'y', -0.12]]); },
 };
-AIM.lora = AIM.adapt;
+AIM.lora = AIM.adapt; AIM.ming = AIM.zing;
 
 /**
  * stage(canvas, names, opts) -> { setLoose, ready }
- * The robots start held: they look at the cursor from their places. setLoose(true) sends the five free ones after it.
+ * The robots start held: they look at the cursor from their places. setLoose(true) sends the six free ones after it.
  * opts.labels: { name: element } is moved over each robot; opts.orbit: the visitor can turn the robot (story pages);
  * opts.light: phones and tablets: no shadows, a quarter of the grass, fewer birds and fireflies. `ready` waits for the first drawn frame.
  * opts.shift(): how far right of centre the scene sits, as a fraction of the width.
@@ -326,7 +375,7 @@ export function stage(canvas, names, { labels = {}, orbit = false, light = false
     camera.aspect = w / h;
     camera.clearViewOffset();
     if (!controls) {
-      let half = 1.06, wide = 1.85;
+      let half = 1.06, wide = 1.72;
       if (solo) { const s = bounds.getSize(new THREE.Vector3()); bounds.getCenter(target); half = s.z * 0.64; wide = Math.max(s.x, s.y) * (AIM[names[0]] === AIM.adapt ? 0.5 : 0.8); }
       else target.set(0, 0.12, 0.74);
       const room = 1 - 2 * Math.abs(shift()), tan = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
@@ -338,6 +387,8 @@ export function stage(canvas, names, { labels = {}, orbit = false, light = false
     camera.updateProjectionMatrix();
   }
 
+  // how far the circle swept by a robot's arms is from everyone else
+  if (!solo) state.room = r => Math.min(...[...BLOCKS[r.name], ...robots.filter(o => o.body && o !== r).flatMap(o => circles(o.body))].map(([x, y, R]) => Math.hypot(r.body.x - x, r.body.y - y) - R - 0.42));
   const v = new THREE.Vector3();
   function steer(r, dt) {
     const b = r.body;
@@ -349,7 +400,7 @@ export function stage(canvas, names, { labels = {}, orbit = false, light = false
       b.busy = true; drive(b, state.floor, [...BLOCKS[r.name], ...others], ARENA, dt);
     } else {
       b.busy = false; b.v = 0; b.w = 0;
-      if ((r.name === 'chhaya' || r.name === 'zing') && state.point) {      // no waist joint: they turn on the spot to look
+      if ((['chhaya', 'zing', 'ming'].includes(r.name)) && state.point) {      // no waist joint: they turn on the spot to look
         const to = wrap(Math.atan2(state.point.y - b.y, state.point.x - b.x) - b.yaw);
         b.looking = Math.abs(to) > (b.looking ? 0.08 : 0.4);
         if (b.looking) { b.w = clamp(to * 2, -1, 1); b.yaw += b.w * dt; }
@@ -453,7 +504,7 @@ export function stage(canvas, names, { labels = {}, orbit = false, light = false
     for (const r of list) {
       if (solo) r.group.rotation.z = r.name === 'bench' || r.name === 'gantry' ? -Math.PI / 2 : 0;
       else if (MOVERS[r.name]) {
-        const b = r.body = { ...MOVERS[r.name], v: 0, w: 0, turn: 0, intro: reduced.matches ? 0 : 0.8 };
+        const b = r.body = { ...MOVERS[r.name], v: 0, w: 0, turn: 0, intro: reduced.matches ? 0 : Math.min(0.8, MOVERS[r.name].x + 0.9) };
         b.x -= Math.cos(b.yaw) * b.intro; b.y -= Math.sin(b.yaw) * b.intro; steer(r, 0);
       } else { const [x, y, deg] = FIXED[r.name]; r.group.position.set(x, y, 0); r.group.rotation.z = THREE.MathUtils.degToRad(deg); }
       scene.add(r.group); robots.push(r);
@@ -492,6 +543,27 @@ export async function stroll(lanes) {
     const view = document.createElement('canvas'), list = el.dataset.walkers.split(' '); el.append(view);
     return { el, pen: view.getContext('2d'), view, list, speed: Math.min(0.45, ...list.map(n => list.length > 2 ? 1 : MOVERS[n].top * 1.4)) };
   });
+  // Zing and Ming's lane: apart for the first half, with a full turn of the arms; then Ming stops and turns round, Zing drives up,
+  // they lock in the middle of the page and leave as one, with the crate on top. p: where the middle of the locked pair is.
+  const crate = bigCrate(); crate.visible = false; scene.add(crate);
+  function meet(lane, dt, wide) {
+    const v = lane.speed, APART = 0.8, T = 1.5 * APART / v, UP = 1.2, span = wide + 3, step = (x, a, b) => ease(clamp((x - a) / (b - a), 0, 1));
+    lane.t = (lane.t ?? Math.max(wide / 2 + 1.9 - 4, 0) / v) + dt;
+    const p = (lane.t * v) % span - wide / 2 - 1.9, s = p / v, f = s / T + 1;      // s: seconds since they locked, f: 0 to 1 while they close up
+    const hold = step(s, 0, 0.8), on = step(s, 0.9, 2.1), parcel = 1 - step(s, -T - 0.7, -T), turn = s + T + TURN + 0.8;
+    for (const n of lane.list) {
+      const r = walkers[n], ming = n === 'ming', level = -0.142 * (1 - hold), face = ming ? Math.PI * step(f, 0.2, 0.62) : 0;
+      const hip = p - REACH + (ming ? 2 * REACH + APART * (1 - step(f, 0, 1)) : 0), down = ming ? step(f, 0.58, 0.8) : step(f, 0.1, 0.6);
+      if (r.box) { r.load = parcel; r.box.scale.setScalar(Math.max(parcel, 0.001)); }
+      const moved = hip - (r.hip ?? hip); r.hip = hip; r.roll = (r.roll ?? 0) + moved * Math.cos(face) / HUB;
+      const lean = r.pose(turn > 0 && turn < TURN ? fullTurn(turn, UP) : UP + (level - UP) * down, 0, r.roll, face, hold);
+      r.group.rotation.z = face; r.group.position.x = hip - LEG * Math.sin(lean) * Math.cos(face); r.group.visible = true;
+    }
+    crate.visible = on > 0; crate.scale.setScalar(Math.max(on, 0.001)); crate.position.set(p, 0, 0.554 + 0.3 * (1 - on));
+    return lane.list.map(n => walkers[n]);
+  }
+  // both also walk in the last lane, as themselves
+  const part = r => { r.group.rotation.z = 0; if (r.box) { r.load = 1; r.box.scale.setScalar(1); } };
   function draw(now) {
     raf = 0; const dt = last ? Math.min((now - last) / 1000, 0.1) : 0; last = now; t += dt;
     const taken = new Set(), sharp = Math.min(devicePixelRatio, best);
@@ -504,13 +576,14 @@ export async function stroll(lanes) {
       if (lane.view.width !== W || lane.view.height !== H) { lane.view.width = W; lane.view.height = H; }
       const size = renderer.getSize(new THREE.Vector2()); if (size.x !== W || size.y !== H) renderer.setSize(W, H, false);
       camera.left = -w / m / 2; camera.right = w / m / 2; camera.bottom = -0.08; camera.top = h / m - 0.08; camera.updateProjectionMatrix();
-      const span = w / m + 1.2 + GAP * (lane.list.length - 1), here = [];
-      lane.list.forEach((n, i) => {
+      const span = w / m + 1.2 + GAP * (lane.list.length - 1), here = [], duet = lane.el.dataset.walkers === 'zing ming';
+      if (duet) { here.push(...meet(lane, dt, w / m)); lane.list.forEach(n => taken.add(n)); }
+      else lane.list.forEach((n, i) => {
         const r = walkers[n]; if (taken.has(n)) return;
         taken.add(n); here.push(r); r.body.v = lane.speed; r.t += dt; r.tick(dt, still);
         r.group.position.x = (t * lane.speed + span * 0.45 + GAP * (lane.list.length - 1 - i)) % span - span / 2; r.group.visible = true;
       });
-      renderer.render(scene, camera); here.forEach(r => { r.group.visible = false; });
+      renderer.render(scene, camera); here.forEach(r => { r.group.visible = false; if (duet) part(r); }); crate.visible = false;
       lane.pen.clearRect(0, 0, W, H); lane.pen.drawImage(renderer.domElement, 0, 0);
     }
     request();
