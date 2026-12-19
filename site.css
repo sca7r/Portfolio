@@ -58,9 +58,29 @@ button:hover, .btn:hover { border-color: var(--accent); color: var(--accent-text
 [hidden] { display: none !important; }
 .btn.main { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 .btn.main:hover { background: var(--ink); border-color: var(--ink); color: var(--bg); }
-.back { position: sticky; top: 4.4rem; z-index: 10; margin-top: 1rem; padding: .5rem .9rem; }
 .top button { padding: .35rem .7rem; font-size: .85rem; border-color: var(--line); }
 .actions { display: flex; flex-wrap: wrap; gap: .7rem; }
+
+/* robot pages: the way back, hanging below the bar. Text dissolves before it gets there, so the pill never covers any. */
+.back-bar {
+    position: absolute; inset: 100% 0 auto; height: 4.4rem; padding: .5rem max(1.25rem, 50% - 590px) 0; pointer-events: none;
+    background: linear-gradient(var(--bg) 78%, transparent);
+}
+.top .back {
+    display: inline-flex; align-items: center; justify-content: center; gap: .5rem; height: 2.6rem; padding: 0 1.1rem 0 .85rem; pointer-events: auto;
+    font: 600 .92rem "Archivo", sans-serif; color: var(--ink); border: 1px solid color-mix(in oklab, var(--ink) 14%, transparent); border-radius: 99px;
+    background: color-mix(in oklab, var(--surface) 65%, transparent); -webkit-backdrop-filter: blur(14px) saturate(1.5); backdrop-filter: blur(14px) saturate(1.5);
+    box-shadow: 0 4px 16px rgb(0 0 0 / .12); transition: transform .2s ease-out, box-shadow .2s ease-out;
+}
+.back svg { transition: transform .2s ease-out; }
+@media (prefers-reduced-motion: no-preference) {
+    .back:is(:hover, :focus-visible) { transform: translateY(-2px); box-shadow: 0 8px 22px rgb(0 0 0 / .18); }
+    .back:is(:hover, :focus-visible) svg { transform: translateX(-3px); }
+}
+@media (max-width: 599px) {
+    .top .back { width: 44px; height: 44px; padding: 0; }
+    .back span { display: none; }
+}
 
 /* ---------- home: the robots ---------- */
 
@@ -147,7 +167,7 @@ dialog video { width: 100%; background: #000; margin-bottom: .8rem; }
 
 /* ---------- robot pages ---------- */
 
-.robot-head { display: grid; grid-template-columns: minmax(0, 25rem) 1fr; gap: 1rem 2rem; align-items: center; min-height: min(78svh, 760px); }
+.robot-head { padding-top: 4rem; display: grid; grid-template-columns: minmax(0, 25rem) 1fr; gap: 1rem 2rem; align-items: center; min-height: min(78svh, 760px); }
 .robot-head h1 { font-size: clamp(2.6rem, 6vw, 4.8rem); font-weight: 900; letter-spacing: -.035em; margin-bottom: 1.1rem; }
 .robot-head .lede { font-size: 1.2rem; line-height: 1.5; margin-bottom: 1.6rem; }
 .view { position: relative; height: min(72svh, 700px); min-height: 320px; }
@@ -164,7 +184,7 @@ dialog video { width: 100%; background: #000; margin-bottom: .8rem; }
 .facts dt { font-size: .9rem; color: var(--ink2); }
 .facts dd { font: 700 1.1rem/1.35 "Archivo", sans-serif; }
 .story { display: grid; gap: clamp(2.5rem, 5vw, 4rem); padding-block: clamp(2.5rem, 6vw, 4.5rem); }
-.story > div { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: .8rem 2rem; }
+.story > div { scroll-margin-top: 4rem; display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: .8rem 2rem; }
 .story h2 { font-size: 1.4rem; letter-spacing: -.02em; line-height: 1.2; }
 .story p + p, .story p + figure, .story figure + figure, .story ul + p { margin-top: 1.1rem; }
 .story li { padding-left: 1.1rem; position: relative; max-width: 68ch; }
@@ -179,17 +199,17 @@ dialog video { width: 100%; background: #000; margin-bottom: .8rem; }
 /* ---------- small screens ---------- */
 
 @media (max-width: 1000px) {
-    .hero { height: auto; min-height: 0; max-height: none; overflow: visible; }
-    .hero canvas, .hero .tags, .hero .foot { display: none; }
-    .hero .still { position: static; width: 100%; height: auto; margin-top: 1rem; }
+    .hero { display: grid; gap: 1rem; height: auto; min-height: 0; max-height: none; }
+    .hero .tags, .hero .foot { display: none; }
+    .hero .still, .hero canvas { grid-area: 2 / 1; position: static; width: 100%; height: auto; aspect-ratio: 1400 / 907; }     /* the still has the same camera */
+    .hero canvas { mask: linear-gradient(transparent, #000 8%, #000 92%, transparent) intersect, linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
     .hero .copy { height: auto; padding-top: 1.5rem; }
     .hero .copy > * { max-width: 34rem; }
     .robots a { grid-template-columns: 6rem 1fr; gap: .2rem 1.2rem; }
     .robots img { width: 6rem; height: 6rem; grid-row: span 2; }
     .robots .go { display: none; }
-    .robot-head { grid-template-columns: 1fr; padding-top: 1.5rem; }
+    .robot-head { grid-template-columns: 1fr; padding-top: 4.4rem; }
     .view { height: 60svh; }
-    .back { position: static; }
 }
 @media (max-width: 720px) {
     .jobs > li, .skills > div, .story > div, .about { grid-template-columns: minmax(0, 1fr); }

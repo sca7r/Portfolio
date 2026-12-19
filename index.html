@@ -36,7 +36,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="site.css">
+    <link rel="stylesheet" href="site.css?v=2">
     <script>
         var saved = localStorage.getItem('theme');
         document.documentElement.dataset.theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
@@ -72,13 +72,14 @@
                 <button type="button" onclick="promoDialog.showModal()">Watch promo</button>
             </div>
         </div>
-        <img class="still day" src="robots/all.webp" alt="Harsh’s robots standing together: the Unitree G1, Chhaya, the ADAPT car, the two-armed teleop robot, the vision arm and both Flux welding robots" width="1400" height="907" loading="lazy">
-        <img class="still night" src="robots/all-night.webp" alt="Harsh’s robots standing together: the Unitree G1, Chhaya, the ADAPT car, the two-armed teleop robot, the vision arm and both Flux welding robots" width="1400" height="907" loading="lazy">
+        <img class="still day" src="robots/all.webp" alt="Harsh’s robots standing together: the Unitree G1, Chhaya, the ADAPT car, Lora the red Audi TT, the two-armed teleop robot, the vision arm and both Flux welding robots" width="1400" height="907" loading="lazy">
+        <img class="still night" src="robots/all-night.webp" alt="Harsh’s robots standing together: the Unitree G1, Chhaya, the ADAPT car, Lora the red Audi TT, the two-armed teleop robot, the vision arm and both Flux welding robots" width="1400" height="907" loading="lazy">
         <canvas id="scene" aria-hidden="true"></canvas>
         <div class="tags">
             <a href="robots/g1.html" data-robot="g1">G1</a>
             <a href="robots/chhaya.html" data-robot="chhaya">Chhaya</a>
             <a href="robots/adapt.html" data-robot="adapt">ADAPT</a>
+            <a href="robots/lora.html" data-robot="lora">Lora</a>
             <a href="robots/teleop.html" data-robot="teleop">Chhaya teleop</a>
             <a href="robots/vision-arm.html" data-robot="arm">Vision arm</a>
             <a href="robots/flux.html" data-robot="gantry">Flux Gantry</a>
@@ -98,6 +99,7 @@
             <li><a href="robots/g1.html"><img src="robots/g1.webp" alt="" loading="lazy"><h3>G1 learns by video</h3><p>A Unitree G1 picks up and places a cylinder, trained from 38 phone clips of my own hand. 65% success on 860 random starts. Won Awign’s humanoid challenge.</p><span class="go"><span aria-hidden="true">→</span></span></a></li>
             <li><a href="robots/chhaya.html"><img src="robots/chhaya.webp" alt="" loading="lazy"><h3>Chhaya humanoid</h3><p>A 54 cm humanoid I designed, 3D-printed and taught to walk. The real one stands, walks and takes a gentle push.</p><span class="go">Live demo <span aria-hidden="true">→</span></span></a></li>
             <li><a href="robots/adapt.html"><img src="robots/adapt.webp" alt="" loading="lazy"><h3>ADAPT car</h3><p>A model car that finds a free parking spot and parks itself. I led the 8-person team behind it.</p><span class="go"><span aria-hidden="true">→</span></span></a></li>
+            <li><a href="robots/lora.html"><img src="robots/lora.webp" alt="" loading="lazy"><h3>Lora</h3><p>A red Audi TT that drives itself through a simulated city and steers round stalled cars, planning three seconds ahead.</p><span class="go"><span aria-hidden="true">→</span></span></a></li>
             <li><a href="robots/teleop.html"><img src="robots/teleop.webp" alt="" loading="lazy"><h3>Chhaya teleop</h3><p>One ordinary webcam drives a two-armed robot. No gloves, no markers, no depth camera.</p><span class="go"><span aria-hidden="true">→</span></span></a></li>
             <li><a href="robots/vision-arm.html"><img src="robots/vision-arm.webp" alt="" loading="lazy"><h3>Vision arm</h3><p>A 3D-printed arm with six joints that takes commands like “red left”. It places cubes within 1 to 5 mm in simulation.</p><span class="go"><span aria-hidden="true">→</span></span></a></li>
             <li><a href="robots/flux.html"><img src="robots/flux.webp" alt="" loading="lazy"><h3>Flux</h3><p>A welding robot you don’t have to program. An AI plans the job, a checker can refuse it, and you decide.</p><span class="go">Live demo <span aria-hidden="true">→</span></span></a></li>
@@ -186,7 +188,7 @@
                 <h3>Dynamic Bicycle MPC</h3>
                 <p>Real-time autonomous driving controller with iterative MPC, LiDAR perception, Kalman tracking, obstacle avoidance, adaptive speed planning, and CARLA deployment.</p>
                 <p class="with">Python, MPC, CARLA, CVXPY, LiDAR</p>
-                <a href="https://github.com/sca7r/dynamic-car-mpc" target="_blank" rel="noopener" aria-label="Dynamic Bicycle MPC on GitHub">GitHub ↗</a>
+                <a href="https://github.com/sca7r/dynamic-car-mpc" target="_blank" rel="noopener" aria-label="Dynamic Bicycle MPC on GitHub">GitHub ↗</a> <a href="robots/lora.html">Meet Lora, the car it drives →</a>
             </li>
         </ul>
         <details>
@@ -255,14 +257,15 @@
     </div>
 
     <script type="module">
-        // Live 3D on wide screens only; phones, old browsers and failed loads keep the still image.
-        const hero = document.getElementById('hero');
-        const wide = matchMedia('(min-width: 1001px)');
+        // The still image shows first; the live 3D fades in over it. Old browsers and failed loads keep the still.
+        const hero = document.getElementById('hero'), canvas = document.getElementById('scene');
+        const narrow = matchMedia('(max-width: 1000px)'), light = narrow.matches || matchMedia('(pointer: coarse)').matches;
+        const saving = navigator.connection?.saveData;
         async function start() {
-            if (!wide.matches) return;
-            const { stage } = await import('./robots.js');
+            if (light && (saving || navigator.deviceMemory < 4 || matchMedia('(prefers-reduced-motion: reduce)').matches)) throw 'keeping the still image';
+            const { stage } = await import('./robots.js?v=2');
             const labels = Object.fromEntries([...document.querySelectorAll('[data-robot]')].map(a => [a.dataset.robot, a]));
-            const s = stage(document.getElementById('scene'), Object.keys(labels), { labels, shift: () => 0.17 });
+            const s = stage(canvas, Object.keys(labels), { labels, light, shift: () => narrow.matches ? 0 : 0.17 });
             await s.ready;
             hero.classList.add('live');
             const loose = document.getElementById('loose'); let on = false;
@@ -272,9 +275,15 @@
                 loose.textContent = on ? 'Hold still' : 'Let the robots loose';
             };
         }
-        wide.addEventListener('change', () => start().catch(console.warn), { once: true });
-        start().catch(console.warn);
+        new IntersectionObserver((seen, me) => {
+            if (!seen.some(e => e.isIntersecting)) return;
+            me.disconnect();
+            start().catch(e => {
+                console.warn(e);
+                if (!saving) for (const i of hero.querySelectorAll('.still')) i.loading = 'eager';      // both themes ready, so switching is instant
+            });
+        }).observe(canvas);
     </script>
-    <footer class="page">Designed and built by Harsh Patil, Stuttgart, 2026. The robot models are drawn from their own CAD.</footer>
+    <footer class="page">Designed and built by Harsh Patil, Stuttgart, 2026. The robot models are drawn from their own CAD, except Lora.</footer>
 </body>
 </html>

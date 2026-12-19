@@ -1,11 +1,12 @@
 // sky.js -- a painted sky behind the robots: a summer day with a few birds, or a moonlit night. Scenery only.
 import * as THREE from 'three';
 
-const BIRDS = 9, RED = new THREE.Vector3(), HEAD = new THREE.Vector3(), SIDE = new THREE.Vector3(), UP = new THREE.Vector3(0, 0, 1);
+const RED = new THREE.Vector3(), HEAD = new THREE.Vector3(), SIDE = new THREE.Vector3(), UP = new THREE.Vector3(0, 0, 1);
 
-export function sky(still) {
-  const painted = {}, paint = name => {                        // each sky is fetched only when it is first wanted
-    if (!painted[name]) { painted[name] = new THREE.TextureLoader().load(new URL(`robots/${name}.webp`, import.meta.url).href); painted[name].colorSpace = THREE.SRGBColorSpace; }
+export function sky(still, light) {
+  const BIRDS = light ? 3 : 9; let loaded; const ready = new Promise(ok => { loaded = ok; });
+  const painted = {}, paint = name => {                        // the one in view loads first, then the other, so switching is instant
+    if (!painted[name]) { painted[name] = new THREE.TextureLoader().load(new URL(`robots/${name}.webp`, import.meta.url).href, () => { loaded(); paint('sky'); paint('sky-night'); }, undefined, loaded); painted[name].colorSpace = THREE.SRGBColorSpace; }
     return painted[name];
   };
   // it stands just behind the grass, facing the visitor
@@ -32,5 +33,5 @@ export function sky(still) {
     geo.attributes.position.needsUpdate = true;
   };
   const group = new THREE.Group(); group.add(back, flock);
-  return { group, tick, night(on) { back.material.map = paint(on ? 'sky-night' : 'sky'); flock.visible = !on; } };
+  return { group, ready, tick, night(on) { back.material.map = paint(on ? 'sky-night' : 'sky'); flock.visible = !on; } };
 }

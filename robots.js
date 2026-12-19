@@ -1,6 +1,6 @@
 // robots.js -- draws Harsh's robots from their own CAD, at true relative scale, and replays their own motion.
 // Models: robots/<name>.glb (one node per link). robots/motion.json: joint axes + recorded clips.
-// Home page: a posed line-up where everyone looks at the cursor. Let loose, the G1, Chhaya and the ADAPT car chase it
+// Home page: a posed line-up where everyone looks at the cursor. Let loose, the G1, Chhaya and the two cars chase it
 // (drive.mjs plans the way round everything else). The walks are one averaged stride of each robot's own walking policy.
 // On its own page each robot does its job instead:
 //   g1     a recorded pick-and-place demonstration      arm    pick-and-place poses solved by inverse kinematics
@@ -11,10 +11,11 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { mergeGeometries, mergeVertices, toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
-import { drive, circles, wrap, CAR } from './drive.mjs';
-import { grass } from './grass.js';
-import { sky } from './sky.js';
-import { ARENA, BLOCKS, FIXED, MOVERS } from './layout.mjs';
+import { drive, circles, wrap, CAR } from './drive.mjs?v=2';
+import { grass } from './grass.js?v=2';
+import { sky } from './sky.js?v=2';
+import { lora } from './lora.js?v=2';
+import { ARENA, BLOCKS, FIXED, MOVERS } from './layout.mjs?v=2';
 
 const BASE = new URL('robots/', import.meta.url);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -31,8 +32,8 @@ const prop = (geo, color, pos) => {
 const cyl = (r, h) => new THREE.CylinderGeometry(r, r, h, 40).rotateX(Math.PI / 2);
 
 async function loadRobot(name, solo) {
-  motion ??= fetch(new URL('motion.json', BASE)).then(r => { if (!r.ok) throw new Error('motion.json ' + r.status); return r.json(); });
-  const [{ scene }, { joints, clips }] = await Promise.all([loader.loadAsync(new URL(name + '.glb', BASE).href), motion]);
+  motion ??= fetch(new URL('motion.json?v=2', BASE)).then(r => { if (!r.ok) throw new Error('motion.json ' + r.status); return r.json(); });
+  const [{ scene }, { joints, clips }] = await Promise.all([name === 'lora' ? { scene: lora() } : loader.loadAsync(new URL(name + '.glb', BASE).href), motion]);
   // One mesh per link, with its colours baked in: far fewer draw calls. Meshes that are joints themselves stay whole.
   const jointed = new Set(Object.values(joints[name]).map(j => THREE.PropertyBinding.sanitizeNodeName(j.body))), links = new Map();
   scene.updateMatrixWorld(true);
@@ -178,36 +179,40 @@ const BEHAVIOUR = {
 };
 
 // Face the pointer. Returns the eased heading of `point` in the frame of `node`, whose x axis is "straight ahead".
-function follower(node, limit) {
+function follower(node, limit, rate = 5) {
   const v = new THREE.Vector3(); let yaw = 0;
   return (dt, point) => {
     if (point) {
       node.worldToLocal(v.copy(point));
-      yaw += (clamp(Math.atan2(v.y, v.x), -limit, limit) - yaw) * (1 - Math.exp(-5 * dt));
+      yaw += (clamp(Math.atan2(v.y, v.x), -limit, limit) - yaw) * (1 - Math.exp(-rate * dt));
     }
     return yaw;
   };
 }
+// Flux looks with its torch, which sits 45 degrees below the wrist. The elbow swings the forearm towards the cursor, the shoulder
+// leans the other way (so the bench arm stays inside its 0.5 m in layout.mjs), the wrist does the rest. Worked out in the arm's own frame, so it also holds for the gantry arm, which hangs upside down. J2-J4 pitch up.
 const fluxAim = (r, slides) => {
-  const aim = follower(r.scene.getObjectByName('arm_base'), 2.6), at = slides.map(() => 0);
+  const base = r.scene.getObjectByName('arm_base'), aim = follower(base, 2.6, 10), at = slides.map(() => 0), v = new THREE.Vector3(); let up = 0;
   r.tick = (dt, s) => {
-    const yaw = aim(dt, s.point), nod = (s.pointer?.y ?? 0) * 0.3;
-    ['J1', 'J2', 'J3', 'J4', 'J5', 'J6'].forEach((n, k) => r.set(n, k ? POSE[k] : yaw));
-    r.set('J3', POSE[2] + nod);
+    if (s.point) {
+      base.worldToLocal(v.copy(s.point));
+      up += (clamp(Math.atan2(v.z - 0.3, Math.hypot(v.x, v.y) - 0.4), -0.8, 0.9) - up) * (1 - Math.exp(-10 * dt));   // seen from the torch
+    }
+    const lift = clamp(up / 0.35, -1, 1), upper = 1.55 - 0.25 * lift, fore = 0.25 + 0.65 * lift, torch = up + Math.PI / 4;
+    r.set('J1', aim(dt, s.point)); r.set('J2', upper); r.set('J3', fore - upper); r.set('J4', torch - fore);
     slides.forEach(([n, axis, reach], k) => {
-      at[k] += ((s.pointer?.[axis] ?? 0) * reach - at[k]) * (1 - Math.exp(-3 * dt));
+      at[k] += ((s.pointer?.[axis] ?? 0) * reach - at[k]) * (1 - Math.exp(-7 * dt));
       r.set(n, at[k]);
     });
   };
 };
-const POSE = [0, 1.3, -1.35, -0.4, 0, 0];                     // Flux at ease: upper arm raised, forearm level
 const AIM = {
   adapt(r) {
     const aim = follower(r.group, CAR.steer); let roll = 0;
     r.tick = (dt, s) => {                                     // parked, the front wheels point at the cursor; driving, they steer it
       const turn = r.body?.busy ? r.body.turn : aim(dt, s.point);
       if (r.body && !r.body.busy) r.body.turn = turn;
-      roll += (r.body?.v ?? 0) * dt / 0.066;
+      roll += (r.body?.v ?? 0) * dt / (r.body?.wheel ?? 1);
       for (const w of ['fl', 'fr']) r.set('steer_' + w, turn);
       for (const w of ['fl', 'fr', 'rl', 'rr']) r.set('roll_' + w, roll);
     };
@@ -234,18 +239,20 @@ const AIM = {
   },
   gantry(r) { fluxAim(r, [['slide_x', 'x', 0.4], ['slide_y', 'y', -0.12]]); },
 };
+AIM.lora = AIM.adapt;
 
 /**
  * stage(canvas, names, opts) -> { setLoose, ready }
- * The robots start held: they look at the cursor from their places. setLoose(true) sends the three free ones after it.
+ * The robots start held: they look at the cursor from their places. setLoose(true) sends the four free ones after it.
  * opts.labels: { name: element } is moved over each robot; opts.orbit: the visitor can turn the robot (story pages);
+ * opts.light: phones and tablets: no shadows, a quarter of the grass, fewer birds and fireflies. `ready` waits for the first drawn frame.
  * opts.shift(): how far right of centre the scene sits, as a fraction of the width.
  */
-export function stage(canvas, names, { labels = {}, orbit = false, shift = () => 0 } = {}) {
+export function stage(canvas, names, { labels = {}, orbit = false, light = false, shift = () => 0 } = {}) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });   // throws without WebGL: the caller keeps the still image
   let sharp = Math.min(devicePixelRatio, 1.5), frames = 0, spent = 0, before = Infinity;
   renderer.setPixelRatio(sharp);
-  renderer.shadowMap.enabled = true; renderer.shadowMap.autoUpdate = false;
+  renderer.shadowMap.enabled = !light; renderer.shadowMap.autoUpdate = false;
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(26, 1, 0.1, 40), target = new THREE.Vector3();
   camera.up.set(0, 0, 1);
   const air = new THREE.HemisphereLight('#ffffff', '#b9bdc6', 2.1); scene.add(air);
@@ -253,25 +260,25 @@ export function stage(canvas, names, { labels = {}, orbit = false, shift = () =>
   sun.shadow.mapSize.set(1024, 1024); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.01; sun.shadow.radius = 2;
   Object.assign(sun.shadow.camera, { left: -2.6, right: 2.6, top: 2.6, bottom: -2.6, near: 0.5, far: 12 });
   const rim = new THREE.DirectionalLight('#dfe8ff', 1.4); rim.position.set(-3, 3, 2.5);
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(14, 14), new THREE.ShadowMaterial({ opacity: 0.2 })); floor.receiveShadow = true;
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(14, 14), new THREE.ShadowMaterial({ opacity: 0.2 })); floor.receiveShadow = true; floor.visible = !light;
   scene.add(sun, rim, floor);
 
   const robots = [], solo = names.length === 1, state = { pointer: null, point: null, floor: null, loose: solo };
-  const meadow = solo ? null : grass(reduced.matches), heaven = solo ? null : sky(reduced.matches);
+  const meadow = solo ? null : grass(reduced.matches, light), heaven = solo ? null : sky(reduced.matches, light);
   if (meadow) {                                               // a bright, breezy day
     floor.geometry = new THREE.CircleGeometry(1, 64); floor.scale.set(2.3, 2.45, 1); floor.position.set(-0.15, 0.25, 0);   // shadows end where the grass does
     scene.add(heaven.group, meadow.group); floor.material.opacity = 0.42; sun.position.set(2.6, -4.2, 3.4);
     Object.assign(sun.shadow.camera, { left: -3.4, right: 3.4, top: 3.2, bottom: -3.2 });
-    const light = () => {                                     // dark mode is a moonlit night
+    const lamps = () => {                                     // dark mode is a moonlit night
       const night = document.documentElement.dataset.theme === 'dark';
       heaven.night(night); meadow.night(night);
       air.color.set(night ? '#a9c0ee' : '#ffffff'); air.groundColor.set(night ? '#39455c' : '#b9bdc6'); air.intensity = night ? 1.25 : 2.1;
       sun.color.set(night ? '#c3d4ff' : '#fff1d6'); sun.intensity = night ? 1.7 : 3.2;
       rim.color.set(night ? '#d6e4ff' : '#dfe8ff'); rim.intensity = night ? 3.2 : 2.4;
     };
-    light(); new MutationObserver(light).observe(document.documentElement, { attributeFilter: ['data-theme'] });
+    lamps(); new MutationObserver(lamps).observe(document.documentElement, { attributeFilter: ['data-theme'] });
   }
-  let controls, hover = null, visible = true, raf = 0, last = 0;
+  let controls, hover = null, visible = true, raf = 0, last = 0, drawn;
   const bounds = new THREE.Box3();
 
   function frame() {
@@ -282,7 +289,7 @@ export function stage(canvas, names, { labels = {}, orbit = false, shift = () =>
     camera.clearViewOffset();
     if (!controls) {
       let half = 1.06, wide = 1.85;
-      if (solo) { const s = bounds.getSize(new THREE.Vector3()); bounds.getCenter(target); half = s.z * 0.64; wide = Math.max(s.x, s.y) * (names[0] === 'adapt' ? 0.5 : 0.8); }
+      if (solo) { const s = bounds.getSize(new THREE.Vector3()); bounds.getCenter(target); half = s.z * 0.64; wide = Math.max(s.x, s.y) * (AIM[names[0]] === AIM.adapt ? 0.5 : 0.8); }
       else target.set(0, 0.12, 0.74);
       const room = 1 - 2 * Math.abs(shift()), tan = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
       const dist = Math.max(half / tan, wide / (tan * camera.aspect * Math.max(room, 0.3))) + (solo ? bounds.getSize(new THREE.Vector3()).x / 2 : 1);
@@ -316,9 +323,11 @@ export function stage(canvas, names, { labels = {}, orbit = false, shift = () =>
   function settle(gone) {
     if (++frames < 10) return;
     spent += gone;
-    if (frames % 10 || !gone) return;
-    const each = spent / 10; spent = 0;
-    if (each < 26 || sharp <= 0.5 || each > before * 0.9) return;      // fast enough, or the last cut didn't help (a 30 Hz screen, say)
+    const span = light ? 30 : 10;                             // phones: judged over a second, again and again, as they slow down when warm
+    if (frames % span || !gone) return;
+    const each = spent / span; spent = 0;
+    if (light && each < 35) before = Infinity;
+    if (each < (light ? 35 : 26) || sharp <= 0.5 || each > before * 0.9) return;      // fast enough, or the last cut didn't help (a 30 Hz screen, say)
     before = each; if (each > 200) meadow?.thin(0);           // no graphics chip at all: the grass is most of the work
     else meadow?.thin(clamp(sharp, 0.5, 1));
     sharp = Math.max(0.5, sharp * clamp(Math.sqrt(20 / each), 0.5, 0.9));
@@ -338,7 +347,7 @@ export function stage(canvas, names, { labels = {}, orbit = false, shift = () =>
     meadow?.tick(dt, robots.filter(r => r.body).flatMap(r => circles(r.body)));
     controls?.update();
     renderer.shadowMap.needsUpdate = frames % 2 === 1;
-    renderer.render(scene, camera);
+    renderer.render(scene, camera); drawn?.();
     for (const r of robots) {
       const el = labels[r.name];
       if (!el) continue;
@@ -362,8 +371,7 @@ export function stage(canvas, names, { labels = {}, orbit = false, shift = () =>
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; request(); }).observe(canvas);
   new ResizeObserver(frame).observe(canvas);
 
-  addEventListener('pointermove', e => {
-    if (e.pointerType === 'touch') return;
+  const look = e => {
     const b = canvas.getBoundingClientRect(), cx = b.left + b.width * (0.5 + shift());
     state.pointer = { x: clamp((e.clientX - cx) / (b.width * 0.35), -1, 1), y: clamp(1 - 2 * (e.clientY - b.top) / b.height, -1, 1) };
     cast(e); state.point = ray.ray.intersectPlane(front, state.point ?? new THREE.Vector3()) ?? state.point;
@@ -372,9 +380,13 @@ export function stage(canvas, names, { labels = {}, orbit = false, shift = () =>
       const at = hit && hit.x > ARENA[0] ? hit : ray.ray.intersectPlane(back, far);
       if (at) state.floor = { x: clamp(at.x, ARENA[0], ARENA[1]), y: clamp(at.y, ARENA[2], ARENA[3]) };
     }
-  }, { passive: true });
+  };
+  addEventListener('pointermove', e => { if (e.pointerType !== 'touch') look(e); }, { passive: true });
 
   if (!solo) {
+    let touch = false;                                        // a finger turns the robots: tap or drag sideways. Up and down still scrolls the page
+    canvas.style.touchAction = 'pan-y';
+    for (const type of ['pointerdown', 'pointermove']) canvas.addEventListener(type, e => { touch = e.pointerType === 'touch'; if (touch) look(e); }, { passive: true });
     const box = new THREE.Box3();
     const pick = e => {                                       // boxes, not triangles: cheap, and easier to hit
       cast(e);
@@ -390,16 +402,16 @@ export function stage(canvas, names, { labels = {}, orbit = false, shift = () =>
       labels[hover]?.classList.remove('on'); labels[name]?.classList.add('on');
       hover = name; canvas.style.cursor = name ? 'pointer' : '';
     };
-    canvas.addEventListener('pointermove', e => point(pick(e)));
+    canvas.addEventListener('pointermove', e => { if (!touch) point(pick(e)); });
     canvas.addEventListener('pointerleave', () => point(null));
-    canvas.addEventListener('click', e => { const n = pick(e); if (n) labels[n]?.click(); });
+    canvas.addEventListener('click', e => { if (touch) return; const n = pick(e); if (n) labels[n]?.click(); });
     for (const [n, el] of Object.entries(labels)) {
       el.addEventListener('pointerenter', () => point(n)); el.addEventListener('focus', () => point(n));
       el.addEventListener('pointerleave', () => point(null)); el.addEventListener('blur', () => point(null));
     }
   }
 
-  const ready = Promise.all(names.map(n => loadRobot(n, solo))).then(list => {
+  const ready = Promise.all([Promise.all(names.map(n => loadRobot(n, solo))), heaven?.ready]).then(([list]) => {
     for (const r of list) {
       if (solo) r.group.rotation.z = r.name === 'bench' || r.name === 'gantry' ? -Math.PI / 2 : 0;
       else if (MOVERS[r.name]) {
@@ -417,6 +429,7 @@ export function stage(canvas, names, { labels = {}, orbit = false, shift = () =>
       controls.maxPolarAngle = Math.PI * 0.495; canvas.style.touchAction = 'pan-y';
     }
     request();
+    return new Promise(ok => { drawn = ok; });
   });
   return { ready, robots, setLoose(on) { state.loose = on; request(); } };
 }

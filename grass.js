@@ -1,10 +1,11 @@
 // grass.js -- a patch of meadow in the wind. Scenery only: the planner in drive.mjs knows nothing about it.
 import * as THREE from 'three';
 
-const BLADES = 20000, RX = 2.75, RY = 2.9, MID = [-0.15, 0.25];       // an oval with a ragged, fading edge
+const RX = 2.75, RY = 2.9, MID = [-0.15, 0.25];       // an oval with a ragged, fading edge
 const WIND = new THREE.Vector2(0.4, 1).normalize();                   // from the left, a little towards the viewer
 
-export function grass(still) {
+export function grass(still, light) {
+  const BLADES = light ? 5000 : 20000, SEEDS = light ? 20 : 90;
   const blade = new THREE.InstancedBufferGeometry(), pos = [], index = [], rows = [0, 0.55];
   for (const h of rows) pos.push(-1 + h * 0.5, 0, h, 1 - h * 0.5, 0, h);
   pos.push(0, 0, 1); index.push(0, 1, 2, 1, 3, 2, 2, 3, 4);
@@ -24,12 +25,12 @@ export function grass(still) {
   blade.setAttribute('tint', new THREE.InstancedBufferAttribute(tint, 1));
   blade.instanceCount = BLADES;
 
-  const uniforms = { time: { value: 0 }, wind: { value: WIND }, feet: { value: Array.from({ length: 5 }, () => new THREE.Vector3(99, 99, 0.1)) } };
+  const uniforms = { time: { value: 0 }, wind: { value: WIND }, feet: { value: Array.from({ length: 8 }, () => new THREE.Vector3(99, 99, 0.1)) } };
   const material = new THREE.MeshLambertMaterial({ side: THREE.DoubleSide });
   material.onBeforeCompile = s => {
     Object.assign(s.uniforms, uniforms);
     s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>
-      attribute vec4 root; attribute float tint; uniform float time; uniform vec2 wind; uniform vec3 feet[5]; varying vec3 vGrass;
+      attribute vec4 root; attribute float tint; uniform float time; uniform vec2 wind; uniform vec3 feet[8]; varying vec3 vGrass;
       float gust(vec2 p) {                                     // long fronts rolling through, bent so they never look ruled
         float along = dot(p, wind), across = dot(p, vec2(-wind.y, wind.x));
         float front = sin(along * 1.7 - time * 2.9 + 0.9 * sin(across * 1.4 + time * 0.35));
@@ -38,13 +39,13 @@ export function grass(still) {
       float h = position.z, g = gust(root.xy), tall = root.z;
       float lean = 0.28 + 1.05 * g + (0.07 + 0.12 * g) * sin(time * 9.0 + tint * 40.0 + root.x * 6.0);
       vec2 away = vec2(0.0);
-      for (int i = 0; i < 5; i++) {                            // the grass parts round whoever is standing in it
+      for (int i = 0; i < 8; i++) {                            // the grass parts round whoever is standing in it
         vec2 d = root.xy - feet[i].xy; float k = 1.0 - smoothstep(feet[i].z * 0.55, feet[i].z * 1.15, length(d));
         away += normalize(d + 1e-4) * k; tall *= 1.0 - 0.45 * k;
       }
       vec2 dir = normalize(wind + away * 1.5 + 0.35 * vec2(cos(tint * 50.0), sin(tint * 50.0)));
       float bend = lean * h;
-      vec3 transformed = vec3(root.xy + vec2(cos(root.w), sin(root.w)) * position.x * 0.006 + dir * tall * h * sin(bend), tall * h * cos(bend));
+      vec3 transformed = vec3(root.xy + vec2(cos(root.w), sin(root.w)) * position.x * ${light ? '0.01' : '0.006'} + dir * tall * h * sin(bend), tall * h * cos(bend));
       vec3 low = vec3(0.035, 0.075, 0.018), high = mix(vec3(0.16, 0.33, 0.05), vec3(0.42, 0.45, 0.12), tint * tint);
       vGrass = mix(low, high, h) * (1.0 + 1.1 * g * h);        // a gust shows its pale side`);
     s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vGrass;').replace('#include <color_fragment>', 'diffuseColor.rgb = vGrass;');
@@ -63,7 +64,7 @@ export function grass(still) {
   lid.position.z = -0.004; lid.renderOrder = -2;
 
   // seeds torn loose by the gusts
-  const SEEDS = 90, seed = new THREE.BufferGeometry(), at = new Float32Array(SEEDS * 3), own = Array.from({ length: SEEDS }, () => [Math.random(), Math.random(), Math.random()]);
+  const seed = new THREE.BufferGeometry(), at = new Float32Array(SEEDS * 3), own = Array.from({ length: SEEDS }, () => [Math.random(), Math.random(), Math.random()]);
   seed.setAttribute('position', new THREE.BufferAttribute(at, 3));
   const seeds = new THREE.Points(seed, new THREE.PointsMaterial({ color: '#b98a35', size: 0.016, transparent: true, opacity: 0.85 })); seeds.frustumCulled = false; seeds.visible = !still;
 
@@ -74,7 +75,7 @@ export function grass(still) {
     thin(part) { blade.instanceCount = Math.round(BLADES * part); },
     tick(dt, circles) {
       if (!still) uniforms.time.value += dt;
-      circles.slice(0, 5).forEach(([px, py, r], i) => uniforms.feet.value[i].set(px, py, r));
+      circles.slice(0, 8).forEach(([px, py, r], i) => uniforms.feet.value[i].set(px, py, r));
       const t = uniforms.time.value;
       own.forEach(([a, b, d], i) => {
         const run = (a + t * (0.16 + 0.12 * d)) % 1, y = -2.3 + run * 5.2;

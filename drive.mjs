@@ -1,12 +1,12 @@
 // drive.js -- how the loose robots chase the cursor without touching anything. Plain maths, no three.js.
 // A cost-to-go grid leads round obstacles; each robot then tries a few short moves and takes the best one that stays clear.
 // Check: node drive.test.mjs
-export const CAR = { base: 0.5, steer: 0.52 };                // the real car's wheelbase (m) and 30 degree steering limit
+export const CAR = { steer: 0.52 };                           // the cars' 30 degree steering limit
 const CELL = 0.1, STEP = 0.2;
 const clamp = (v, a, b) => Math.min(Math.max(v, a), b);
 export const wrap = a => Math.atan2(Math.sin(a), Math.cos(a));
 
-// m: { x, y, yaw, v, w, body: [[ahead, radius], ...], top, car }   obstacles: [x, y, radius]   arena: [x0, x1, y0, y1]
+// m: { x, y, yaw, v, w, body: [[ahead, radius], ...], top, car, base }   (base: a car's wheelbase)   obstacles: [x, y, radius]   arena: [x0, x1, y0, y1]
 export function clear(m, obstacles, arena, gap = 0) {
   return m.body.every(([d, r]) => {
     const x = m.x + Math.cos(m.yaw) * d, y = m.y + Math.sin(m.yaw) * d;
@@ -56,7 +56,7 @@ export function drive(m, goal, obstacles, arena, dt) {
     };
     const moves = [];
     if (m.car) {                                              // two arcs in a row, so it can back up first and then swing round
-      const arcs = [m.top, -m.top * 0.7].flatMap(v => [0, -0.5, 0.5, -1, 1].map(s => [v, v * Math.tan(s * CAR.steer) / CAR.base]));
+      const arcs = [m.top, -m.top * 0.7].flatMap(v => [0, -0.5, 0.5, -1, 1].map(s => [v, v * Math.tan(s * CAR.steer) / m.base]));
       for (const a of arcs) for (const b of [[0, 0], ...arcs]) moves.push([a, b]);
     } else for (const v of [m.top, m.top / 2, 0]) for (const w of [0, -0.7, 0.7, -1.5, 1.5]) if (v || w) moves.push([[v, w]]);
     let best = score(m) - 0.05; m.want = [0, 0];              // standing still wins unless a move gains something
@@ -74,8 +74,8 @@ export function drive(m, goal, obstacles, arena, dt) {
   m.v += (m.want[0] - m.v) * k;
   if (m.car) {                                                // a car turns only through its front wheels
     const [v, w] = m.want;
-    m.turn += ((v ? Math.atan(w * CAR.base / v) : m.turn) - m.turn) * k;
-    m.w = m.v * Math.tan(m.turn) / CAR.base;
+    m.turn += ((v ? Math.atan(w * m.base / v) : m.turn) - m.turn) * k;
+    m.w = m.v * Math.tan(m.turn) / m.base;
   } else m.w += (m.want[1] - m.w) * k;
   move(p, m.v, m.w, dt);
   if (clear(p, obstacles, arena)) { m.x = p.x; m.y = p.y; m.yaw = p.yaw; }
