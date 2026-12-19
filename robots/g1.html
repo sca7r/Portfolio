@@ -3,17 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>G1 learns by video | Harsh Patil</title>
-    <meta name="description" content="A Unitree G1 humanoid with a five-finger hand learns two tasks from phone videos of my own right hand.">
+    <title>Kim | Harsh Patil</title>
+    <meta name="description" content="Kim is a Unitree G1 humanoid with a five-finger hand. He learned two tasks from phone videos of my own right hand.">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2216%22 fill=%22%23141414%22/><text x=%2250%22 y=%2268%22 font-family=%22Arial,sans-serif%22 font-weight=%22900%22 font-size=%2255%22 fill=%22%23e0632a%22 text-anchor=%22middle%22>H</text></svg>">
-    <meta property="og:title" content="G1 learns by video | Harsh Patil">
-    <meta property="og:description" content="A Unitree G1 humanoid with a five-finger hand learns two tasks from phone videos of my own right hand.">
+    <meta property="og:title" content="Kim | Harsh Patil">
+    <meta property="og:description" content="Kim is a Unitree G1 humanoid with a five-finger hand. He learned two tasks from phone videos of my own right hand.">
     <meta property="og:image" content="https://sca7r.github.io/Portfolio/robots/card-g1.jpg">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../site.css?v=2">
+    <link rel="stylesheet" href="../site.css?v=3">
     <script>
         var saved = localStorage.getItem('theme');
         document.documentElement.dataset.theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
@@ -22,7 +22,7 @@
             localStorage.setItem('theme', d.theme = d.theme === 'dark' ? 'light' : 'dark');
         }
     </script>
-    <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
+    <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
     <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "01a2c1a68eeb436b8fc701a3a16f463d"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
 <body>
@@ -41,12 +41,12 @@
     <main class="page">
         <div class="robot-head">
             <div>
-                <h1>G1 learns by video</h1>
-                <p class="lede">A Unitree G1 humanoid with a five-finger hand learns two tasks from phone videos of my own right hand.</p>
+                <h1>Kim</h1>
+                <p class="lede">Kim is a Unitree G1 humanoid with a five-finger hand. He learned two tasks from phone videos of my own right hand.</p>
                 <div class="actions"><a class="btn main" href="https://github.com/sca7r/Learning-Based-Manipulation-for-the-Unitree-G1" target="_blank" rel="noopener">GitHub</a><a class="btn" href="https://youtu.be/CvTkpJ8X3cs" target="_blank" rel="noopener">Walkthrough video</a></div>
             </div>
             <div>
-                <div class="view" data-view="g1"><canvas aria-label="3D model of G1 learns by video" role="img"></canvas><img src="g1.webp" alt=""></div>
+                <div class="view" data-view="g1"><canvas aria-label="3D model of Kim" role="img"></canvas><img src="g1.webp" alt=""></div>
             </div>
         </div>
         <dl class="facts"><div><dt>Success, random starts</dt><dd>559 of 860 (65%)</dd></div><div><dt>Training data</dt><dd>3,857 simulated demos from 38 clips</dd></div><div><dt>Award</dt><dd>Won Awign’s humanoid challenge</dd></div><div><dt>Where it runs</dt><dd>MuJoCo simulation</dd></div></dl>
@@ -55,7 +55,7 @@
                 <p>I filmed my own hand moving a cylinder: 54 phone clips, 38 of them used. Each clip became many randomized trials on a simulated G1, and only the trials that worked were kept as training data.</p>
                 <p>One policy does both tasks, picking up a standing cylinder and standing up a lying one. Nobody tells it which task it has. It works that out from its head and wrist cameras.</p></div></div>
             <div><h2>Walkthrough</h2><div><figure><video src="../assets/journey.mp4" poster="../assets/journey_thumbnail.jpg" controls preload="none" aria-label="Narrated project walkthrough"></video><figcaption>The whole project in under three minutes, narrated.</figcaption></figure></div></div>
-            <div><h2>What it does</h2><div><figure><img src="../assets/pick_and_place_best.gif" alt="G1 picking up a red cylinder and placing it on a green goal, from six cameras" loading="lazy"><figcaption>The policy alone drives the arm and hand.</figcaption></figure><figure><video src="../assets/ten_tries.mp4" controls preload="metadata" aria-label="Ten attempts at the same clip played together"></video><figcaption>Ten tries at once. The successful one is solid.</figcaption></figure></div></div>
+            <div><h2>What it does</h2><div><figure><img src="../assets/pick_and_place_best.webp" alt="G1 picking up a red cylinder and placing it on a green goal, from six cameras" loading="lazy"><figcaption>The policy alone drives the arm and hand.</figcaption></figure><figure><video src="../assets/ten_tries.mp4" controls preload="metadata" aria-label="Ten attempts at the same clip played together"></video><figcaption>Ten tries at once. The successful one is solid.</figcaption></figure></div></div>
             <div><h2>ACT or diffusion?</h2><div>
                 <p>I trained both from scratch on 1.52 million frames: ACT with 52 million parameters and a Diffusion Policy with 278 million. Then I gave both the same 380 starts.</p>
                 <table><tr><th>Task</th><th>ACT</th><th>Diffusion</th></tr><tr><td>Pick and place</td><td>179 of 280</td><td>192 of 280</td></tr><tr><td>Stand it up</td><td>49 of 100</td><td>18 of 100</td></tr></table>
@@ -71,7 +71,7 @@
         };
     </script>
     <script type="module">
-        import { stage } from '../robots.js?v=3';
+        import { stage } from '../robots.js?v=4';
         for (const view of document.querySelectorAll('[data-view]')) {
             try {                                             // without WebGL the still image stays
                 const s = stage(view.querySelector('canvas'), [view.dataset.view], { orbit: true });

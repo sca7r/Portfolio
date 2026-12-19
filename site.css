@@ -93,11 +93,12 @@ button:hover, .btn:hover { border-color: var(--accent); color: var(--accent-text
 [data-theme="dark"] .still.day, html:not([data-theme="dark"]) .still.night { display: none; }
 .hero .copy { position: relative; z-index: 3; height: 100%; display: flex; flex-direction: column; justify-content: center; gap: 1.3rem; pointer-events: none; }
 .hero .copy > * { max-width: 23.5rem; }
+body:has(.hero) .top .page, .hero .copy { width: min(1700px, 100% - 2.5rem); }      /* wider than the rest: the robots need the room */
 .hero .copy a, .hero .copy button { pointer-events: auto; }
 .hero h1 { font-size: clamp(3rem, 6.4vw, 5.6rem); font-weight: 900; letter-spacing: -.035em; line-height: .95; }
 .hero h1 span { display: block; color: var(--accent); }
 .hero .lede { font-size: 1.2rem; line-height: 1.5; }
-.hero .foot { position: absolute; z-index: 4; right: max(1.25rem, 50% - 590px); bottom: 1.4rem; display: flex; align-items: center; gap: 1rem; font-size: .88rem; color: var(--ink2); }
+.hero .foot { position: absolute; z-index: 4; right: max(1.25rem, 50% - 850px); bottom: 1.4rem; display: flex; align-items: center; gap: 1rem; font-size: .88rem; color: var(--ink2); }
 
 .tags { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
 .hero:not(.live) .tags { display: none; }
@@ -109,6 +110,10 @@ button:hover, .btn:hover { border-color: var(--accent); color: var(--accent-text
 
 /* ---------- home: robot index ---------- */
 
+.lane { height: 190px; margin-top: clamp(-4.5rem, -5vw, -2rem); overflow: clip; pointer-events: none; border-bottom: 1px solid var(--line); }
+.lane canvas { display: block; width: 100%; height: 100%; }
+@media (max-width: 1000px) { .lane { height: 140px; } }
+.intro { margin: -.8rem 0 2rem; }
 .robots li { border-top: 1px solid var(--line); }
 .robots li:last-child { border-bottom: 1px solid var(--line); }
 .robots a { display: grid; grid-template-columns: 9rem 15rem 1fr auto; gap: 1rem 2rem; align-items: center; padding-block: 1rem; text-decoration: none; }
@@ -179,6 +184,7 @@ dialog video { width: 100%; background: #000; margin-bottom: .8rem; }
 .demo button { grid-area: 1/1; z-index: 1; }
 .view img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .view.live img { display: none; }
+.view + .cap { margin-bottom: 1.2rem; }
 .view + .cap, figure .cap, figcaption { font-size: .9rem; color: var(--ink2); }
 .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1.2rem 2rem; padding-block: 1.6rem; border-block: 1px solid var(--line); }
 .facts dt { font-size: .9rem; color: var(--ink2); }
@@ -186,7 +192,8 @@ dialog video { width: 100%; background: #000; margin-bottom: .8rem; }
 .story { display: grid; gap: clamp(2.5rem, 5vw, 4rem); padding-block: clamp(2.5rem, 6vw, 4.5rem); }
 .story > div { scroll-margin-top: 4rem; display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: .8rem 2rem; }
 .story h2 { font-size: 1.4rem; letter-spacing: -.02em; line-height: 1.2; }
-.story p + p, .story p + figure, .story figure + figure, .story ul + p { margin-top: 1.1rem; }
+.story p + p, .story p + figure, .story figure + figure, .story ul + p, .story ul + figure { margin-top: 1.1rem; }
+.story ol { list-style: none; }
 .story li { padding-left: 1.1rem; position: relative; max-width: 68ch; }
 .story li::before { content: ""; position: absolute; left: 0; top: .72em; width: .4rem; height: .4rem; background: var(--accent); }
 .story figure img, .story figure video { width: 100%; border-radius: 4px; background: var(--surface); }

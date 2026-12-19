@@ -1,10 +1,11 @@
 // robots.js -- draws Harsh's robots from their own CAD, at true relative scale, and replays their own motion.
 // Models: robots/<name>.glb (one node per link). robots/motion.json: joint axes + recorded clips.
-// Home page: a posed line-up where everyone looks at the cursor. Let loose, the G1, Chhaya and the two cars chase it
+// Home page: a posed line-up where everyone looks at the cursor. Let loose, Kim (the G1), Chhaya, Zing and the two cars chase it
 // (drive.mjs plans the way round everything else). The walks are one averaged stride of each robot's own walking policy.
 // On its own page each robot does its job instead:
 //   g1     a recorded pick-and-place demonstration      arm    pick-and-place poses solved by inverse kinematics
-//   chhaya a lap recorded from its policy               others turn to the cursor here too
+//   chhaya a lap recorded from its policy               zing   drives laps and swings a box all the way round (animated, not recorded)
+//   others turn to the cursor here too
 // Units are metres, z is up, and every robot faces +x (towards the viewer).
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -12,10 +13,10 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { mergeGeometries, mergeVertices, toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
 import { drive, circles, wrap, CAR } from './drive.mjs?v=2';
-import { grass } from './grass.js?v=2';
+import { grass } from './grass.js?v=3';
 import { sky } from './sky.js?v=2';
 import { lora } from './lora.js?v=2';
-import { ARENA, BLOCKS, FIXED, MOVERS } from './layout.mjs?v=2';
+import { ARENA, BLOCKS, FIXED, MOVERS } from './layout.mjs?v=3';
 
 const BASE = new URL('robots/', import.meta.url);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -32,7 +33,7 @@ const prop = (geo, color, pos) => {
 const cyl = (r, h) => new THREE.CylinderGeometry(r, r, h, 40).rotateX(Math.PI / 2);
 
 async function loadRobot(name, solo) {
-  motion ??= fetch(new URL('motion.json?v=2', BASE)).then(r => { if (!r.ok) throw new Error('motion.json ' + r.status); return r.json(); });
+  motion ??= fetch(new URL('motion.json?v=3', BASE)).then(r => { if (!r.ok) throw new Error('motion.json ' + r.status); return r.json(); });
   const [{ scene }, { joints, clips }] = await Promise.all([name === 'lora' ? { scene: lora() } : loader.loadAsync(new URL(name + '.glb', BASE).href), motion]);
   // One mesh per link, with its colours baked in: far fewer draw calls. Meshes that are joints themselves stay whole.
   const jointed = new Set(Object.values(joints[name]).map(j => THREE.PropertyBinding.sanitizeNodeName(j.body))), links = new Map();
@@ -112,7 +113,33 @@ function walker(r, g) {
   };
 }
 
+// Zing holds a box and balances. The lean is worked out, not recorded: it keeps his centre of mass over the axle, with the masses from his CAD.
+function zing(r) {
+  const box = prop(new THREE.BoxGeometry(0.14, 0.14, 0.14), '#b98a55', [0.32, 0, 0]), tape = prop(new THREE.BoxGeometry(0.142, 0.03, 0.142), '#e0c79a', [0, 0, 0]);
+  box.add(tape); r.scene.getObjectByName('yoke').add(box);                     // 14 cm wide: the pads just touch it when open
+  const HUB = 0.05, AXLE = 0.37, TRACK = 0.1975, BODY = 2.54, ARMS = 0.9646, BOX = 1;     // m and kg
+  r.pose = (q, push, roll, spin) => {
+    const out = ARMS * 0.1308 + BOX * 0.32, x = BODY * 0.0021 + out * Math.cos(q), z = BODY * (AXLE - 0.146) + (ARMS + BOX) * AXLE + out * Math.sin(q);
+    const lean = push - Math.atan2(x, z);
+    r.set('swing', q); r.set('wheel_L', roll - spin * TRACK / HUB - lean); r.set('wheel_R', roll + spin * TRACK / HUB - lean);
+    r.scene.rotation.y = lean; r.scene.position.set(-HUB * Math.sin(lean), 0, HUB * (1 - Math.cos(lean)));       // he tips about the axle, not the floor
+  };
+}
+
 const BEHAVIOUR = {
+  zing(r) {
+    zing(r);
+    // laps, with the arms going all the way round every few seconds. The stops are his real limits, +-190 degrees: his cables don't like more
+    const turn = Math.PI / 180, stops = [45, 190, -190, 45], secs = [2, 5, 3.2], cruise = 3.5, total = cruise + secs.reduce((a, b) => a + b), R = 0.28, V = 0.3;
+    r.roams = 0.46;
+    r.tick = () => {
+      let t = r.t % total - cruise, i = 0; while (i < 2 && t > secs[i]) t -= secs[i++];
+      const q = stops[i] + (stops[i + 1] - stops[i]) * ease(clamp(t / secs[i], 0, 1)), way = r.t * V / R, a = way - 1.95;
+      r.group.position.set(R * Math.cos(a), R * Math.sin(a), 0); r.group.rotation.z = a + Math.PI / 2;
+      r.pose(q * turn, Math.sin(r.t * 2.1) * 0.008, r.t * V / 0.05, way);
+    };
+  },
+
   chhaya(r, clip) {
     const play = player(r, clip, true, 0.12);
     r.tick = () => play(r.t);
@@ -234,6 +261,16 @@ const AIM = {
       r.set(clip.joints[0], yaw); r.set(clip.joints[1], pose[1] - reach * 0.35); r.set(clip.joints[4], pose[4] - reach * 0.5);
     };
   },
+  zing(r) {
+    zing(r);
+    let lift = 0.6, push = 0, was = 0, roll = 0, spin = 0;
+    r.tick = (dt, s) => {                                     // the box follows the cursor up and down; on the move it goes overhead
+      const b = r.body, k = 1 - Math.exp(-5 * dt);
+      lift += ((b?.busy ? 1.35 : 0.6 + (s.pointer?.y ?? 0) * 0.7) - lift) * k;
+      if (dt && b) { push += (clamp((b.v - was) / dt / 9.81, -0.2, 0.2) - push) * k; was = b.v; roll += b.v * dt / 0.05; spin += b.w * dt; }
+      r.pose(lift, push + (reduced.matches ? 0 : Math.sin(r.t * 2.1) * 0.012), roll, spin);
+    };
+  },
   bench(r) {
     r.scene.position.set(0, 0.18, -1.17);                       // bolted to the floor instead of its bench
     fluxAim(r, []);
@@ -244,7 +281,7 @@ AIM.lora = AIM.adapt;
 
 /**
  * stage(canvas, names, opts) -> { setLoose, ready }
- * The robots start held: they look at the cursor from their places. setLoose(true) sends the four free ones after it.
+ * The robots start held: they look at the cursor from their places. setLoose(true) sends the five free ones after it.
  * opts.labels: { name: element } is moved over each robot; opts.orbit: the visitor can turn the robot (story pages);
  * opts.light: phones and tablets: no shadows, a quarter of the grass, fewer birds and fireflies. `ready` waits for the first drawn frame.
  * opts.shift(): how far right of centre the scene sits, as a fraction of the width.
@@ -312,7 +349,7 @@ export function stage(canvas, names, { labels = {}, orbit = false, light = false
       b.busy = true; drive(b, state.floor, [...BLOCKS[r.name], ...others], ARENA, dt);
     } else {
       b.busy = false; b.v = 0; b.w = 0;
-      if (r.name === 'chhaya' && state.point) {               // no waist joint: it steps round to look
+      if ((r.name === 'chhaya' || r.name === 'zing') && state.point) {      // no waist joint: they turn on the spot to look
         const to = wrap(Math.atan2(state.point.y - b.y, state.point.x - b.x) - b.yaw);
         b.looking = Math.abs(to) > (b.looking ? 0.08 : 0.4);
         if (b.looking) { b.w = clamp(to * 2, -1, 1); b.yaw += b.w * dt; }
@@ -422,7 +459,7 @@ export function stage(canvas, names, { labels = {}, orbit = false, light = false
       scene.add(r.group); robots.push(r);
     }
     scene.updateMatrixWorld(true);
-    for (const r of robots) bounds.union(new THREE.Box3().setFromObject(r.group));
+    for (const r of robots) { bounds.union(new THREE.Box3().setFromObject(r.group)); if (r.roams) bounds.set(new THREE.Vector3(-r.roams, -r.roams, 0), new THREE.Vector3(r.roams, r.roams, 0.9)); }
     frame();
     if (orbit) {
       controls = new OrbitControls(camera, canvas);
@@ -433,4 +470,53 @@ export function stage(canvas, names, { labels = {}, orbit = false, light = false
     return new Promise(ok => { drawn = ok; });
   });
   return { ready, robots, setLoose(on) { state.loose = on; request(); } };
+}
+
+/**
+ * stroll(lanes): the robots that can move walk along each lane (an element with data-walkers="name name"), left to right, for ever.
+ * One hidden WebGL canvas draws whichever lanes are on screen and is copied into them, so nothing lags behind when the page scrolls.
+ */
+export async function stroll(lanes) {
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }), scene = new THREE.Scene(), tilt = 0.14;
+  const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 30); camera.up.set(0, 0, 1); camera.position.set(0, -10 * Math.cos(tilt), 10 * Math.sin(tilt)); camera.lookAt(0, 0, 0);
+  const sun = new THREE.DirectionalLight('#fff6ea', 2.6); sun.position.set(2, -4, 5);
+  scene.add(new THREE.HemisphereLight('#ffffff', '#b9bdc6', 2.1), sun);
+  const names = [...new Set(lanes.flatMap(l => l.dataset.walkers.split(' ')))], blob = new THREE.MeshBasicMaterial({ color: 0, transparent: true, opacity: 0.16, depthWrite: false });
+  const walkers = Object.fromEntries((await Promise.all(names.map(n => loadRobot(n, false)))).map(r => {
+    const shade = new THREE.Mesh(new THREE.CircleGeometry(1, 32), blob); shade.scale.set(MOVERS[r.name].car ? 0.3 : 0.2, 0.14, 1); shade.renderOrder = -1;
+    r.body = { ...MOVERS[r.name], x: 0, y: 0, yaw: 0, w: 0, turn: 0, busy: true }; r.group.add(shade); scene.add(r.group); r.group.visible = false;
+    return [r.name, r];
+  }));
+  const GAP = 1.1, still = { pointer: null, point: null }, seen = new Set(); let raf = 0, last = 0, t = 0, best = 1.5, n = 0, spent = 0;
+  const all = lanes.map(el => {
+    const view = document.createElement('canvas'), list = el.dataset.walkers.split(' '); el.append(view);
+    return { el, pen: view.getContext('2d'), view, list, speed: Math.min(0.45, ...list.map(n => list.length > 2 ? 1 : MOVERS[n].top * 1.4)) };
+  });
+  function draw(now) {
+    raf = 0; const dt = last ? Math.min((now - last) / 1000, 0.1) : 0; last = now; t += dt;
+    const taken = new Set(), sharp = Math.min(devicePixelRatio, best);
+    if (dt && ++n > 10) spent += dt;                          // slow device? fewer pixels first, then everyone stops where they are
+    if (n === 50) { const each = spent / 40; n = spent = 0; if (each > 0.034) { if (best <= 0.75) return; best *= 0.7; } }
+    for (const lane of all) {
+      if (!seen.has(lane.el)) continue;
+      const w = lane.el.clientWidth, h = lane.el.clientHeight, W = Math.round(w * sharp), H = Math.round(h * sharp), m = h / 1.45;       // m: pixels to a metre
+      if (!W || !H) continue;
+      if (lane.view.width !== W || lane.view.height !== H) { lane.view.width = W; lane.view.height = H; }
+      const size = renderer.getSize(new THREE.Vector2()); if (size.x !== W || size.y !== H) renderer.setSize(W, H, false);
+      camera.left = -w / m / 2; camera.right = w / m / 2; camera.bottom = -0.08; camera.top = h / m - 0.08; camera.updateProjectionMatrix();
+      const span = w / m + 1.2 + GAP * (lane.list.length - 1), here = [];
+      lane.list.forEach((n, i) => {
+        const r = walkers[n]; if (taken.has(n)) return;
+        taken.add(n); here.push(r); r.body.v = lane.speed; r.t += dt; r.tick(dt, still);
+        r.group.position.x = (t * lane.speed + span * 0.45 + GAP * (lane.list.length - 1 - i)) % span - span / 2; r.group.visible = true;
+      });
+      renderer.render(scene, camera); here.forEach(r => { r.group.visible = false; });
+      lane.pen.clearRect(0, 0, W, H); lane.pen.drawImage(renderer.domElement, 0, 0);
+    }
+    request();
+  }
+  const request = () => { if (seen.size && !document.hidden) raf ||= requestAnimationFrame(draw); else last = 0; };
+  document.addEventListener('visibilitychange', request);
+  const eye = new IntersectionObserver(list => { for (const e of list) seen[e.isIntersecting ? 'add' : 'delete'](e.target); request(); });
+  lanes.forEach(l => eye.observe(l));
 }

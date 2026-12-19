@@ -13,7 +13,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../site.css?v=2">
+    <link rel="stylesheet" href="../site.css?v=3">
     <script>
         var saved = localStorage.getItem('theme');
         document.documentElement.dataset.theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
@@ -22,7 +22,7 @@
             localStorage.setItem('theme', d.theme = d.theme === 'dark' ? 'light' : 'dark');
         }
     </script>
-    <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
+    <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
     <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "01a2c1a68eeb436b8fc701a3a16f463d"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
 <body>
@@ -52,7 +52,7 @@
         <dl class="facts"><div><dt>My role</dt><dd>led the 8-person team</dd></div><div><dt>Object detection</dt><dd>80% mAP, under 10 ms</dd></div><div><dt>Control loop</dt><dd>100 Hz on NVIDIA Jetson</dd></div><div><dt>Where it runs</dt><dd>a scale car in a model city</dd></div></dl>
         <div class="story">
             <div><h2>The idea</h2><div>
-                <p>Finding a parking spot wastes time and fuel. ADAPT lets the infrastructure do the looking: cameras watch the spots, the car asks over V2X radio which one is free, and then it drives itself there.</p><figure><video src="../assets/product.mp4" controls preload="metadata" aria-label="ADAPT project film"></video><figcaption>The project film.</figcaption></figure></div></div>
+                <p>Finding a parking spot wastes time, fuel and friendships. ADAPT lets the infrastructure do the looking: cameras watch the spots, the car asks over V2X radio which one is free, and then it drives itself there.</p><figure><video src="../assets/product.mp4" controls preload="metadata" aria-label="ADAPT project film"></video><figcaption>The project film.</figcaption></figure></div></div>
             <div><h2>Seeing</h2><div>
                 <p>A RealSense camera and a LiDAR feed one pipeline. The detector learned from 5,000 annotated images, and the LiDAR can stop the car whatever the planner says.</p><figure><img src="../assets/adapt-camera.jpg" alt="Two model cars and a plant on the model road, seen by a camera" loading="lazy"><figcaption>What the detector looks at: model cars, plants and houses.</figcaption></figure><figure><img src="../assets/adapt-lidar.jpg" alt="The car model in RViz with coloured LiDAR points around it" loading="lazy"><figcaption>LiDAR points around the car, in RViz.</figcaption></figure></div></div>
             <div><h2>Finding the way</h2><div>
@@ -60,12 +60,12 @@
             <div><h2>Parking</h2><div>
                 <p>The manoeuvre is pure geometry: two arcs that touch, joined by straight lines. Drive past, swing out, reverse in.</p><figure><img src="../assets/adapt-parking.png" alt="Geometric construction of the parking path from two tangent circles" loading="lazy"><figcaption>Two circles and their shared tangent give the whole path.</figcaption></figure><figure><video src="../assets/trajectory.mp4" controls preload="metadata" aria-label="Trajectory planning and parking recording"></video><figcaption>The trajectory planner at work.</figcaption></figure></div></div>
             <div><h2>Talking to the city</h2><div>
-                <p>Car and infrastructure exchange standard ETSI ITS messages: where I am, what I see, which spots are free. I tested the transceiver outdoors with a real roadside antenna.</p><figure><img src="../assets/v2x-field-test.jpeg" alt="Testing the V2X transceiver outdoors with a roadside antenna and a laptop" loading="lazy"><figcaption>Field test of the V2X link.</figcaption></figure></div></div>
-            <div><h2>On the real car</h2><div><figure><img src="../assets/adapt-hardware.jpeg" alt="Inside the car: LiDAR, RealSense camera and computer" loading="lazy"><figcaption>LiDAR, camera and computer under the roof.</figcaption></figure></div></div>
+                <p>Car and infrastructure exchange standard ETSI ITS messages: where I am, what I see, which spots are free. I tested the transceiver outdoors with a real roadside antenna.</p><figure><img src="../assets/v2x-field-test.webp" alt="Testing the V2X transceiver outdoors with a roadside antenna and a laptop" loading="lazy"><figcaption>Field test of the V2X link.</figcaption></figure></div></div>
+            <div><h2>On the real car</h2><div><figure><img src="../assets/adapt-hardware.webp" alt="Inside the car: LiDAR, RealSense camera and computer" loading="lazy"><figcaption>LiDAR, camera and computer under the roof.</figcaption></figure></div></div>
             <div><h2>Credits</h2><div>
                 <p>ADAPT was a team project at Hochschule Coburg. The repository holds the modules I built or contributed to.</p></div></div>
         </div>
-        <nav class="next" aria-label="More robots"><a href="../index.html#robots">← All robots</a><a href="lora.html">Next: Lora →</a></nav>
+        <nav class="next" aria-label="More robots"><a href="../index.html#robots">← All robots</a><a href="vision-arm.html">Next: Vision arm →</a></nav>
     </main>
     <script>
         for (const b of document.querySelectorAll('.demo button')) b.onclick = () => {
@@ -73,7 +73,7 @@
         };
     </script>
     <script type="module">
-        import { stage } from '../robots.js?v=3';
+        import { stage } from '../robots.js?v=4';
         for (const view of document.querySelectorAll('[data-view]')) {
             try {                                             // without WebGL the still image stays
                 const s = stage(view.querySelector('canvas'), [view.dataset.view], { orbit: true });

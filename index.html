@@ -36,7 +36,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="site.css?v=2">
+    <link rel="stylesheet" href="site.css?v=3">
     <script>
         var saved = localStorage.getItem('theme');
         document.documentElement.dataset.theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
@@ -45,7 +45,7 @@
             localStorage.setItem('theme', d.theme = d.theme === 'dark' ? 'light' : 'dark');
         }
     </script>
-    <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
+    <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
     <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "01a2c1a68eeb436b8fc701a3a16f463d"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
 <body>
@@ -72,18 +72,19 @@
                 <button type="button" onclick="promoDialog.showModal()">Watch promo</button>
             </div>
         </div>
-        <img class="still day" src="robots/all.webp" alt="Harsh’s robots standing together: the Unitree G1, Chhaya, the ADAPT car, Lora the red Audi TT, the two-armed teleop robot, the vision arm and both Flux welding robots" width="1400" height="907" loading="lazy">
-        <img class="still night" src="robots/all-night.webp" alt="Harsh’s robots standing together: the Unitree G1, Chhaya, the ADAPT car, Lora the red Audi TT, the two-armed teleop robot, the vision arm and both Flux welding robots" width="1400" height="907" loading="lazy">
+        <img class="still day" src="robots/all.webp" srcset="robots/all-800.webp 800w, robots/all.webp 1400w" sizes="(max-width: 1000px) 100vw, 760px" alt="Harsh’s robot family together: Kim the Unitree G1, Chhaya, Zing the two-wheeled box carrier, the ADAPT car, Lora the red Audi TT, the two-armed teleop robot, the vision arm and both Flux welding robots" width="1400" height="907" loading="lazy">
+        <img class="still night" src="robots/all-night.webp" srcset="robots/all-night-800.webp 800w, robots/all-night.webp 1400w" sizes="(max-width: 1000px) 100vw, 760px" alt="Harsh’s robot family together: Kim the Unitree G1, Chhaya, Zing the two-wheeled box carrier, the ADAPT car, Lora the red Audi TT, the two-armed teleop robot, the vision arm and both Flux welding robots" width="1400" height="907" loading="lazy">
         <canvas id="scene" aria-hidden="true"></canvas>
         <div class="tags">
-            <a href="robots/g1.html" data-robot="g1">G1</a>
-            <a href="robots/chhaya.html" data-robot="chhaya">Chhaya</a>
             <a href="robots/adapt.html" data-robot="adapt">ADAPT</a>
+            <a href="robots/vision-arm.html" data-robot="arm">Vision arm</a>
             <a href="robots/lora.html" data-robot="lora">Lora</a>
             <a href="robots/teleop.html" data-robot="teleop">Chhaya teleop</a>
-            <a href="robots/vision-arm.html" data-robot="arm">Vision arm</a>
+            <a href="robots/g1.html" data-robot="g1">Kim</a>
+            <a href="robots/chhaya.html" data-robot="chhaya">Chhaya</a>
             <a href="robots/flux.html" data-robot="gantry">Flux Gantry</a>
             <a href="robots/flux.html" data-robot="bench">Flux Bench</a>
+            <a href="robots/zing.html" data-robot="zing">Zing</a>
         </div>
         <div class="foot"><button type="button" class="btn main" id="loose" hidden>Let the robots loose</button></div>
     </div>
@@ -94,22 +95,26 @@
     </dialog>
 
     <section class="page" id="robots">
-        <h2>Meet the robots</h2>
+        <h2>Meet the family</h2>
+        <p class="muted intro">Oldest first.</p>
         <ul class="robots">
-            <li><a href="robots/g1.html"><img src="robots/g1.webp" alt="" loading="lazy"><h3>G1 learns by video</h3><p>A Unitree G1 picks up and places a cylinder, trained from 38 phone clips of my own hand. 65% success on 860 random starts. Won Awign’s humanoid challenge.</p><span class="go"><span aria-hidden="true">→</span></span></a></li>
-            <li><a href="robots/chhaya.html"><img src="robots/chhaya.webp" alt="" loading="lazy"><h3>Chhaya humanoid</h3><p>A 54 cm humanoid I designed, 3D-printed and taught to walk. The real one stands, walks and takes a gentle push.</p><span class="go">Live demo <span aria-hidden="true">→</span></span></a></li>
-            <li><a href="robots/adapt.html"><img src="robots/adapt.webp" alt="" loading="lazy"><h3>ADAPT car</h3><p>A model car that finds a free parking spot and parks itself. I led the 8-person team behind it.</p><span class="go"><span aria-hidden="true">→</span></span></a></li>
-            <li><a href="robots/lora.html"><img src="robots/lora.webp" alt="" loading="lazy"><h3>Lora</h3><p>A red Audi TT that drives itself through a city in the CARLA simulator. The MPC I wrote plans three seconds ahead and steers her round stalled cars.</p><span class="go"><span aria-hidden="true">→</span></span></a></li>
-            <li><a href="robots/teleop.html"><img src="robots/teleop.webp" alt="" loading="lazy"><h3>Chhaya teleop</h3><p>One ordinary webcam drives a two-armed robot. No gloves, no markers, no depth camera.</p><span class="go"><span aria-hidden="true">→</span></span></a></li>
+            <li><a href="robots/adapt.html"><img src="robots/adapt.webp" alt="" loading="lazy"><h3>ADAPT car</h3><p>The eldest. A model car that finds a free parking spot and parks itself. I led the 8-person team behind it.</p><span class="go"><span aria-hidden="true">→</span></span></a></li>
             <li><a href="robots/vision-arm.html"><img src="robots/vision-arm.webp" alt="" loading="lazy"><h3>Vision arm</h3><p>A 3D-printed arm with six joints that takes commands like “red left”. It places cubes within 1 to 5 mm in simulation.</p><span class="go"><span aria-hidden="true">→</span></span></a></li>
+            <li><a href="robots/lora.html"><img src="robots/lora.webp" alt="" loading="lazy"><h3>Lora</h3><p>A red Audi TT that drives herself through a city in the CARLA simulator. The MPC I wrote plans three seconds ahead and steers her round stalled cars.</p><span class="go"><span aria-hidden="true">→</span></span></a></li>
+            <li><a href="robots/teleop.html"><img src="robots/teleop.webp" alt="" loading="lazy"><h3>Chhaya teleop</h3><p>One ordinary webcam drives a two-armed robot. No gloves, no markers, no depth camera.</p><span class="go"><span aria-hidden="true">→</span></span></a></li>
+            <li><a href="robots/g1.html"><img src="robots/g1.webp" alt="" loading="lazy"><h3>Kim</h3><p>A Unitree G1 who learned to pick up and place a cylinder from 38 phone clips of my own hand. 65% success on 860 random starts. Won Awign’s humanoid challenge.</p><span class="go"><span aria-hidden="true">→</span></span></a></li>
+            <li><a href="robots/chhaya.html"><img src="robots/chhaya.webp" alt="" loading="lazy"><h3>Chhaya humanoid</h3><p>A 54 cm humanoid I designed, 3D-printed and taught to walk. The real one stands, walks and takes a gentle push.</p><span class="go">Live demo <span aria-hidden="true">→</span></span></a></li>
             <li><a href="robots/flux.html"><img src="robots/flux.webp" alt="" loading="lazy"><h3>Flux</h3><p>A welding robot you don’t have to program. An AI plans the job, a checker can refuse it, and you decide.</p><span class="go">Live demo <span aria-hidden="true">→</span></span></a></li>
+            <li><a href="robots/zing.html"><img src="robots/zing.webp" alt="" loading="lazy"><h3>Zing</h3><p>The newest. Two wheels, and arms that swing a box all the way round. His V1 body is finished in CAD. RL and visual SLAM are next.</p><span class="go">In development <span aria-hidden="true">→</span></span></a></li>
         </ul>
     </section>
+
+    <div class="lane" data-walkers="adapt lora" aria-hidden="true"></div>
 
     <section class="page" id="experience">
         <h2>Experience</h2>
         <ol class="jobs" style="list-style:none">
-            <li><p class="when">Mar 2026 to present</p><div><h3>Independent robotics development</h3><p class="where">Stuttgart</p><ul><li>Designing a family of joint actuators in FreeCAD with forced-air cooling. An RL policy controls cooling together with motion, using a thermal model of the motors to balance heat, power and performance.</li><li>Training a whole-body get-up policy for <a href="robots/chhaya.html">Chhaya</a> with keyframe-based rewards.</li><li>Developing <a href="robots/flux.html">Flux</a>, an autonomous welding arm. An AI agent reads the part from camera images and plans the weld sequence and path.</li></ul></div></li>
+            <li><p class="when">Mar 2026 to present</p><div><h3>Independent robotics development</h3><p class="where">Stuttgart</p><ul><li>Designing a family of joint actuators in FreeCAD with forced-air cooling. An RL policy controls cooling together with motion, using a thermal model of the motors to balance heat, power and performance.</li><li>Designing <a href="robots/zing.html">Zing</a>, a two-wheeled balancing robot that carries boxes. V1 is finished in CAD; RL and visual SLAM come next.</li><li>Training a whole-body get-up policy for <a href="robots/chhaya.html">Chhaya</a> with keyframe-based rewards.</li><li>Developing <a href="robots/flux.html">Flux</a>, an autonomous welding arm. An AI agent reads the part from camera images and plans the weld sequence and path.</li></ul></div></li>
             <li><p class="when">Apr 2025 to Sep 2025</p><div><h3>ML Engineer, Master’s thesis</h3><p class="where">Daimler Truck AG, Stuttgart</p><ul><li>Built ConvIO, a Python framework that decides where sensors and actuators connect in an electric truck, using K-Means clustering and Dijkstra’s algorithm. Thesis grade 1.0.</li><li>Cut wiring harness length by 62.8% against the baseline, on real truck data with 377 I/O points.</li><li>Worked with senior engineers and technicians to find the bottlenecks in their workflow that machine learning could remove.</li></ul></div></li>
             <li><p class="when">Oct 2023 to Mar 2025</p><div><h3>Research Assistant</h3><p class="where">Hochschule Coburg, Kronach</p><ul><li>Led an 8-person team building perception, localization, planning and control for <a href="robots/adapt.html">ADAPT</a>, an autonomous vehicle on NVIDIA Jetson.</li><li>Built a C++ and Python LiDAR-camera pipeline with inference under 10 ms, feeding a 100 Hz control loop.</li><li>Trained the detection model on 5,000 annotated images, reaching 80% mAP.</li><li>Implemented A* planning, spline trajectories and Pure Pursuit control for driving and parking.</li></ul></div></li>
             <li><p class="when">Jan 2023 to Jul 2023</p><div><h3>Robotics Trainee</h3><p class="where">Bosch Ltd., Nashik, India</p><ul><li>Developed computer vision for automated inspection, turning camera data into real-time decisions for production equipment.</li><li>Integrated Cognex vision systems with the production line.</li><li>Debugged and validated on the physical equipment, cutting false detections by 90%.</li></ul></div></li>
@@ -141,11 +146,13 @@
         </dl>
     </section>
 
+    <div class="lane" data-walkers="g1" aria-hidden="true"></div>
+
     <section class="page" id="projects">
         <h2>Other things I’ve built</h2>
         <ul class="projects">
             <li>
-                <div class="media"><img src="assets/convio.jpeg" alt="ConvIO GUI showing the zonal wiring harness network graph" loading="lazy"></div>
+                <div class="media"><img src="assets/convio.webp" alt="ConvIO GUI showing the zonal wiring harness network graph" loading="lazy"></div>
                 <h3>ConvIO: Zonal E/E Tool</h3>
                 <p>ML optimization for SDV architectures. 5-stage pipeline: KD-Tree, Dijkstra, K-means clustering. 62.8% wiring harness reduction on a real electric truck. Built at Daimler Truck AG.</p>
                 <p class="with">Python, PyQt5, scikit-learn, NetworkX, Dijkstra</p>
@@ -172,13 +179,13 @@
                 <a href="https://github.com/sca7r/DepthTrack" target="_blank" rel="noopener" aria-label="DepthTrack: 3D Dashcam Perception on GitHub">GitHub ↗</a>
             </li>
             <li>
-                <div class="media"><img src="assets/6wheel.jpeg" alt="Six-wheel all-terrain robotic chassis CAD render" loading="lazy"></div>
+                <div class="media"><img src="assets/6wheel.webp" alt="Six-wheel all-terrain robotic chassis CAD render" loading="lazy"></div>
                 <h3>Six-Wheel All-Terrain Robotic Chassis</h3>
                 <p>Modular six-wheel chassis for off-road mobility and future autonomous use. Full CAD assembly: chassis frame, drivetrain, battery enclosure, motor mounts, wheel modules. Built for lightweight packaging and Design for Manufacturing.</p>
                 <p class="with">SolidWorks, CAD Assembly, DFM, Drivetrain Design</p>
             </li>
             <li>
-                <div class="media"><img src="assets/ev-challenge-1.jpeg" alt="Finished electric utility vehicle prototype" loading="lazy"></div>
+                <div class="media"><img src="assets/ev-challenge-1.webp" alt="Finished electric utility vehicle prototype" loading="lazy"></div>
                 <h3>Electric Utility Vehicle</h3>
                 <p>Design and analysis of a small EV: chassis, steering, suspension, braking, battery packaging. Backed by engineering calculations for steering geometry, braking, suspension, and battery sizing, validated via CAD and FEA.</p>
                 <p class="with">SolidWorks, ANSYS, FEA, Suspension Design</p>
@@ -202,7 +209,7 @@
                 <a href="https://github.com/sca7r/hand-and-face-tracking-with-sleep-awake-detection" target="_blank" rel="noopener" aria-label="Driver Monitoring System on GitHub">GitHub ↗</a>
             </li>
             <li>
-                <div class="media"><img src="assets/aakruti-side.jpeg" alt="Aakruti EV conversion kit chassis, side view" loading="lazy"></div>
+                <div class="media"><img src="assets/aakruti-side.webp" alt="Aakruti EV conversion kit chassis, side view" loading="lazy"></div>
                 <h3>Aakruti: Universal EV Conversion Kit</h3>
                 <p>Universal electric powertrain conversion kit for retrofitting existing vehicle platforms. CAD packaging of motor, battery, inverter, transfer case, and VCU with centre-of-gravity and structural layout constraints, plus engineering calculations for drivetrain integration, battery placement, and component selection.</p>
                 <p class="with">SolidWorks, Powertrain Integration, Component Packaging</p>
@@ -217,6 +224,8 @@
         </details>
     </section>
 
+    <div class="lane" data-walkers="zing chhaya" aria-hidden="true"></div>
+
     <section class="page" id="about">
         <h2>About me</h2>
         <div class="about">
@@ -226,15 +235,17 @@
                 <p>From building computer vision defect-detection systems at <strong>Bosch</strong>, to developing zonal E/E architecture tools at <strong>Daimler Truck AG</strong>, to leading an 8-person autonomous driving team building a robot from scratch: I thrive where <strong>hardware meets software meets AI</strong>. Also, I captain football teams and play in a German Kreisliga. Multitasking is kind of my thing.</p>
                 <p>Outside of automotive, I build with <strong>generative &amp; agentic AI</strong> for fun and for keeps: local LLM agents with tool orchestration, RAG pipelines, and eval-driven copilots that get judged on adversarial test cases before they ship, not after.</p>
                 <div class="off">
-                    <figure><img src="assets/football.jpeg" alt="Playing football" loading="lazy"><figcaption>Football, in the Kreisliga</figcaption></figure>
-                    <figure><img src="assets/skydiving.jpeg" alt="Skydiving" loading="lazy"><figcaption>Skydiving</figcaption></figure>
-                    <figure><img src="assets/scubadiving.jpeg" alt="Scuba diving" loading="lazy"><figcaption>Scuba diving</figcaption></figure>
-                    <figure><img src="assets/running.jpeg" alt="Running" loading="lazy"><figcaption>Running around Stuttgart</figcaption></figure>
-                    <figure><img src="assets/explore2.jpeg" alt="Porsche museum, Stuttgart" loading="lazy"><figcaption>Exploring Europe</figcaption></figure>
+                    <figure><img src="assets/football.webp" alt="Playing football" loading="lazy"><figcaption>Football, in the Kreisliga</figcaption></figure>
+                    <figure><img src="assets/skydiving.webp" alt="Skydiving" loading="lazy"><figcaption>Skydiving</figcaption></figure>
+                    <figure><img src="assets/scubadiving.webp" alt="Scuba diving" loading="lazy"><figcaption>Scuba diving</figcaption></figure>
+                    <figure><img src="assets/running.webp" alt="Running" loading="lazy"><figcaption>Running around Stuttgart</figcaption></figure>
+                    <figure><img src="assets/explore2.webp" alt="Porsche museum, Stuttgart" loading="lazy"><figcaption>Exploring Europe</figcaption></figure>
                 </div>
             </div>
         </div>
     </section>
+
+    <div class="lane" data-walkers="adapt g1 zing chhaya lora" aria-hidden="true"></div>
     </main>
 
     <div class="contact" id="contact">
@@ -256,16 +267,17 @@
         const saving = navigator.connection?.saveData;
         async function start() {
             if (light && (saving || navigator.deviceMemory < 4 || matchMedia('(prefers-reduced-motion: reduce)').matches)) throw 'keeping the still image';
-            const { stage } = await import('./robots.js?v=3');
+            const { stage } = await import('./robots.js?v=4');
             const labels = Object.fromEntries([...document.querySelectorAll('[data-robot]')].map(a => [a.dataset.robot, a]));
-            const s = stage(canvas, Object.keys(labels), { labels, light, shift: () => narrow.matches ? 0 : 0.17 });
+            const text = hero.querySelector('.copy .muted');                    // the scene gets everything to the right of this
+            const s = stage(canvas, Object.keys(labels), { labels, light, shift: () => narrow.matches ? 0 : Math.min((text.getBoundingClientRect().right + 8) / innerWidth / 2, 0.2) });
             await s.ready;
             hero.classList.add('live');
             const loose = document.getElementById('loose'); let on = false;
             loose.hidden = false;
             loose.onclick = () => {
                 s.setLoose(on = !on);
-                loose.textContent = on ? 'Hold still' : 'Let the robots loose';
+                loose.textContent = on ? 'Everybody freeze' : 'Let the robots loose';
             };
         }
         new IntersectionObserver((seen, me) => {
@@ -276,6 +288,17 @@
                 if (!saving) for (const i of hero.querySelectorAll('.still')) i.loading = 'eager';      // both themes ready, so switching is instant
             });
         }).observe(canvas);
+
+        // Further down, the robots that can walk go for a stroll between the sections.
+        const lanes = [...document.querySelectorAll('.lane')];
+        if (!saving && !(navigator.deviceMemory < 4) && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            const near = new IntersectionObserver((seen, me) => {
+                if (!seen.some(e => e.isIntersecting)) return;
+                me.disconnect();
+                import('./robots.js?v=4').then(m => m.stroll(lanes)).catch(console.warn);       // no 3D: the lanes stay empty
+            }, { rootMargin: '600px' });
+            for (const l of lanes) near.observe(l);
+        }
     </script>
     <footer class="page">© 2026 Harsh Patil. <a href="https://github.com/sca7r/Portfolio/blob/main/LICENSE">All rights reserved</a>. Designed and built in Stuttgart. The robot models are drawn from their own CAD, except Lora.</footer>
 </body>

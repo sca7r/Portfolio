@@ -13,7 +13,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../site.css?v=2">
+    <link rel="stylesheet" href="../site.css?v=3">
     <script>
         var saved = localStorage.getItem('theme');
         document.documentElement.dataset.theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
@@ -22,7 +22,7 @@
             localStorage.setItem('theme', d.theme = d.theme === 'dark' ? 'light' : 'dark');
         }
     </script>
-    <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
+    <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
     <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "01a2c1a68eeb436b8fc701a3a16f463d"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
 <body>
@@ -57,14 +57,14 @@
                 <p>I designed the body around its servos, so they act as the frame, with 34 printed parts between them. A Raspberry Pi 5 and an IMU ride on board, and the parts cost about ₹58,860. Every part passes automatic checks for overlap, clearance and strength whenever a dimension changes.</p></div></div>
             <div><h2>Learning to walk</h2><div>
                 <p>Up to 1,024 copies practised at once in Isaac Lab. Switching to model-based RL on the Newton backend cut training from several days to about 10 hours on one RTX 3060.</p>
-                <p>Two things made the difference: a mirror-symmetric network, which removed the limp, and letting the arms swing, which halved its falls in testing. Every version is checked in a second simulator before I trust it.</p><figure><img src="../assets/chhaya-skills.gif" alt="Chhaya walking forward, stepping sideways, turning and recovering from pushes" loading="lazy"><figcaption>Walking, sidestepping, turning and recovering from pushes.</figcaption></figure></div></div>
+                <p>Two things made the difference: a mirror-symmetric network, which removed the limp, and letting the arms swing, which halved its falls in testing. Every version is checked in a second simulator before I trust it.</p><figure><img src="../assets/chhaya-skills.webp" alt="Chhaya walking forward, stepping sideways, turning and recovering from pushes" loading="lazy"><figcaption>Walking, sidestepping, turning and recovering from pushes.</figcaption></figure></div></div>
             <div><h2>Built to survive reality</h2><div>
                 <p>A simulated servo is only useful if it behaves like the real one. I recorded the real servo 48 times on a pendulum rig and fitted the model until it tracked within 5.5 mrad, in both MuJoCo and Isaac Lab. Gear backlash and the firmware’s dead zone are modelled too.</p>
-                <p>It also trained with random changes to voltage, friction and weight. In simulation it still walks 300 g lighter or 150 g heavier than designed.</p><figure><img src="../assets/chhaya-four-views.png" alt="Chhaya mid-stride from four angles" loading="lazy"><figcaption>Mid-stride, from four sides.</figcaption></figure></div></div>
+                <p>It also trained with random changes to voltage, friction and weight. In simulation it still walks 300 g lighter or 150 g heavier than designed.</p><figure><img src="../assets/chhaya-four-views.webp" alt="Chhaya mid-stride from four angles" loading="lazy"><figcaption>Mid-stride, from four sides.</figcaption></figure></div></div>
             <div><h2>Where it stands</h2><div>
-                <p>On real hardware Chhaya stands, walks and withstands gentle pushes. I’m now training it to get up after a fall.</p></div></div>
+                <p>On real hardware Chhaya stands, walks and withstands gentle pushes. I’m now training it to get up after a fall. Until then, that’s my job.</p></div></div>
         </div>
-        <nav class="next" aria-label="More robots"><a href="../index.html#robots">← All robots</a><a href="adapt.html">Next: ADAPT car →</a></nav>
+        <nav class="next" aria-label="More robots"><a href="../index.html#robots">← All robots</a><a href="flux.html">Next: Flux →</a></nav>
     </main>
     <script>
         for (const b of document.querySelectorAll('.demo button')) b.onclick = () => {
@@ -72,7 +72,7 @@
         };
     </script>
     <script type="module">
-        import { stage } from '../robots.js?v=3';
+        import { stage } from '../robots.js?v=4';
         for (const view of document.querySelectorAll('[data-view]')) {
             try {                                             // without WebGL the still image stays
                 const s = stage(view.querySelector('canvas'), [view.dataset.view], { orbit: true });

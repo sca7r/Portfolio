@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Zing | Harsh Patil</title>
+    <meta name="description" content="The newest of the family: two wheels, two arms and one job, carrying boxes. The body is designed, the brain is next.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2216%22 fill=%22%23141414%22/><text x=%2250%22 y=%2268%22 font-family=%22Arial,sans-serif%22 font-weight=%22900%22 font-size=%2255%22 fill=%22%23e0632a%22 text-anchor=%22middle%22>H</text></svg>">
+    <meta property="og:title" content="Zing | Harsh Patil">
+    <meta property="og:description" content="The newest of the family: two wheels, two arms and one job, carrying boxes. The body is designed, the brain is next.">
+    <meta property="og:image" content="https://sca7r.github.io/Portfolio/robots/card-zing.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../site.css?v=3">
+    <script>
+        var saved = localStorage.getItem('theme');
+        document.documentElement.dataset.theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        function toggleTheme() {
+            var d = document.documentElement.dataset;
+            localStorage.setItem('theme', d.theme = d.theme === 'dark' ? 'light' : 'dark');
+        }
+    </script>
+    <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
+    <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "01a2c1a68eeb436b8fc701a3a16f463d"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+    <header class="top">
+        <nav class="page" aria-label="Main">
+            <a class="me" href="../index.html">Harsh Patil</a>
+            <a href="../index.html#robots">Robots</a>
+            <a href="../index.html#experience">Experience</a>
+            <a href="../index.html#projects">Projects</a>
+            <a href="../index.html#contact">Contact</a>
+            <button type="button" onclick="toggleTheme()" aria-label="Switch between light and dark">Light / dark</button>
+        </nav>
+        <div class="back-bar"><a class="back" href="../index.html#robots" aria-label="Back to all robots"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg><span>All robots</span></a></div>
+    </header>
+
+    <main class="page">
+        <div class="robot-head">
+            <div>
+                <h1>Zing</h1>
+                <p class="lede">The newest of the family: two wheels, two arms and one job, carrying boxes. The body is designed, the brain is next.</p>
+                <p class="muted">Under development.</p>
+            </div>
+            <div>
+                <div class="view" data-view="zing"><canvas aria-label="3D model of Zing" role="img"></canvas><img src="zing.webp" alt=""></div>
+            </div>
+        </div>
+        <dl class="facts"><div><dt>Status</dt><dd>V1 finished in CAD</dd></div><div><dt>Size</dt><dd>about 70 cm with his arms up, 4.4 kg</dd></div><div><dt>Built to carry</dt><dd>1 kg</dd></div><div><dt>Motors</dt><dd>5</dd></div></dl>
+        <div class="story">
+            <div><h2>The idea</h2><div>
+                <p>Zing balances on two wheels, squeezes a box between two pads and rolls off with it. The idea comes from Fraunhofer’s evoBOT. I wanted one that is small, cheap and mostly 3D-printed.</p></div></div>
+            <div><h2>The full turn</h2><div>
+                <p>His arms go all the way round: front, over the top, behind, then down between his own legs and back to the front, box included. Nothing joins his legs except the tube at the hip, so the box swings through like a skipping rope.</p></div></div>
+            <div><h2>What’s done</h2><div>
+                <ul><li><strong>The V1 body.</strong> A parametric FreeCAD model. Change one number and the whole robot rebuilds and checks itself.</li><li><strong>Room to swing.</strong> Checked every 10 degrees, with the pads open, closed and holding a 14 cm box. No collisions, with 1 mm to spare at the tightest spot.</li><li><strong>Lighter arm plates.</strong> Topology optimisation removed the material they didn’t need.</li><li><strong>First balance.</strong> In MuJoCo a classic LQR controller keeps him upright, without a box, through an 80 N shove lasting a tenth of a second.</li></ul>
+                <figure><img src="../assets/zing-plate.png" alt="Outline of the arm plate after optimisation: thin struts around a bearing hole, with the empty pockets marked in red" loading="lazy"><figcaption>An arm plate after optimisation. Black stays, white goes.</figcaption></figure></div></div>
+            <div><h2>What still goes wrong</h2><div>
+                <p>In simulation, the box creeps about 2.4 cm through his grip during a full swing. I’m working out whether that is Zing or the simulator.</p></div></div>
+            <div><h2>What’s next</h2><div>
+                <ol><li><strong>Reinforcement learning.</strong> A policy that drives, balances and swings the box at the same time, because its weight moves his balance point all the way round.</li><li><strong>Visual SLAM.</strong> Cameras to build a map and find his place in it, so he can drive to a goal on his own.</li><li><strong>A real body.</strong> Print him, build him and test him.</li></ol></div></div>
+        </div>
+        <nav class="next" aria-label="More robots"><a href="../index.html#robots">← All robots</a><a href="adapt.html">Next: ADAPT car →</a></nav>
+    </main>
+    <script>
+        for (const b of document.querySelectorAll('.demo button')) b.onclick = () => {
+            const f = document.createElement('iframe'); f.src = b.dataset.src; f.title = b.dataset.title; f.allow = 'fullscreen'; b.parentElement.replaceChildren(f); f.focus();
+        };
+    </script>
+    <script type="module">
+        import { stage } from '../robots.js?v=4';
+        for (const view of document.querySelectorAll('[data-view]')) {
+            try {                                             // without WebGL the still image stays
+                const s = stage(view.querySelector('canvas'), [view.dataset.view], { orbit: true });
+                s.ready.then(() => view.classList.add('live'), console.error);
+                if (matchMedia('(prefers-reduced-motion: reduce)').matches) s.setLoose(false);
+            } catch (e) { console.warn(e); }
+        }
+    </script>
+    <footer class="page">© 2026 Harsh Patil. <a href="https://github.com/sca7r/Portfolio/blob/main/LICENSE">All rights reserved</a>. Designed and built in Stuttgart. Zing’s model is drawn from his own CAD.</footer>
+</body>
+</html>

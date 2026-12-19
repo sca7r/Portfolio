@@ -60,7 +60,7 @@ export function grass(still, light) {
   earth.position.set(...MID, -0.002); earth.renderOrder = -1;
 
   // an invisible lid: the soil is see-through at its edge, and some robots' mounts reach below the floor
-  const lid = new THREE.Mesh(new THREE.PlaneGeometry(14, 14), new THREE.MeshBasicMaterial({ colorWrite: false }));
+  const lid = new THREE.Mesh(new THREE.PlaneGeometry(14, 14), new THREE.MeshBasicMaterial({ colorWrite: false, polygonOffset: true, polygonOffsetFactor: 2, polygonOffsetUnits: 40 }));
   lid.position.z = -0.004; lid.renderOrder = -2;
 
   // seeds torn loose by the gusts

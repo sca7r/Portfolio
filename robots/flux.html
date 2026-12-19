@@ -13,7 +13,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../site.css?v=2">
+    <link rel="stylesheet" href="../site.css?v=3">
     <script>
         var saved = localStorage.getItem('theme');
         document.documentElement.dataset.theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
@@ -22,7 +22,7 @@
             localStorage.setItem('theme', d.theme = d.theme === 'dark' ? 'light' : 'dark');
         }
     </script>
-    <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
+    <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
     <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "01a2c1a68eeb436b8fc701a3a16f463d"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
 <body>
@@ -56,13 +56,13 @@
                 <p>Say “weld the tube to the plate all round, it must hold water”. An AI picks the joints, the order and the settings. A checker compares every number with a welding guide and refuses anything outside it. Then you say yes or no.</p>
                 <p>The AI decides what to weld. Ordinary code decides where the torch goes, because that has to be right to about a millimetre every time.</p></div></div>
             <div><h2>Finding the joint</h2><div>
-                <p>Real parts never match the drawing exactly. A camera finds the part, a laser measures each joint, and the path is worked out from those measurements.</p><figure><img src="../assets/flux-gantry.gif" alt="The gantry robot welding a pipe part" loading="lazy"><figcaption>The gantry welding a pipe part, 8 times faster than real.</figcaption></figure></div></div>
+                <p>Real parts never match the drawing exactly. A camera finds the part, a laser measures each joint, and the path is worked out from those measurements.</p><figure><img src="../assets/flux-gantry.webp" alt="The gantry robot welding a pipe part" loading="lazy"><figcaption>The gantry welding a pipe part, 8 times faster than real.</figcaption></figure></div></div>
             <div><h2>One arm, two robots</h2><div>
                 <p>The gantry reaches every side of the part by itself. The bench version is simpler, and asks you to turn the part when it can’t reach.</p><div class="view" data-view="bench"><canvas aria-label="3D model of Flux" role="img"></canvas><img src="flux-bench.webp" alt=""></div></div></div>
             <div><h2>Where it stands</h2><div>
                 <p>Flux is a simulation today. Planning and welding both work but are not joined yet, and the simulator doesn’t melt metal, so real weld quality is still unknown.</p></div></div>
         </div>
-        <nav class="next" aria-label="More robots"><a href="../index.html#robots">← All robots</a><a href="g1.html">Next: G1 learns by video →</a></nav>
+        <nav class="next" aria-label="More robots"><a href="../index.html#robots">← All robots</a><a href="zing.html">Next: Zing →</a></nav>
     </main>
     <script>
         for (const b of document.querySelectorAll('.demo button')) b.onclick = () => {
@@ -70,7 +70,7 @@
         };
     </script>
     <script type="module">
-        import { stage } from '../robots.js?v=3';
+        import { stage } from '../robots.js?v=4';
         for (const view of document.querySelectorAll('[data-view]')) {
             try {                                             // without WebGL the still image stays
                 const s = stage(view.querySelector('canvas'), [view.dataset.view], { orbit: true });
