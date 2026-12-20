@@ -4,7 +4,8 @@
 // (drive.mjs plans the way round everything else). The walks are one averaged stride of each robot's own walking policy.
 // On its own page each robot does its job instead:
 //   g1     a recorded pick-and-place demonstration      arm    pick-and-place poses solved by inverse kinematics
-//   chhaya a lap recorded from its policy               zing, ming   drive laps, swing their arms all the way round and lock together (animated)
+//   chhaya a lap recorded from its policy               zing, ming   drive laps and swing a box all the way round (animated)
+//   mingle Zing and Ming find each other, lock arms and carry a crate (animated)
 //   others turn to the cursor here too
 // Units are metres, z is up, and every robot faces +x (towards the viewer).
 import * as THREE from 'three';
@@ -32,8 +33,8 @@ const prop = (geo, color, pos) => {
 };
 const cyl = (r, h) => new THREE.CylinderGeometry(r, r, h, 40).rotateX(Math.PI / 2);
 
-// Ming is Zing's sister: the same file in her own colours
-const TWIN = { ming: 'zing' }, MATE = { ming: 'zing', zing: 'ming' }, COLOURS = { ming: { navy: '#4a2a6b', teal: '#8a62cf', amber: '#7fd6b5', orange: '#7fd6b5', coral: '#4aa8e0' } };
+// Ming is Zing's sister: the same file in her own colours. Mingle is the two of them joined.
+const TWIN = { ming: 'zing', mingle: 'zing' }, MATE = { mingle: 'ming' }, COLOURS = { ming: { navy: '#4a2a6b', teal: '#8a62cf', amber: '#7fd6b5', orange: '#7fd6b5', coral: '#4aa8e0' } };
 
 async function loadRobot(name, solo, bare) {
   const file = TWIN[name] ?? name, paint = COLOURS[name] ?? {};
@@ -158,11 +159,21 @@ function bigCrate() {
   return crate;
 }
 
-// Zing and Ming on their own pages: two laps each with a full turn of the arms, then they lock arms into one body on four legs,
+// Zing and Ming on their own pages: laps with a box, and a full turn of the arms every 12 seconds.
+function carry(r) {
+  const R = 0.12, at = new THREE.Group(); balancer(r, 1); joint(r, r.name === 'ming'); at.add(r.scene); r.group.add(at); r.roams = 0.46;
+  r.tick = () => {
+    const t = reduced.matches ? 0 : r.t, way = t * 0.6 + 0.5, turn = t % 12 - 3;
+    r.pose(turn > 0 && turn < TURN ? fullTurn(turn, 0.6) : 0.6, Math.sin(t * 2.1) * 0.006, R * way / HUB, way);
+    at.rotation.z = way; at.position.set(R * Math.sin(way), -R * Math.cos(way), 0);
+  };
+}
+
+// Mingle's page: Zing and Ming drive two laps each with a full turn of the arms, then they lock arms into one body on four legs,
 // take a crate on top, turn on the spot like a tank and part again.
 function duo(r, _, mate) {
   const GAP = 0.22, R = 0.2, END = 28, crate = bigCrate();
-  const pair = [r, mate].map(o => { const at = new THREE.Group(), ming = o.name === 'ming'; balancer(o, ming ? 0 : 1); joint(o, ming); at.add(o.scene); r.group.add(at); return { o, at, s: ming ? 1 : -1 }; });
+  const pair = [r, mate].map(o => { const at = new THREE.Group(), ming = o.name === 'ming'; balancer(o, 1); joint(o, ming); at.add(o.scene); r.group.add(at); return { o, at, s: ming ? 1 : -1 }; });
   r.group.add(crate); r.roams = 0.74;
   const step = (t, from, to) => ease(clamp((t - from) / (to - from), 0, 1));
   r.tick = () => {
@@ -181,7 +192,7 @@ function duo(r, _, mate) {
 }
 
 const BEHAVIOUR = {
-  zing: duo, ming: duo,
+  zing: carry, ming: carry, mingle: duo,
 
   chhaya(r, clip) {
     const play = player(r, clip, true, 0.12);
@@ -305,7 +316,7 @@ const AIM = {
     };
   },
   zing(r) {
-    const ming = r.name === 'ming'; balancer(r, ming ? 0 : 1); if (ming) joint(r, true);
+    const ming = r.name === 'ming'; balancer(r, 1); if (ming) joint(r, true);
     const wait = ming ? 12 : 4;                                // every 16 seconds, one after the other
     let turn = -1, done = -1, q = 0.6, lift = 0.6, push = 0, was = 0, roll = 0, spin = 0;
     r.tick = (dt, s) => {                                     // the box follows the cursor up and down; on the move it goes overhead

@@ -106,7 +106,8 @@
             <li><a href="robots/chhaya.html"><img src="robots/chhaya.webp" alt="" loading="lazy"><h3>Chhaya humanoid</h3><p>A 54 cm humanoid I designed, 3D-printed and taught to walk. The real one stands, walks and takes a gentle push.</p><span class="go">Live demo <span aria-hidden="true">→</span></span></a></li>
             <li><a href="robots/flux.html"><img src="robots/flux.webp" alt="" loading="lazy"><h3>Flux</h3><p>A welding robot you don’t have to program. An AI plans the job, a checker can refuse it, and you decide.</p><span class="go">Live demo <span aria-hidden="true">→</span></span></a></li>
             <li><a href="robots/zing.html"><img src="robots/zing.webp" alt="" loading="lazy"><h3>Zing</h3><p>Carries boxes through narrow warehouse aisles and hospital corridors on two wheels. His V1 body is finished in CAD. RL and visual SLAM are next.</p><span class="go">In development <span aria-hidden="true">→</span></span></a></li>
-            <li><a href="robots/ming.html"><img src="robots/ming.webp" alt="" loading="lazy"><h3>Ming</h3><p>Zing’s sister. Her arms lock into his, and the two become one four-legged robot on wheels for heavier jobs, from crates to, one day, hospital beds.</p><span class="go">Concept <span aria-hidden="true">→</span></span></a></li>
+            <li><a href="robots/ming.html"><img src="robots/ming.webp" alt="" loading="lazy"><h3>Ming</h3><p>Zing’s sister. She carries her own boxes, and her arms end in sockets that fit his. Her V1 body is finished in CAD too.</p><span class="go">In development <span aria-hidden="true">→</span></span></a></li>
+            <li><a href="robots/mingle.html"><img src="robots/mingle.webp" alt="" loading="lazy"><h3>Mingle</h3><p>Zing and Ming find each other, lock arms and become one robot on four wheels, for loads too big for either of them.</p><span class="go">In development <span aria-hidden="true">→</span></span></a></li>
         </ul>
     </section>
 
@@ -115,7 +116,7 @@
     <section class="page" id="experience">
         <h2>Experience</h2>
         <ol class="jobs" style="list-style:none">
-            <li><p class="when">Mar 2026 to present</p><div><h3>Independent robotics development</h3><p class="where">Stuttgart</p><ul><li>Designing a family of joint actuators in FreeCAD with forced-air cooling. An RL policy controls cooling together with motion, using a thermal model of the motors to balance heat, power and performance.</li><li>Designing <a href="robots/zing.html">Zing</a>, a two-wheeled balancing robot that carries boxes in warehouses and hospitals, and his sister <a href="robots/ming.html">Ming</a>, who locks arms with him for heavier loads. Both are small now and designed to scale up. Zing’s V1 is finished in CAD; RL and visual SLAM come next.</li><li>Training a whole-body get-up policy for <a href="robots/chhaya.html">Chhaya</a> with keyframe-based rewards.</li><li>Developing <a href="robots/flux.html">Flux</a>, an autonomous welding arm. An AI agent reads the part from camera images and plans the weld sequence and path.</li></ul></div></li>
+            <li><p class="when">Mar 2026 to present</p><div><h3>Independent robotics development</h3><p class="where">Stuttgart</p><ul><li>Designing a family of joint actuators in FreeCAD with forced-air cooling. An RL policy controls cooling together with motion, using a thermal model of the motors to balance heat, power and performance.</li><li>Designing <a href="robots/zing.html">Zing</a>, a two-wheeled balancing robot that carries boxes in warehouses and hospitals, and his sister <a href="robots/ming.html">Ming</a>. For heavier loads they lock arms and become <a href="robots/mingle.html">Mingle</a>, one robot on four wheels. Both V1 bodies are finished in CAD; RL and visual SLAM come next.</li><li>Training a whole-body get-up policy for <a href="robots/chhaya.html">Chhaya</a> with keyframe-based rewards.</li><li>Developing <a href="robots/flux.html">Flux</a>, an autonomous welding arm. An AI agent reads the part from camera images and plans the weld sequence and path.</li></ul></div></li>
             <li><p class="when">Apr 2025 to Sep 2025</p><div><h3>ML Engineer, Master’s thesis</h3><p class="where">Daimler Truck AG, Stuttgart</p><ul><li>Built ConvIO, a Python framework that decides where sensors and actuators connect in an electric truck, using K-Means clustering and Dijkstra’s algorithm. Thesis grade 1.0.</li><li>Cut wiring harness length by 62.8% against the baseline, on real truck data with 377 I/O points.</li><li>Worked with senior engineers and technicians to find the bottlenecks in their workflow that machine learning could remove.</li></ul></div></li>
             <li><p class="when">Oct 2023 to Mar 2025</p><div><h3>Research Assistant</h3><p class="where">Hochschule Coburg, Kronach</p><ul><li>Led an 8-person team building perception, localization, planning and control for <a href="robots/adapt.html">ADAPT</a>, an autonomous vehicle on NVIDIA Jetson.</li><li>Built a C++ and Python LiDAR-camera pipeline with inference under 10 ms, feeding a 100 Hz control loop.</li><li>Trained the detection model on 5,000 annotated images, reaching 80% mAP.</li><li>Implemented A* planning, spline trajectories and Pure Pursuit control for driving and parking.</li></ul></div></li>
             <li><p class="when">Jan 2023 to Jul 2023</p><div><h3>Robotics Trainee</h3><p class="where">Bosch Ltd., Nashik, India</p><ul><li>Developed computer vision for automated inspection, turning camera data into real-time decisions for production equipment.</li><li>Integrated Cognex vision systems with the production line.</li><li>Debugged and validated on the physical equipment, cutting false detections by 90%.</li></ul></div></li>
@@ -268,7 +269,7 @@
         const saving = navigator.connection?.saveData;
         async function start() {
             if (light && (saving || navigator.deviceMemory < 4 || matchMedia('(prefers-reduced-motion: reduce)').matches)) throw 'keeping the still image';
-            const { stage } = await import('./robots.js?v=5');
+            const { stage } = await import('./robots.js?v=6');
             const labels = Object.fromEntries([...document.querySelectorAll('[data-robot]')].map(a => [a.dataset.robot, a]));
             const text = hero.querySelector('.copy .muted');                    // the scene gets everything to the right of this
             const s = stage(canvas, Object.keys(labels), { labels, light, shift: () => narrow.matches ? 0 : Math.min((text.getBoundingClientRect().right + 8) / innerWidth / 2, 0.2) });
@@ -296,7 +297,7 @@
             const near = new IntersectionObserver((seen, me) => {
                 if (!seen.some(e => e.isIntersecting)) return;
                 me.disconnect();
-                import('./robots.js?v=5').then(m => m.stroll(lanes)).catch(console.warn);       // no 3D: the lanes stay empty
+                import('./robots.js?v=6').then(m => m.stroll(lanes)).catch(console.warn);       // no 3D: the lanes stay empty
             }, { rootMargin: '600px' });
             for (const l of lanes) near.observe(l);
         }

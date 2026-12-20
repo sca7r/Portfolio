@@ -46,13 +46,14 @@
                 <p class="muted">Under development.</p>
             </div>
             <div>
-                <div class="view" data-view="zing"><canvas aria-label="3D model of Zing with his sister Ming" role="img"></canvas><img src="zing.webp" alt=""></div>
+                <div class="view" data-view="zing"><canvas aria-label="3D model of Zing carrying a box" role="img"></canvas><img src="zing.webp" alt=""></div>
             </div>
         </div>
-        <dl class="facts"><div><dt>Status</dt><dd>V1 finished in CAD</dd></div><div><dt>Size</dt><dd>about 70 cm with his arms up, 4.4 kg</dd></div><div><dt>Built to carry</dt><dd>1 kg</dd></div><div><dt>Motors</dt><dd>5</dd></div></dl>
+        <dl class="facts"><div><dt>Status</dt><dd>V1 finished in CAD</dd></div><div><dt>Size</dt><dd>about 70 cm with his arms up, 4.3 kg</dd></div><div><dt>Built to carry</dt><dd>1 kg</dd></div><div><dt>Motors</dt><dd>5</dd></div></dl>
         <div class="story">
             <div><h2>The idea</h2><div>
-                <p>Zing balances on two wheels, squeezes a box between two pads and rolls off with it. The idea comes from Fraunhofer’s evoBOT. I wanted one that is small, cheap and mostly 3D-printed.</p></div></div>
+                <p>Zing balances on two wheels, squeezes a box between two pads and rolls off with it. He is small, cheap and mostly 3D-printed.</p>
+                <p>I started out wanting one two-legged robot that carries a payload. Then came a better idea: what if there were two, each doing its own job, that join into one big four-wheeled robot when a load needs it? So Zing got a sister, <a href="ming.html">Ming</a>, and together they are <a href="mingle.html">Mingle</a>.</p></div></div>
             <div><h2>Where he helps</h2><div>
                 <p>People still walk miles a day carrying small things from one place to another. Zing is about 44 cm wide and turns on the spot, so he fits where a pallet robot doesn’t.</p><ul><li><strong>Warehouses.</strong> Taking single boxes from the shelf to the packing table, through narrow aisles.</li><li><strong>Hospitals.</strong> Bringing medicine, samples and linen to the ward, so nurses can stay with patients.</li><li><strong>Factories.</strong> Keeping workstations supplied with small parts.</li></ul>
                 <p>V1 is small and carries 1 kg. The CAD model is parametric, so a bigger Zing starts from the same design, with stronger motors for heavier boxes.</p></div></div>
@@ -64,7 +65,7 @@
             <div><h2>What still goes wrong</h2><div>
                 <p>In simulation, the box creeps about 2.4 cm through his grip during a full swing. I’m working out whether that is Zing or the simulator.</p></div></div>
             <div><h2>What’s next</h2><div>
-                <ol><li><strong>Reinforcement learning.</strong> A policy that drives, balances and swings the box at the same time, because its weight moves his balance point all the way round.</li><li><strong>Visual SLAM.</strong> Cameras to build a map and find his place in it, so he can drive to a goal on his own.</li><li><strong>A real body.</strong> Print him, build him and test him.</li><li><strong><a href="ming.html">Ming</a>.</strong> His sister. Their arms lock together, so the two can carry more than one can.</li></ol></div></div>
+                <ol><li><strong>Reinforcement learning.</strong> A policy that drives, balances and swings the box at the same time, because its weight moves his balance point all the way round.</li><li><strong>Visual SLAM.</strong> Cameras to build a map and find his place in it, so he can drive to a goal on his own.</li><li><strong>A real body.</strong> Print him, build him and test him.</li><li><strong><a href="mingle.html">Mingle</a>.</strong> Finding Ming and locking arms with her, so the two can carry more than one can.</li></ol></div></div>
         </div>
         <nav class="next" aria-label="More robots"><a href="../index.html#robots">← All robots</a><a href="ming.html">Next: Ming →</a></nav>
     </main>
@@ -74,7 +75,7 @@
         };
     </script>
     <script type="module">
-        import { stage } from '../robots.js?v=5';
+        import { stage } from '../robots.js?v=6';
         for (const view of document.querySelectorAll('[data-view]')) {
             try {                                             // without WebGL the still image stays
                 const s = stage(view.querySelector('canvas'), [view.dataset.view], { orbit: true });
