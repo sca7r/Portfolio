@@ -10,18 +10,8 @@
     <meta property="og:description" content="A 54 cm humanoid I designed and 3D-printed. It learned to walk in simulation, then did it for real.">
     <meta property="og:image" content="https://sca7r.github.io/Portfolio/robots/card-chhaya.jpg">
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../site.css?v=4">
-    <script>
-        var saved = localStorage.getItem('theme');
-        document.documentElement.dataset.theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-        function toggleTheme() {
-            var d = document.documentElement.dataset;
-            localStorage.setItem('theme', d.theme = d.theme === 'dark' ? 'light' : 'dark');
-        }
-    </script>
+    <link rel="stylesheet" href="../site.css?v=5">
+    <script src="../theme.js"></script>
     <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
     <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "01a2c1a68eeb436b8fc701a3a16f463d"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
@@ -51,7 +41,7 @@
         </div>
         <dl class="facts"><div><dt>Size</dt><dd>54 cm, 2.42 kg</dd></div><div><dt>Joints</dt><dd>20 servos, one network, 50 Hz</dd></div><div><dt>Servo model error</dt><dd>5.5 mrad, on a test rig</dd></div><div><dt>Training</dt><dd>about 10 hours on one RTX 3060</dd></div></dl>
         <div class="story">
-            <div id="demo"><h2>Walk Chhaya yourself</h2><div><p>Its real walking policy running live in your browser. Tap the floor and it walks there. Give it a push.</p><div class="demo"><img src="chhaya.webp" alt=""><button type="button" class="btn main" data-src="https://sca7r.github.io/chhaya-humanoid/" data-title="Walk Chhaya yourself">Start the demo</button></div><p class="cap">Or <a href="https://sca7r.github.io/chhaya-humanoid/" target="_blank" rel="noopener">open it full screen</a>. It downloads the simulator first, so give it a moment.</p></div></div>
+            <div id="demo"><h2>Walk Chhaya yourself</h2><div><p>Its real walking policy running live in your browser. Tap the floor and it walks there. Give it a push.</p><div class="demo"><img src="../assets/chhaya-demo.webp" alt=""><button type="button" class="btn main" data-src="https://sca7r.github.io/chhaya-humanoid/" data-title="Walk Chhaya yourself">Start the demo</button></div><p class="cap">Or <a href="https://sca7r.github.io/chhaya-humanoid/" target="_blank" rel="noopener">open it full screen</a>. It downloads the simulator first, so give it a moment.</p></div></div>
             <div><h2>The idea</h2><div>
                 <p><em>Chhaya</em> is Hindi for shadow. Tap the floor in the demo and it follows you around.</p>
                 <p>I designed the body around its servos, so they act as the frame, with 34 printed parts between them. A Raspberry Pi 5 and an IMU ride on board, and the parts cost about ₹58,860. Every part passes automatic checks for overlap, clearance and strength whenever a dimension changes.</p></div></div>
@@ -68,21 +58,7 @@
         </div>
         <nav class="next" aria-label="More robots"><a href="../index.html#robots">← All robots</a><a href="flux.html">Next: Flux →</a></nav>
     </main>
-    <script>
-        for (const b of document.querySelectorAll('.demo button')) b.onclick = () => {
-            const f = document.createElement('iframe'); f.src = b.dataset.src; f.title = b.dataset.title; f.allow = 'fullscreen'; b.parentElement.replaceChildren(f); f.focus();
-        };
-    </script>
-    <script type="module">
-        import { stage } from '../robots.js?v=6';
-        for (const view of document.querySelectorAll('[data-view]')) {
-            try {                                             // without WebGL the still image stays
-                const s = stage(view.querySelector('canvas'), [view.dataset.view], { orbit: true });
-                s.ready.then(() => view.classList.add('live'), console.error);
-                if (matchMedia('(prefers-reduced-motion: reduce)').matches) s.setLoose(false);
-            } catch (e) { console.warn(e); }
-        }
-    </script>
+    <script type="module" src="../page.js"></script>
     <footer class="page">© 2026 Harsh Patil. <a href="https://github.com/sca7r/Portfolio/blob/main/LICENSE">All rights reserved</a>. Designed and built in Stuttgart. The robot models are drawn from their own CAD.</footer>
 </body>
 </html>

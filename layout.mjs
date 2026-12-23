@@ -15,3 +15,4 @@ export const MOVERS = {
   zing: { x: -0.1, y: 0.75, yaw: 0, body: [[0, 0.23], [0.2, 0.22]], top: 0.6, label: 0.86 },
   ming: { x: -0.2, y: -0.1, yaw: 0, body: [[0, 0.23], [0.2, 0.22]], top: 0.6, label: 0.86 },
 };
+Object.values(MOVERS).forEach((m, i) => Object.assign(m, { wait: i / 30, want: [0, 0] }));      // they take turns to plan, or one frame carries all six

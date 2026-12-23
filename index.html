@@ -33,18 +33,8 @@
         ]
     }
     </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="site.css?v=4">
-    <script>
-        var saved = localStorage.getItem('theme');
-        document.documentElement.dataset.theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-        function toggleTheme() {
-            var d = document.documentElement.dataset;
-            localStorage.setItem('theme', d.theme = d.theme === 'dark' ? 'light' : 'dark');
-        }
-    </script>
+    <link rel="stylesheet" href="site.css?v=5">
+    <script src="theme.js"></script>
     <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
     <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "01a2c1a68eeb436b8fc701a3a16f463d"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
@@ -97,6 +87,7 @@
 
     <section class="page" id="robots">
         <h2>Meet the family</h2>
+        <p class="lede try">Try them in your browser: <a href="https://sca7r.github.io/chhaya-humanoid/" target="_blank" rel="noopener">walk Chhaya</a>, <a href="https://sca7r.github.io/flux/" target="_blank" rel="noopener">watch Flux weld</a> or <a href="https://sca7r.github.io/mingle/" target="_blank" rel="noopener">see Zing and Ming at work</a>.</p>
         <ul class="robots">
             <li><a href="robots/adapt.html"><img src="robots/adapt.webp" alt="" loading="lazy"><h3>ADAPT car</h3><p>A model car that finds a free parking spot and parks itself. I led the 8-person team behind it.</p><span class="go"><span aria-hidden="true">→</span></span></a></li>
             <li><a href="robots/vision-arm.html"><img src="robots/vision-arm.webp" alt="" loading="lazy"><h3>Vision arm</h3><p>A 3D-printed arm with six joints that takes commands like “red left”. It places cubes within 1 to 5 mm in simulation.</p><span class="go"><span aria-hidden="true">→</span></span></a></li>
@@ -105,9 +96,9 @@
             <li><a href="robots/g1.html"><img src="robots/g1.webp" alt="" loading="lazy"><h3>Kim</h3><p>A Unitree G1 who learned to pick up and place a cylinder from 38 phone clips of my own hand. 65% success on 860 random starts. Won Awign’s humanoid challenge.</p><span class="go"><span aria-hidden="true">→</span></span></a></li>
             <li><a href="robots/chhaya.html"><img src="robots/chhaya.webp" alt="" loading="lazy"><h3>Chhaya humanoid</h3><p>A 54 cm humanoid I designed, 3D-printed and taught to walk. The real one stands, walks and takes a gentle push.</p><span class="go">Live demo <span aria-hidden="true">→</span></span></a></li>
             <li><a href="robots/flux.html"><img src="robots/flux.webp" alt="" loading="lazy"><h3>Flux</h3><p>A welding robot you don’t have to program. An AI plans the job, a checker can refuse it, and you decide.</p><span class="go">Live demo <span aria-hidden="true">→</span></span></a></li>
-            <li><a href="robots/zing.html"><img src="robots/zing.webp" alt="" loading="lazy"><h3>Zing</h3><p>Carries boxes through narrow warehouse aisles and hospital corridors on two wheels. His V1 body is finished in CAD. RL and visual SLAM are next.</p><span class="go">In development <span aria-hidden="true">→</span></span></a></li>
-            <li><a href="robots/ming.html"><img src="robots/ming.webp" alt="" loading="lazy"><h3>Ming</h3><p>Zing’s sister. She carries her own boxes, and her arms end in sockets that fit his. Her V1 body is finished in CAD too.</p><span class="go">In development <span aria-hidden="true">→</span></span></a></li>
-            <li><a href="robots/mingle.html"><img src="robots/mingle.webp" alt="" loading="lazy"><h3>Mingle</h3><p>Zing and Ming find each other, lock arms and become one robot on four wheels, for loads too big for either of them.</p><span class="go">In development <span aria-hidden="true">→</span></span></a></li>
+            <li><a href="robots/zing.html"><img src="robots/zing.webp" alt="" loading="lazy"><h3>Zing</h3><p>Balances on two wheels and carries boxes. In simulation he maps a warehouse, finds his own way and drives around people.</p><span class="go">Live demo <span aria-hidden="true">→</span></span></a></li>
+            <li><a href="robots/ming.html"><img src="robots/ming.webp" alt="" loading="lazy"><h3>Ming</h3><p>Zing’s sister. She carries her own boxes, and her arms end in sockets that fit his.</p><span class="go">Live demo <span aria-hidden="true">→</span></span></a></li>
+            <li><a href="robots/mingle.html"><img src="robots/mingle.webp" alt="" loading="lazy"><h3>Mingle</h3><p>Zing and Ming find each other, lock arms and become one robot on four wheels. In simulation they docked 200 times out of 200.</p><span class="go">Live demo <span aria-hidden="true">→</span></span></a></li>
         </ul>
     </section>
 
@@ -116,7 +107,7 @@
     <section class="page" id="experience">
         <h2>Experience</h2>
         <ol class="jobs" style="list-style:none">
-            <li><p class="when">Mar 2026 to present</p><div><h3>Independent robotics development</h3><p class="where">Stuttgart</p><ul><li>Designing a family of joint actuators in FreeCAD with forced-air cooling. An RL policy controls cooling together with motion, using a thermal model of the motors to balance heat, power and performance.</li><li>Designing <a href="robots/zing.html">Zing</a>, a two-wheeled balancing robot that carries boxes in warehouses and hospitals, and his sister <a href="robots/ming.html">Ming</a>. For heavier loads they lock arms and become <a href="robots/mingle.html">Mingle</a>, one robot on four wheels. Both V1 bodies are finished in CAD; RL and visual SLAM come next.</li><li>Training a whole-body get-up policy for <a href="robots/chhaya.html">Chhaya</a> with keyframe-based rewards.</li><li>Developing <a href="robots/flux.html">Flux</a>, an autonomous welding arm. An AI agent reads the part from camera images and plans the weld sequence and path.</li></ul></div></li>
+            <li><p class="when">Mar 2026 to present</p><div><h3>Independent robotics development</h3><p class="where">Stuttgart</p><ul><li>Designing a family of joint actuators in FreeCAD with forced-air cooling. An RL policy controls cooling together with motion, using a thermal model of the motors to balance heat, power and performance.</li><li>Designing <a href="robots/zing.html">Zing</a>, a two-wheeled balancing robot that carries boxes in warehouses and hospitals, and his sister <a href="robots/ming.html">Ming</a>. For heavier loads they lock arms and become <a href="robots/mingle.html">Mingle</a>, one robot on four wheels. In simulation they build a map, find their way with ROS 2, RTAB-Map and Nav2, and dock by camera, 200 times out of 200. RL comes next.</li><li>Training a whole-body get-up policy for <a href="robots/chhaya.html">Chhaya</a> with keyframe-based rewards.</li><li>Developing <a href="robots/flux.html">Flux</a>, an autonomous welding arm. A local language model plans the welds from a drawing and a request, a checker tests every number, and a camera and a laser find the joints.</li></ul></div></li>
             <li><p class="when">Apr 2025 to Sep 2025</p><div><h3>ML Engineer, Master’s thesis</h3><p class="where">Daimler Truck AG, Stuttgart</p><ul><li>Built ConvIO, a Python framework that decides where sensors and actuators connect in an electric truck, using K-Means clustering and Dijkstra’s algorithm. Thesis grade 1.0.</li><li>Cut wiring harness length by 62.8% against the baseline, on real truck data with 377 I/O points.</li><li>Worked with senior engineers and technicians to find the bottlenecks in their workflow that machine learning could remove.</li></ul></div></li>
             <li><p class="when">Oct 2023 to Mar 2025</p><div><h3>Research Assistant</h3><p class="where">Hochschule Coburg, Kronach</p><ul><li>Led an 8-person team building perception, localization, planning and control for <a href="robots/adapt.html">ADAPT</a>, an autonomous vehicle on NVIDIA Jetson.</li><li>Built a C++ and Python LiDAR-camera pipeline with inference under 10 ms, feeding a 100 Hz control loop.</li><li>Trained the detection model on 5,000 annotated images, reaching 80% mAP.</li><li>Implemented A* planning, spline trajectories and Pure Pursuit control for driving and parking.</li></ul></div></li>
             <li><p class="when">Jan 2023 to Jul 2023</p><div><h3>Robotics Trainee</h3><p class="where">Bosch Ltd., Nashik, India</p><ul><li>Developed computer vision for automated inspection, turning camera data into real-time decisions for production equipment.</li><li>Integrated Cognex vision systems with the production line.</li><li>Debugged and validated on the physical equipment, cutting false detections by 90%.</li></ul></div></li>
@@ -138,7 +129,7 @@
         <dl class="skills">
             <div><dt>Simulation and RL</dt><dd>Isaac Lab, MuJoCo, Newton, reinforcement learning (PPO, SAC, model-based), reward design, domain randomisation, sim-to-real, actuator modelling</dd></div>
             <div><dt>Robot learning</dt><dd>PyTorch, TensorFlow, Scikit-learn, LeRobot, imitation learning (ACT, Diffusion Policy), ONNX</dd></div>
-            <div><dt>Robotics</dt><dd>ROS 2, motion and trajectory planning (OMPL, MoveIt 2), inverse kinematics, SLAM, URDF and MJCF, NVIDIA Jetson, OptiTrack</dd></div>
+            <div><dt>Robotics</dt><dd>ROS 2, motion and trajectory planning (OMPL, MoveIt 2), inverse kinematics, SLAM (RTAB-Map), Nav2, URDF and MJCF, NVIDIA Jetson, OptiTrack</dd></div>
             <div><dt>Computer vision</dt><dd>OpenCV, object detection (YOLO, DetectNet), tracking, MediaPipe, camera calibration, point clouds, LiDAR-camera fusion, RealSense</dd></div>
             <div><dt>Autonomous driving</dt><dd>CARLA, SUMO, V2X (ETSI ITS), CAN bus, AUTOSAR, ISO 26262, zonal E/E architecture, V-Model, requirements engineering</dd></div>
             <div><dt>LLMs and agents</dt><dd>LangChain, Ollama, RAG (Qdrant), multi-agent systems (ReAct), LLM evals</dd></div>
@@ -156,40 +147,40 @@
             <li>
                 <div class="media"><img src="assets/convio.webp" alt="ConvIO GUI showing the zonal wiring harness network graph" loading="lazy"></div>
                 <h3>ConvIO: Zonal E/E Tool</h3>
-                <p>ML optimization for SDV architectures. 5-stage pipeline: KD-Tree, Dijkstra, K-means clustering. 62.8% wiring harness reduction on a real electric truck. Built at Daimler Truck AG.</p>
+                <p>Decides where sensors and actuators connect in an electric truck, so the cables get shorter: 62.8% less wiring harness on real truck data. Built at Daimler Truck AG.</p>
                 <p class="with">Python, PyQt5, scikit-learn, NetworkX, Dijkstra</p>
                 <a href="https://github.com/sca7r/Zonal-convergence-gui" target="_blank" rel="noopener" aria-label="ConvIO: Zonal E/E Tool on GitHub">GitHub ↗</a>
             </li>
             <li>
                 <div class="media"><img src="assets/lokalagent-3.jpg" alt="LokalAgent chat interface landing screen" loading="lazy"></div>
                 <h3>LokalAgent: Agentic AI</h3>
-                <p>Local privacy-first MoE AI system. ReAct reasoning, dynamic RAM management (8–10 GB), tool orchestration. Runs fully offline on consumer hardware.</p>
+                <p>An AI assistant that runs fully offline on an ordinary computer. It picks its own tools and manages with 8 to 10 GB of memory.</p>
                 <p class="with">Python, LangChain, Ollama, Docker, REST APIs</p>
                 <a href="https://github.com/sca7r/LokalAgent--Local-Agentic-AI-with-Ollama-LangChain" target="_blank" rel="noopener" aria-label="LokalAgent: Agentic AI on GitHub">GitHub ↗</a>
             </li>
             <li>
                 <h3>Claims Copilot: AI Context Engineering</h3>
-                <p>AI copilot for insurance claims handlers, built on context engineering principles. Skill-based routing, regulatory guardrails, streaming inference, and a fully local eval pipeline with Claude-as-judge scoring on adversarial test cases.</p>
+                <p>Helps insurance staff work through claims, within the rules they have to follow. I test it with cases written to trip it up, scored by a second model.</p>
                 <p class="with">Python, Ollama, deepseek-r1, Streamlit, Context Engineering, LLM Evals</p>
                 <a href="https://github.com/sca7r/claims-copilot" target="_blank" rel="noopener" aria-label="Claims Copilot: AI Context Engineering on GitHub">GitHub ↗</a>
             </li>
             <li>
                 <div class="media"><video src="assets/depthtrack-sim.mp4" controls preload="metadata"></video></div>
                 <h3>DepthTrack: 3D Dashcam Perception</h3>
-                <p>Real-time monocular perception pipeline. YOLOv8 detection, Depth Anything V2 depth estimation, ByteTrack tracking, collision-risk scoring, bird's-eye-view rendering, all from a single camera, no LiDAR.</p>
+                <p>One dashcam, no LiDAR. It finds and follows other road users, estimates how far away they are, scores the risk of a collision and draws the scene from above, in real time.</p>
                 <p class="with">Python, PyTorch, YOLOv8, OpenCV, Transformers</p>
                 <a href="https://github.com/sca7r/DepthTrack" target="_blank" rel="noopener" aria-label="DepthTrack: 3D Dashcam Perception on GitHub">GitHub ↗</a>
             </li>
             <li>
                 <div class="media"><img src="assets/6wheel.webp" alt="Six-wheel all-terrain robotic chassis CAD render" loading="lazy"></div>
                 <h3>Six-Wheel All-Terrain Robotic Chassis</h3>
-                <p>Modular six-wheel chassis for off-road mobility and future autonomous use. Full CAD assembly: chassis frame, drivetrain, battery enclosure, motor mounts, wheel modules. Built for lightweight packaging and Design for Manufacturing.</p>
+                <p>A modular off-road chassis, designed in full: frame, drivetrain, battery box, motor mounts and wheel modules. Light, and easy to manufacture.</p>
                 <p class="with">SolidWorks, CAD Assembly, DFM, Drivetrain Design</p>
             </li>
             <li>
                 <div class="media"><img src="assets/ev-challenge-1.webp" alt="Finished electric utility vehicle prototype" loading="lazy"></div>
                 <h3>Electric Utility Vehicle</h3>
-                <p>Design and analysis of a small EV: chassis, steering, suspension, braking, battery packaging. Backed by engineering calculations for steering geometry, braking, suspension, and battery sizing, validated via CAD and FEA.</p>
+                <p>A small electric vehicle, from calculation to prototype: chassis, steering, suspension, brakes and battery, checked with CAD and FEA.</p>
                 <p class="with">SolidWorks, ANSYS, FEA, Suspension Design</p>
             </li>
         </ul>
@@ -199,26 +190,26 @@
             <li>
                 <div class="media"><img src="assets/local-rag-1.jpg" alt="Local RAG assistant answering a question over an uploaded PDF" loading="lazy"></div>
                 <h3>Local RAG for PDFs</h3>
-                <p>Document Q&amp;A with local LLMs, Qdrant vector DB, Docker. ONNX INT8 quantized cross-encoder for 3–4x speedup. Server-Sent Events for real-time streaming.</p>
+                <p>Ask questions about your own PDFs, answered by a model on your own computer. Shrinking the ranking model to 8-bit numbers made it 3 to 4 times faster.</p>
                 <p class="with">Python, FastAPI, Qdrant, Docker, ONNX</p>
                 <a href="https://github.com/sca7r/Local-Embeddings-RAG" target="_blank" rel="noopener" aria-label="Local RAG for PDFs on GitHub">GitHub ↗</a>
             </li>
             <li>
                 <div class="media"><video src="assets/driver-monitor.mp4" controls preload="none"></video></div>
                 <h3>Driver Monitoring System</h3>
-                <p>Real-time CV tracking 478 facial + 21 hand landmarks. Eye Aspect Ratio drowsiness detection. FastAPI dashboard with MJPEG streaming &amp; alerts.</p>
+                <p>Watches the driver’s face and hands through a camera, notices when the eyes stay closed too long and raises an alert on a live dashboard.</p>
                 <p class="with">Python, OpenCV, MediaPipe, FastAPI, Qt</p>
                 <a href="https://github.com/sca7r/hand-and-face-tracking-with-sleep-awake-detection" target="_blank" rel="noopener" aria-label="Driver Monitoring System on GitHub">GitHub ↗</a>
             </li>
             <li>
                 <div class="media"><img src="assets/aakruti-side.webp" alt="Aakruti EV conversion kit chassis, side view" loading="lazy"></div>
                 <h3>Aakruti: Universal EV Conversion Kit</h3>
-                <p>Universal electric powertrain conversion kit for retrofitting existing vehicle platforms. CAD packaging of motor, battery, inverter, transfer case, and VCU with centre-of-gravity and structural layout constraints, plus engineering calculations for drivetrain integration, battery placement, and component selection.</p>
+                <p>A kit that turns existing vehicles electric. I fitted motor, battery, inverter, transfer case and control unit into the vehicle in CAD, and calculated the drivetrain and the centre of gravity.</p>
                 <p class="with">SolidWorks, Powertrain Integration, Component Packaging</p>
             </li>
             <li>
                 <h3>Requirements Tracker: Full-Stack System</h3>
-                <p>Requirements management platform with MoSCoW prioritization, lifecycle workflows, and effort estimation. Built on ASP.NET Core and React with a strongly typed API contract.</p>
+                <p>A web app that keeps a project’s requirements in one place: what matters most, how far along it is and how much work is left.</p>
                 <p class="with">ASP.NET Core, C#, React, TypeScript, PostgreSQL</p>
                 <a href="https://github.com/sca7r/Requirements-Tracker" target="_blank" rel="noopener" aria-label="Requirements Tracker: Full-Stack System on GitHub">GitHub ↗</a>
             </li>
@@ -233,9 +224,9 @@
         <div class="about">
             <img src="assets/harsh-ink.svg" alt="Ink drawing of Harsh, hands on hips on a rock above the forest, an orange sun behind" loading="lazy">
             <div>
-                <p>I'm <strong>Harshawardhan Patil</strong>, but Harsh works just fine (unless I break production, then it's "the new guy"). Recent M.Eng. grad in <strong>Autonomous Driving</strong> from Hochschule Coburg (Grade 1.9, Thesis 1.0 at Daimler Truck AG), with a mechanical engineering backbone and a dangerous obsession with making machines intelligent.</p>
-                <p>From building computer vision defect-detection systems at <strong>Bosch</strong>, to developing zonal E/E architecture tools at <strong>Daimler Truck AG</strong>, to leading an 8-person autonomous driving team building a robot from scratch: I thrive where <strong>hardware meets software meets AI</strong>. Also, I captain football teams and play in a German Kreisliga. Multitasking is kind of my thing.</p>
-                <p>Outside of automotive, I build with <strong>generative &amp; agentic AI</strong> for fun and for keeps: local LLM agents with tool orchestration, RAG pipelines, and eval-driven copilots that get judged on adversarial test cases before they ship, not after.</p>
+                <p>I'm <strong>Harshawardhan Patil</strong>, but Harsh works just fine (unless I break production, then it's "the new guy"). Recent M.Eng. grad in <strong>Autonomous Driving</strong> from Hochschule Coburg (Grade 1.9, Thesis 1.0 at Daimler Truck AG), with a bachelor’s in mechanical engineering before that. I like to build the whole robot: the body, the simulation and the software that drives it.</p>
+                <p>At <strong>Bosch</strong> I taught cameras to spot faulty parts. At <strong>Daimler Truck AG</strong> I wrote a tool that shortens the wiring in electric trucks. At university I led eight people who built a self-driving model car from scratch. I also captain football teams and play in the German Kreisliga.</p>
+                <p>For fun I build <strong>AI assistants</strong> that run on my own computer, and test them with the nastiest questions I can think of.</p>
                 <div class="off">
                     <figure><img src="assets/football.webp" alt="Playing football" loading="lazy"><figcaption>Football, in the Kreisliga</figcaption></figure>
                     <figure><img src="assets/skydiving.webp" alt="Skydiving" loading="lazy"><figcaption>Skydiving</figcaption></figure>
@@ -269,7 +260,7 @@
         const saving = navigator.connection?.saveData;
         async function start() {
             if (light && (saving || navigator.deviceMemory < 4 || matchMedia('(prefers-reduced-motion: reduce)').matches)) throw 'keeping the still image';
-            const { stage } = await import('./robots.js?v=6');
+            const { stage } = await import('./robots.js?v=7');
             const labels = Object.fromEntries([...document.querySelectorAll('[data-robot]')].map(a => [a.dataset.robot, a]));
             const text = hero.querySelector('.copy .muted');                    // the scene gets everything to the right of this
             const s = stage(canvas, Object.keys(labels), { labels, light, shift: () => narrow.matches ? 0 : Math.min((text.getBoundingClientRect().right + 8) / innerWidth / 2, 0.2) });
@@ -297,7 +288,7 @@
             const near = new IntersectionObserver((seen, me) => {
                 if (!seen.some(e => e.isIntersecting)) return;
                 me.disconnect();
-                import('./robots.js?v=6').then(m => m.stroll(lanes)).catch(console.warn);       // no 3D: the lanes stay empty
+                import('./robots.js?v=7').then(m => m.stroll(lanes)).catch(console.warn);       // no 3D: the lanes stay empty
             }, { rootMargin: '600px' });
             for (const l of lanes) near.observe(l);
         }

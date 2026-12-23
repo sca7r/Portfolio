@@ -17,7 +17,7 @@ import { drive, circles, wrap, CAR } from './drive.mjs?v=2';
 import { grass } from './grass.js?v=3';
 import { sky } from './sky.js?v=2';
 import { lora } from './lora.js?v=2';
-import { ARENA, BLOCKS, FIXED, MOVERS } from './layout.mjs?v=4';
+import { ARENA, BLOCKS, FIXED, MOVERS } from './layout.mjs?v=5';
 
 const BASE = new URL('robots/', import.meta.url);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -33,17 +33,19 @@ const prop = (geo, color, pos) => {
 };
 const cyl = (r, h) => new THREE.CylinderGeometry(r, r, h, 40).rotateX(Math.PI / 2);
 
-// Ming is Zing's sister: the same file in her own colours. Mingle is the two of them joined.
-const TWIN = { ming: 'zing', mingle: 'zing' }, MATE = { mingle: 'ming' }, COLOURS = { ming: { navy: '#4a2a6b', teal: '#8a62cf', amber: '#7fd6b5', orange: '#7fd6b5', coral: '#4aa8e0' } };
+// Ming is Zing's sister: the same file in her own colours, with sockets instead of tongues. Mingle is the two of them joined.
+const TWIN = { ming: 'zing', mingle: 'zing' }, MATE = { mingle: 'ming' }, COLOURS = { ming: { navy: '#4a2a6b', teal: '#8a62cf', amber: '#7fd6b5', socket: '#7fd6b5', coral: '#4aa8e0' } };
 
 async function loadRobot(name, solo, bare) {
   const file = TWIN[name] ?? name, paint = COLOURS[name] ?? {};
-  motion ??= fetch(new URL('motion.json?v=3', BASE)).then(r => { if (!r.ok) throw new Error('motion.json ' + r.status); return r.json(); });
+  motion ??= fetch(new URL('motion.json?v=4', BASE)).then(r => { if (!r.ok) throw new Error('motion.json ' + r.status); return r.json(); });
+  const not = { zing: 'socket', ming: 'tongue' }[name] ?? (name === 'mingle' ? 'socket' : null);
   const [{ scene }, { joints, clips }] = await Promise.all([name === 'lora' ? { scene: lora() } : loader.loadAsync(new URL(file + '.glb', BASE).href), motion]);
   // One mesh per link, with its colours baked in: far fewer draw calls. Meshes that are joints themselves stay whole.
   const jointed = new Set(Object.values(joints[file]).map(j => THREE.PropertyBinding.sanitizeNodeName(j.body))), links = new Map();
   scene.updateMatrixWorld(true);
-  scene.traverse(o => { if (o.isMesh) { let k = o; while (k !== scene && !jointed.has(k.name)) k = k.parent; links.set(k, [...links.get(k) ?? [], o]); } });
+  scene.traverse(o => { if (o.isMesh && o.material.name !== not) { let k = o; while (k !== scene && !jointed.has(k.name)) k = k.parent; links.set(k, [...links.get(k) ?? [], o]); } });
+  if (not) { const other = []; scene.traverse(o => { if (o.isMesh && o.material.name === not) other.push(o); }); other.forEach(o => o.removeFromParent()); }
   for (const [link, meshes] of links) {
     const geo = mergeVertices(mergeGeometries(meshes.map(o => {
       const from = toCreasedNormals(o.geometry, 0.55), p = from.attributes.position, n = p.count, c = (paint[o.material.name] ? new THREE.Color(paint[o.material.name]) : o.material.color).toArray(), at = new Float32Array(n * 3), v = new THREE.Vector3();
@@ -120,30 +122,23 @@ function walker(r, g) {
 }
 
 // Zing and Ming balance. The lean is worked out, not recorded: it keeps the centre of mass over the axle, with the masses from Zing's CAD.
-const HUB = 0.05, LEG = 0.37;
+const HUB = 0.0503, LEG = 0.37, LEVEL = -0.115, LOAD = 1.5;                 // LEVEL: the arm angle at which an empty pair of arms is level, lean included
 function balancer(r, load) {
-  const TRACK = 0.1975, BODY = 2.54, ARMS = 0.9646;                            // m and kg
+  const TRACK = 0.1975, PIVOT = 0.1575, BODY = 3.787, ARMS = 1.013;                            // m and kg
   if (load) {
     const box = r.box = prop(new THREE.BoxGeometry(0.14, 0.14, 0.14), '#b98a55', [0.32, 0, 0]);
     box.add(prop(new THREE.BoxGeometry(0.142, 0.03, 0.142), '#e0c79a', [0, 0, 0])); r.scene.getObjectByName('yoke').add(box);      // 14 cm wide: the pads just touch it when open
   }
   r.load = load;
-  // hold: 0 balancing on two wheels, 1 held upright by the other robot. Returns the lean.
-  r.pose = (q, push, roll, spin, hold = 0) => {
-    const out = ARMS * 0.1308 + r.load * 0.32, x = BODY * 0.0021 + out * Math.cos(q), z = BODY * (LEG - 0.146) + (ARMS + r.load) * LEG + out * Math.sin(q);
+  // hold: 0 balancing on two wheels, 1 held upright by the other robot. swivel: 1 turns the wheels along the circle round the middle of the locked pair. Returns the lean.
+  r.pose = (q, push, roll, spin, hold = 0, swivel = 0) => {
+    const out = ARMS * 0.1406 + r.load * 0.32, x = BODY * -0.0014 + out * Math.cos(q), z = BODY * (LEG - 0.154) + (ARMS + r.load) * LEG + out * Math.sin(q);
     const lean = (push - Math.atan2(x, z)) * (1 - hold);
-    r.set('swing', q); r.set('wheel_L', roll - spin * TRACK / HUB - lean); r.set('wheel_R', roll + spin * TRACK / HUB - lean);
+    const turn = Math.atan2(REACH, PIVOT), wide = swivel ? Math.hypot(REACH, PIVOT) + TRACK - PIVOT : TRACK;
+    r.set('swing', q); r.set('steer_L', swivel * turn); r.set('steer_R', -swivel * turn); r.set('wheel_L', roll - spin * wide / HUB - lean); r.set('wheel_R', roll + spin * wide / HUB - lean);
     r.scene.rotation.y = lean; r.scene.position.set(-HUB * Math.sin(lean), 0, HUB * (1 - Math.cos(lean)));       // tips about the axle, not the floor
     return lean;
   };
-}
-// The joint: the last 5 cm of Zing's arms are tongues, of Ming's sockets. Any longer and the arms could not swing through between the legs.
-function joint(r, socket) {
-  const yoke = r.scene.getObjectByName('yoke');
-  for (const y of [-0.094, 0.094]) {
-    if (!socket) { yoke.add(prop(new THREE.BoxGeometry(0.005, 0.026, 0.05), '#f8ab33', [0.33, y, 0])); continue; }
-    yoke.add(prop(new THREE.BoxGeometry(0.052, 0.027, 0.052), '#4aa8e0', [0.358, y, 0]), prop(new THREE.BoxGeometry(0.001, 0.021, 0.04), '#17131f', [0.3845, y, 0]));
-  }
 }
 // One full turn of the arms and back to where they were: up, over, behind, down between the legs. +-190 degrees: the cables don't like more.
 const TURN = 6.4;
@@ -152,7 +147,7 @@ function fullTurn(t, from) {
   return t < 1.6 ? go(from, end, t / 1.6) : t < 4.8 ? go(end, -end, (t - 1.6) / 3.2) : go(-end, from, (t - 4.8) / 1.6);
 }
 
-const REACH = 0.357;                                        // locked: from the middle of the pair to a hip
+const REACH = 0.356;                                        // locked: from the middle of the pair to a hip
 function bigCrate() {
   const crate = prop(new THREE.BoxGeometry(0.46, 0.3, 0.2), '#b98a55', [0, 0, 0]);
   for (const x of [-0.15, 0.15]) crate.add(prop(new THREE.BoxGeometry(0.04, 0.304, 0.204), '#8a6238', [x, 0, 0]));
@@ -161,7 +156,7 @@ function bigCrate() {
 
 // Zing and Ming on their own pages: laps with a box, and a full turn of the arms every 12 seconds.
 function carry(r) {
-  const R = 0.12, at = new THREE.Group(); balancer(r, 1); joint(r, r.name === 'ming'); at.add(r.scene); r.group.add(at); r.roams = 0.46;
+  const R = 0.12, at = new THREE.Group(); balancer(r, LOAD); at.add(r.scene); r.group.add(at); r.roams = 0.46;
   r.tick = () => {
     const t = reduced.matches ? 0 : r.t, way = t * 0.6 + 0.5, turn = t % 12 - 3;
     r.pose(turn > 0 && turn < TURN ? fullTurn(turn, 0.6) : 0.6, Math.sin(t * 2.1) * 0.006, R * way / HUB, way);
@@ -170,19 +165,19 @@ function carry(r) {
 }
 
 // Mingle's page: Zing and Ming drive two laps each with a full turn of the arms, then they lock arms into one body on four legs,
-// take a crate on top, turn on the spot like a tank and part again.
+// take a crate on top, swivel their wheels to turn on the spot, and part again.
 function duo(r, _, mate) {
   const GAP = 0.22, R = 0.2, END = 28, crate = bigCrate();
-  const pair = [r, mate].map(o => { const at = new THREE.Group(), ming = o.name === 'ming'; balancer(o, 1); joint(o, ming); at.add(o.scene); r.group.add(at); return { o, at, s: ming ? 1 : -1 }; });
+  const pair = [r, mate].map(o => { const at = new THREE.Group(), ming = o.name === 'ming'; balancer(o, LOAD); at.add(o.scene); r.group.add(at); return { o, at, s: ming ? 1 : -1 }; });
   r.group.add(crate); r.roams = 0.74;
   const step = (t, from, to) => ease(clamp((t - from) / (to - from), 0, 1));
   r.tick = () => {
-    const t = reduced.matches ? 16.3 : r.t % END, way = 4 * Math.PI * step(t, 0, 11.5), gap = GAP * (1 - step(t, 12, 14) + step(t, 25.5, 27.5));
-    const hold = step(t, 14, 14.8) - step(t, 24.7, 25.5), on = step(t, 14.9, 16.1) - step(t, 23.5, 24.7), yaw = 2 * Math.PI * step(t, 16.5, 23), parcel = 1 - step(t, 11.3, 12) + step(t, 27.3, 28);
+    const t = reduced.matches ? 16 : r.t % END, way = 4 * Math.PI * step(t, 0, 11.5), gap = GAP * (1 - step(t, 12, 14) + step(t, 25.5, 27.5));
+    const hold = step(t, 14, 14.8) - step(t, 24.7, 25.5), on = step(t, 14.9, 16.1) - step(t, 23.5, 24.7), yaw = 2 * Math.PI * step(t, 16.8, 22.9), parcel = 1 - step(t, 11.3, 12) + step(t, 27.3, 28);
     for (const { o, at, s } of pair) {
-      if (o.box) { o.load = parcel; o.box.scale.setScalar(Math.max(parcel, 0.001)); }
-      const level = -0.142 * (1 - hold), turn = t - 4.2;
-      const lean = o.pose(turn > 0 && turn < TURN ? fullTurn(turn, level) : level, Math.sin(r.t * 2.1 + s) * 0.006 * (1 - hold), (R * way - gap) / HUB, yaw + way, hold);
+      if (o.box) { o.load = LOAD * parcel; o.box.scale.setScalar(Math.max(parcel, 0.001)); }
+      const level = LEVEL * (1 - hold), turn = t - 4.2, swivel = step(t, 16.1, 16.7) - step(t, 23, 23.5);
+      const lean = o.pose(turn > 0 && turn < TURN ? fullTurn(turn, level) : level, Math.sin(r.t * 2.1 + s) * 0.006 * (1 - hold), (R * way - gap) / HUB, t < 13 || t > 25 ? way : yaw, hold, swivel);
       const back = LEG * Math.sin(lean), face = way + (s > 0 ? Math.PI : 0);      // the hips follow the path, so the arms line up whatever the lean
       at.rotation.z = face;
       at.position.set(s * (REACH + gap) - s * R * Math.sin(way) - back * Math.cos(face), -s * R * (1 - Math.cos(way)) - back * Math.sin(face), 0);
@@ -196,7 +191,7 @@ const BEHAVIOUR = {
 
   chhaya(r, clip) {
     const play = player(r, clip, true, 0.12);
-    r.tick = () => play(r.t);
+    r.tick = () => { play(r.t); r.scene.position.x = r.scene.position.y = 0; };      // the camera walks along, or the lap leaves the picture
   },
 
   g1(r, clip) {
@@ -316,7 +311,7 @@ const AIM = {
     };
   },
   zing(r) {
-    const ming = r.name === 'ming'; balancer(r, 1); if (ming) joint(r, true);
+    const ming = r.name === 'ming'; balancer(r, LOAD);
     const wait = ming ? 12 : 4;                                // every 16 seconds, one after the other
     let turn = -1, done = -1, q = 0.6, lift = 0.6, push = 0, was = 0, roll = 0, spin = 0;
     r.tick = (dt, s) => {                                     // the box follows the cursor up and down; on the move it goes overhead
@@ -563,9 +558,9 @@ export async function stroll(lanes) {
     const p = (lane.t * v) % span - wide / 2 - 1.9, s = p / v, f = s / T + 1;      // s: seconds since they locked, f: 0 to 1 while they close up
     const hold = step(s, 0, 0.8), on = step(s, 0.9, 2.1), parcel = 1 - step(s, -T - 0.7, -T), turn = s + T + TURN + 0.8;
     for (const n of lane.list) {
-      const r = walkers[n], ming = n === 'ming', level = -0.142 * (1 - hold), face = ming ? Math.PI * step(f, 0.2, 0.62) : 0;
+      const r = walkers[n], ming = n === 'ming', level = LEVEL * (1 - hold), face = ming ? Math.PI * step(f, 0.2, 0.62) : 0;
       const hip = p - REACH + (ming ? 2 * REACH + APART * (1 - step(f, 0, 1)) : 0), down = ming ? step(f, 0.58, 0.8) : step(f, 0.1, 0.6);
-      if (r.box) { r.load = parcel; r.box.scale.setScalar(Math.max(parcel, 0.001)); }
+      if (r.box) { r.load = LOAD * parcel; r.box.scale.setScalar(Math.max(parcel, 0.001)); }
       const moved = hip - (r.hip ?? hip); r.hip = hip; r.roll = (r.roll ?? 0) + moved * Math.cos(face) / HUB;
       const lean = r.pose(turn > 0 && turn < TURN ? fullTurn(turn, UP) : UP + (level - UP) * down, 0, r.roll, face, hold);
       r.group.rotation.z = face; r.group.position.x = hip - LEG * Math.sin(lean) * Math.cos(face); r.group.visible = true;
@@ -574,7 +569,7 @@ export async function stroll(lanes) {
     return lane.list.map(n => walkers[n]);
   }
   // both also walk in the last lane, as themselves
-  const part = r => { r.group.rotation.z = 0; if (r.box) { r.load = 1; r.box.scale.setScalar(1); } };
+  const part = r => { r.group.rotation.z = 0; if (r.box) { r.load = LOAD; r.box.scale.setScalar(1); } };
   function draw(now) {
     raf = 0; const dt = last ? Math.min((now - last) / 1000, 0.1) : 0; last = now; t += dt;
     const taken = new Set(), sharp = Math.min(devicePixelRatio, best);

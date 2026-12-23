@@ -1,5 +1,10 @@
 /* site.css -- shared by index.html and robots/*.html */
 
+@font-face { font-family: 'Archivo'; font-style: normal; font-weight: 600 900; font-stretch: 100%; font-display: swap; src: url(fonts/archivo-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Archivo'; font-style: normal; font-weight: 600 900; font-stretch: 100%; font-display: swap; src: url(fonts/archivo-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Public Sans'; font-style: normal; font-weight: 400 700; font-display: swap; src: url(fonts/public-sans-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Public Sans'; font-style: normal; font-weight: 400 700; font-display: swap; src: url(fonts/public-sans-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
 :root[data-theme="light"] {
     color-scheme: light;
     --bg: oklch(98.2% 0 0);
@@ -180,6 +185,9 @@ dialog video { width: 100%; background: #000; margin-bottom: .8rem; }
 .demo { position: relative; height: clamp(24rem, 46vw, 38rem); display: grid; place-items: center; background: var(--surface); border-radius: 4px; overflow: hidden; }
 .demo iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .demo img { grid-area: 1/1; max-height: 20rem; opacity: .35; }
+.demo img[src$="-demo.webp"] { width: 100%; height: 100%; max-height: none; object-fit: cover; opacity: .9; }
+.demo img[src$="-demo.webp"] + button { align-self: end; margin-bottom: 1.5rem; }
+p + .demo { margin-top: 1rem; }
 .demo button { grid-area: 1/1; z-index: 1; }
 .view img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .view.live img { display: none; }
@@ -229,3 +237,4 @@ dialog video { width: 100%; background: #000; margin-bottom: .8rem; }
     html { scroll-behavior: auto; }
     *, *::before, *::after { transition-duration: .01ms !important; }
 }
+.try { margin-bottom: 2rem; max-width: 46em; }

@@ -4,24 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Zing | Harsh Patil</title>
-    <meta name="description" content="Two wheels, two arms and one job: carrying boxes. The body is designed, the brain is next.">
+    <meta name="description" content="Two wheels, two arms and one job: carrying boxes. In simulation he already finds his own way through a warehouse.">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2216%22 fill=%22%23141414%22/><text x=%2250%22 y=%2268%22 font-family=%22Arial,sans-serif%22 font-weight=%22900%22 font-size=%2255%22 fill=%22%23e0632a%22 text-anchor=%22middle%22>H</text></svg>">
     <meta property="og:title" content="Zing | Harsh Patil">
-    <meta property="og:description" content="Two wheels, two arms and one job: carrying boxes. The body is designed, the brain is next.">
+    <meta property="og:description" content="Two wheels, two arms and one job: carrying boxes. In simulation he already finds his own way through a warehouse.">
     <meta property="og:image" content="https://sca7r.github.io/Portfolio/robots/card-zing.jpg">
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../site.css?v=4">
-    <script>
-        var saved = localStorage.getItem('theme');
-        document.documentElement.dataset.theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-        function toggleTheme() {
-            var d = document.documentElement.dataset;
-            localStorage.setItem('theme', d.theme = d.theme === 'dark' ? 'light' : 'dark');
-        }
-    </script>
+    <link rel="stylesheet" href="../site.css?v=5">
+    <script src="../theme.js"></script>
     <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
     <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "01a2c1a68eeb436b8fc701a3a16f463d"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
@@ -42,48 +32,40 @@
         <div class="robot-head">
             <div>
                 <h1>Zing</h1>
-                <p class="lede">Two wheels, two arms and one job: carrying boxes. The body is designed, the brain is next.</p>
-                <p class="muted">Under development.</p>
+                <p class="lede">Two wheels, two arms and one job: carrying boxes. In simulation he already finds his own way through a warehouse.</p>
+                <div class="actions"><a class="btn main" href="https://sca7r.github.io/mingle/" target="_blank" rel="noopener">Watch them work</a></div>
             </div>
             <div>
                 <div class="view" data-view="zing"><canvas aria-label="3D model of Zing carrying a box" role="img"></canvas><img src="zing.webp" alt=""></div>
             </div>
         </div>
-        <dl class="facts"><div><dt>Status</dt><dd>V1 finished in CAD</dd></div><div><dt>Size</dt><dd>about 70 cm with his arms up, 4.3 kg</dd></div><div><dt>Built to carry</dt><dd>1 kg</dd></div><div><dt>Motors</dt><dd>5</dd></div></dl>
+        <dl class="facts"><div><dt>Size</dt><dd>70 cm, 5.7 kg</dd></div><div><dt>Carries</dt><dd>1.5 kg</dd></div><div><dt>Motors</dt><dd>7, one to steer each wheel</dd></div><div><dt>Where he runs</dt><dd>simulation</dd></div></dl>
         <div class="story">
+            <div id="demo"><h2>Zing at work</h2><div>
+                <p>Six boxes arrive at the door. Zing and his sister share them out and bring each one to its workstation, around the people in the hall.</p><div class="demo"><img src="../assets/zing-demo.webp" alt=""><button type="button" class="btn main" data-src="https://sca7r.github.io/mingle/" data-title="Zing at work">Start the demo</button></div><p class="cap">Or <a href="https://sca7r.github.io/mingle/" target="_blank" rel="noopener">open it full screen</a>.</p></div></div>
             <div><h2>The idea</h2><div>
                 <p>Zing balances on two wheels, squeezes a box between two pads and rolls off with it. He is small, cheap and mostly 3D-printed.</p>
                 <p>I started out wanting one two-legged robot that carries a payload. Then came a better idea: what if there were two, each doing its own job, that join into one big four-wheeled robot when a load needs it? So Zing got a sister, <a href="ming.html">Ming</a>, and together they are <a href="mingle.html">Mingle</a>.</p></div></div>
             <div><h2>Where he helps</h2><div>
-                <p>People still walk miles a day carrying small things from one place to another. Zing is about 44 cm wide and turns on the spot, so he fits where a pallet robot doesn’t.</p><ul><li><strong>Warehouses.</strong> Taking single boxes from the shelf to the packing table, through narrow aisles.</li><li><strong>Hospitals.</strong> Bringing medicine, samples and linen to the ward, so nurses can stay with patients.</li><li><strong>Factories.</strong> Keeping workstations supplied with small parts.</li></ul>
-                <p>V1 is small and carries 1 kg. The CAD model is parametric, so a bigger Zing starts from the same design, with stronger motors for heavier boxes.</p></div></div>
+                <p>People still walk miles a day carrying small things from one place to another. Zing is about 45 cm wide and turns on the spot, so he fits where a pallet robot doesn’t.</p><ul><li><strong>Warehouses.</strong> Taking single boxes from the shelf to the packing table, through narrow aisles.</li><li><strong>Hospitals.</strong> Bringing medicine, samples and linen to the ward, so nurses can stay with patients.</li><li><strong>Factories.</strong> Keeping workstations supplied with small parts.</li></ul></div></div>
             <div><h2>The full turn</h2><div>
-                <p>His arms go all the way round: front, over the top, behind, then down between his own legs and back to the front, box included. Nothing joins his legs except the tube at the hip, so the box swings through like a skipping rope.</p></div></div>
-            <div><h2>What’s done</h2><div>
-                <ul><li><strong>The V1 body.</strong> A parametric FreeCAD model. Change one number and the whole robot rebuilds and checks itself.</li><li><strong>Room to swing.</strong> Checked every 10 degrees, with the pads open, closed and holding a 14 cm box. No collisions, with 1 mm to spare at the tightest spot.</li><li><strong>Lighter arm plates.</strong> Topology optimisation removed the material they didn’t need.</li><li><strong>First balance.</strong> In MuJoCo a classic LQR controller keeps him upright, without a box, through an 80 N shove lasting a tenth of a second.</li></ul>
+                <p>His arms go all the way round: front, over the top, behind, then down between his own legs and back to the front, box included. Nothing joins his legs except the tube at the hip, so the box swings through like a skipping rope.</p>
+                <p>The CAD model checks this every 10 degrees, with the pads open, closed and holding a 14 cm box. The tightest spot has 1 mm to spare.</p></div></div>
+            <div><h2>Finding his way</h2><div>
+                <p>Three depth cameras and a 3D lidar build a map of the hall. When he is switched on again, he works out where on that map he is, then plans a route and drives around people. It runs on ROS 2 with RTAB-Map and Nav2.</p></div></div>
+            <div><h2>Keeping his balance</h2><div>
+                <p>His weight moves every time the arms do. An LQR controller, adjusted for the angle of the arms, keeps him upright while he drives, turns and swings a box, and through an 80 N shove lasting a tenth of a second.</p></div></div>
+            <div><h2>The box that crept</h2><div>
+                <p>In early simulations the box slid 47 mm through his grip on every full swing. The grip was strong enough, so I went looking in the simulator. MuJoCo averages the stiffness of two surfaces that touch, and the soft default of the box undid every setting of the pads. With the pads in charge, it moves 4 mm.</p></div></div>
+            <div><h2>Lighter parts</h2><div>
+                <p>Topology optimisation took away the material his arm plates didn’t need. The whole robot is one parametric FreeCAD model: change a number, and it rebuilds and checks itself.</p>
                 <figure><img src="../assets/zing-plate.png" alt="Outline of the arm plate after optimisation: thin struts around a bearing hole, with the empty pockets marked in red" loading="lazy"><figcaption>An arm plate after optimisation. Black stays, white goes.</figcaption></figure></div></div>
-            <div><h2>What still goes wrong</h2><div>
-                <p>In simulation, the box creeps about 2.4 cm through his grip during a full swing. I’m working out whether that is Zing or the simulator.</p></div></div>
             <div><h2>What’s next</h2><div>
-                <ol><li><strong>Reinforcement learning.</strong> A policy that drives, balances and swings the box at the same time, because its weight moves his balance point all the way round.</li><li><strong>Visual SLAM.</strong> Cameras to build a map and find his place in it, so he can drive to a goal on his own.</li><li><strong>A real body.</strong> Print him, build him and test him.</li><li><strong><a href="mingle.html">Mingle</a>.</strong> Finding Ming and locking arms with her, so the two can carry more than one can.</li></ol></div></div>
+                <ol><li><strong>Reinforcement learning.</strong> One policy that drives, balances and swings the box, and has to beat the controller he has now.</li><li><strong>A real body.</strong> Print him, build him and test him.</li></ol></div></div>
         </div>
         <nav class="next" aria-label="More robots"><a href="../index.html#robots">← All robots</a><a href="ming.html">Next: Ming →</a></nav>
     </main>
-    <script>
-        for (const b of document.querySelectorAll('.demo button')) b.onclick = () => {
-            const f = document.createElement('iframe'); f.src = b.dataset.src; f.title = b.dataset.title; f.allow = 'fullscreen'; b.parentElement.replaceChildren(f); f.focus();
-        };
-    </script>
-    <script type="module">
-        import { stage } from '../robots.js?v=6';
-        for (const view of document.querySelectorAll('[data-view]')) {
-            try {                                             // without WebGL the still image stays
-                const s = stage(view.querySelector('canvas'), [view.dataset.view], { orbit: true });
-                s.ready.then(() => view.classList.add('live'), console.error);
-                if (matchMedia('(prefers-reduced-motion: reduce)').matches) s.setLoose(false);
-            } catch (e) { console.warn(e); }
-        }
-    </script>
+    <script type="module" src="../page.js"></script>
     <footer class="page">© 2026 Harsh Patil. <a href="https://github.com/sca7r/Portfolio/blob/main/LICENSE">All rights reserved</a>. Designed and built in Stuttgart. Zing’s model is drawn from his own CAD.</footer>
 </body>
 </html>

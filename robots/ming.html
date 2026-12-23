@@ -10,18 +10,8 @@
     <meta property="og:description" content="Zing’s sister. She carries her own boxes, and her arms end in sockets that fit his.">
     <meta property="og:image" content="https://sca7r.github.io/Portfolio/robots/card-ming.jpg">
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../site.css?v=4">
-    <script>
-        var saved = localStorage.getItem('theme');
-        document.documentElement.dataset.theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-        function toggleTheme() {
-            var d = document.documentElement.dataset;
-            localStorage.setItem('theme', d.theme = d.theme === 'dark' ? 'light' : 'dark');
-        }
-    </script>
+    <link rel="stylesheet" href="../site.css?v=5">
+    <script src="../theme.js"></script>
     <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
     <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "01a2c1a68eeb436b8fc701a3a16f463d"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
@@ -43,40 +33,29 @@
             <div>
                 <h1>Ming</h1>
                 <p class="lede">Zing’s sister. She carries her own boxes, and her arms end in sockets that fit his.</p>
-                <p class="muted">Under development.</p>
+                <div class="actions"><a class="btn main" href="https://sca7r.github.io/mingle/" target="_blank" rel="noopener">Watch them work</a></div>
             </div>
             <div>
                 <div class="view" data-view="ming"><canvas aria-label="3D model of Ming carrying a box" role="img"></canvas><img src="ming.webp" alt=""></div>
             </div>
         </div>
-        <dl class="facts"><div><dt>Status</dt><dd>V1 finished in CAD</dd></div><div><dt>Size</dt><dd>about 69 cm with her arms up, 4.3 kg</dd></div><div><dt>Built to carry</dt><dd>1 kg</dd></div><div><dt>Motors</dt><dd>5</dd></div></dl>
+        <dl class="facts"><div><dt>Size</dt><dd>70 cm, 5.7 kg</dd></div><div><dt>Carries</dt><dd>1.5 kg</dd></div><div><dt>Motors</dt><dd>7, one to steer each wheel</dd></div><div><dt>Where she runs</dt><dd>simulation</dd></div></dl>
         <div class="story">
             <div><h2>The idea</h2><div>
-                <p>Ming has the same body, wheels and electronics as <a href="zing.html">Zing</a>. She balances on two wheels, holds a box between two pads and does her own rounds. The difference is at the tips of her arms: his end in tongues, hers in matching sockets.</p></div></div>
+                <p>Ming has the same body, wheels, sensors and computer as <a href="zing.html">Zing</a>. She balances on two wheels, holds a box between two pads and does her own rounds. The difference is at the tips of her arms: his end in tongues, hers in matching sockets.</p></div></div>
             <div><h2>Why a sister</h2><div>
                 <p>Two small robots can be in two places at once. When a load is too big for either of them, they find each other, lock arms and become <a href="mingle.html">Mingle</a>.</p></div></div>
-            <div><h2>What’s done</h2><div>
-                <ul><li><strong>The V1 body.</strong> She is built from the same parametric FreeCAD model as Zing, so a fix to one fixes both.</li><li><strong>The sockets.</strong> 3D-printed, with a tapered mouth that forgives 3 mm of misalignment.</li><li><strong>Room to swing.</strong> Her arms also go all the way round, checked every 10 degrees. No collisions.</li><li><strong>Ready for simulation.</strong> Her MuJoCo model comes straight from the CAD.</li></ul></div></div>
+            <div><h2>Working side by side</h2><div>
+                <p>Zing and Ming get one list of boxes and share it out. Both plan routes the same way, so when they met they used to make the same move and block each other. Now they have a right of way: one goes first, the other slows down.</p>
+                <p>You can watch this in the <a href="https://sca7r.github.io/mingle/" target="_blank" rel="noopener">demo</a>.</p></div></div>
+            <div><h2>Her sockets</h2><div>
+                <p>They are 3D-printed, with a tapered mouth that forgives 3 mm of misalignment. She is built from the same parametric FreeCAD model as Zing, so a fix to one fixes both.</p></div></div>
             <div><h2>What’s next</h2><div>
-                <ol><li><strong>Test a socket.</strong> Print one and load it until it bends.</li><li><strong>Learn to drive.</strong> Reinforcement learning, then visual SLAM, the same as Zing.</li><li><strong><a href="mingle.html">Mingle</a>.</strong> Docking with Zing in simulation.</li></ol></div></div>
+                <ol><li><strong>Test a socket.</strong> Print one and load it until it bends.</li><li><strong>Learn to drive.</strong> The same reinforcement learning as Zing. One policy should do for both.</li></ol></div></div>
         </div>
         <nav class="next" aria-label="More robots"><a href="../index.html#robots">← All robots</a><a href="mingle.html">Next: Mingle →</a></nav>
     </main>
-    <script>
-        for (const b of document.querySelectorAll('.demo button')) b.onclick = () => {
-            const f = document.createElement('iframe'); f.src = b.dataset.src; f.title = b.dataset.title; f.allow = 'fullscreen'; b.parentElement.replaceChildren(f); f.focus();
-        };
-    </script>
-    <script type="module">
-        import { stage } from '../robots.js?v=6';
-        for (const view of document.querySelectorAll('[data-view]')) {
-            try {                                             // without WebGL the still image stays
-                const s = stage(view.querySelector('canvas'), [view.dataset.view], { orbit: true });
-                s.ready.then(() => view.classList.add('live'), console.error);
-                if (matchMedia('(prefers-reduced-motion: reduce)').matches) s.setLoose(false);
-            } catch (e) { console.warn(e); }
-        }
-    </script>
+    <script type="module" src="../page.js"></script>
     <footer class="page">© 2026 Harsh Patil. <a href="https://github.com/sca7r/Portfolio/blob/main/LICENSE">All rights reserved</a>. Designed and built in Stuttgart. Ming’s model is based on Zing’s CAD.</footer>
 </body>
 </html>

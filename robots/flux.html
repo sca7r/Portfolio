@@ -10,18 +10,8 @@
     <meta property="og:description" content="A welding robot you don’t have to program. Give it a drawing and say what you want welded.">
     <meta property="og:image" content="https://sca7r.github.io/Portfolio/robots/card-flux.jpg">
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../site.css?v=4">
-    <script>
-        var saved = localStorage.getItem('theme');
-        document.documentElement.dataset.theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-        function toggleTheme() {
-            var d = document.documentElement.dataset;
-            localStorage.setItem('theme', d.theme = d.theme === 'dark' ? 'light' : 'dark');
-        }
-    </script>
+    <link rel="stylesheet" href="../site.css?v=5">
+    <script src="../theme.js"></script>
     <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
     <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "01a2c1a68eeb436b8fc701a3a16f463d"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
@@ -51,7 +41,7 @@
         </div>
         <dl class="facts"><div><dt>Worst weld error, gantry</dt><dd>1.9 mm</dd></div><div><dt>Worst weld error, bench</dt><dd>1.0 mm</dd></div><div><dt>Collisions</dt><dd>none in 57,249 checks</dd></div><div><dt>Where it runs</dt><dd>simulation</dd></div></dl>
         <div class="story">
-            <div id="demo"><h2>Run Flux yourself</h2><div><p>The simulated cell, live in your browser, with the same displays the operator would see.</p><div class="demo"><img src="flux.webp" alt=""><button type="button" class="btn main" data-src="https://sca7r.github.io/flux/" data-title="Run Flux yourself">Start the demo</button></div><p class="cap">Or <a href="https://sca7r.github.io/flux/" target="_blank" rel="noopener">open it full screen</a>. It downloads the simulator first, so give it a moment.</p></div></div>
+            <div id="demo"><h2>Watch Flux weld</h2><div><p>A whole job, from finding the part to the last weld, with the screen the operator would see.</p><div class="demo"><img src="../assets/flux-demo.webp" alt=""><button type="button" class="btn main" data-src="https://sca7r.github.io/flux/" data-title="Watch Flux weld">Start the demo</button></div><p class="cap">Or <a href="https://sca7r.github.io/flux/" target="_blank" rel="noopener">open it full screen</a>. It downloads the simulator first, so give it a moment.</p></div></div>
             <div><h2>The idea</h2><div>
                 <p>Say “weld the tube to the plate all round, it must hold water”. An AI picks the joints, the order and the settings. A checker compares every number with a welding guide and refuses anything outside it. Then you say yes or no.</p>
                 <p>The AI decides what to weld. Ordinary code decides where the torch goes, because that has to be right to about a millimetre every time.</p></div></div>
@@ -66,21 +56,7 @@
         </div>
         <nav class="next" aria-label="More robots"><a href="../index.html#robots">← All robots</a><a href="zing.html">Next: Zing →</a></nav>
     </main>
-    <script>
-        for (const b of document.querySelectorAll('.demo button')) b.onclick = () => {
-            const f = document.createElement('iframe'); f.src = b.dataset.src; f.title = b.dataset.title; f.allow = 'fullscreen'; b.parentElement.replaceChildren(f); f.focus();
-        };
-    </script>
-    <script type="module">
-        import { stage } from '../robots.js?v=6';
-        for (const view of document.querySelectorAll('[data-view]')) {
-            try {                                             // without WebGL the still image stays
-                const s = stage(view.querySelector('canvas'), [view.dataset.view], { orbit: true });
-                s.ready.then(() => view.classList.add('live'), console.error);
-                if (matchMedia('(prefers-reduced-motion: reduce)').matches) s.setLoose(false);
-            } catch (e) { console.warn(e); }
-        }
-    </script>
+    <script type="module" src="../page.js"></script>
     <footer class="page">© 2026 Harsh Patil. <a href="https://github.com/sca7r/Portfolio/blob/main/LICENSE">All rights reserved</a>. Designed and built in Stuttgart. The robot models are drawn from their own CAD.</footer>
 </body>
 </html>

@@ -10,18 +10,8 @@
     <meta property="og:description" content="Kim is a Unitree G1 humanoid with a five-finger hand. He learned two tasks from phone videos of my own right hand.">
     <meta property="og:image" content="https://sca7r.github.io/Portfolio/robots/card-g1.jpg">
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../site.css?v=4">
-    <script>
-        var saved = localStorage.getItem('theme');
-        document.documentElement.dataset.theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-        function toggleTheme() {
-            var d = document.documentElement.dataset;
-            localStorage.setItem('theme', d.theme = d.theme === 'dark' ? 'light' : 'dark');
-        }
-    </script>
+    <link rel="stylesheet" href="../site.css?v=5">
+    <script src="../theme.js"></script>
     <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
     <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "01a2c1a68eeb436b8fc701a3a16f463d"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
@@ -67,21 +57,7 @@
         </div>
         <nav class="next" aria-label="More robots"><a href="../index.html#robots">← All robots</a><a href="chhaya.html">Next: Chhaya humanoid →</a></nav>
     </main>
-    <script>
-        for (const b of document.querySelectorAll('.demo button')) b.onclick = () => {
-            const f = document.createElement('iframe'); f.src = b.dataset.src; f.title = b.dataset.title; f.allow = 'fullscreen'; b.parentElement.replaceChildren(f); f.focus();
-        };
-    </script>
-    <script type="module">
-        import { stage } from '../robots.js?v=6';
-        for (const view of document.querySelectorAll('[data-view]')) {
-            try {                                             // without WebGL the still image stays
-                const s = stage(view.querySelector('canvas'), [view.dataset.view], { orbit: true });
-                s.ready.then(() => view.classList.add('live'), console.error);
-                if (matchMedia('(prefers-reduced-motion: reduce)').matches) s.setLoose(false);
-            } catch (e) { console.warn(e); }
-        }
-    </script>
+    <script type="module" src="../page.js"></script>
     <footer class="page">© 2026 Harsh Patil. <a href="https://github.com/sca7r/Portfolio/blob/main/LICENSE">All rights reserved</a>. Designed and built in Stuttgart. The robot models are drawn from their own CAD.</footer>
 </body>
 </html>
