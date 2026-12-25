@@ -36,11 +36,20 @@ const cyl = (r, h) => new THREE.CylinderGeometry(r, r, h, 40).rotateX(Math.PI / 
 // Ming is Zing's sister: the same file in her own colours, with sockets instead of tongues. Mingle is the two of them joined.
 const TWIN = { ming: 'zing', mingle: 'zing' }, MATE = { mingle: 'ming' }, COLOURS = { ming: { navy: '#4a2a6b', teal: '#8a62cf', amber: '#7fd6b5', socket: '#7fd6b5', coral: '#4aa8e0' } };
 
+// On the robots' own pages: Flux with his table, cart and cable post, and ADAPT in the silver of his picture.
+const RIG = new Set(['gantry', 'bench']), SILVER = { body: '#a4a8ad', plate: '#4a4d52', 'post-0.046': '#d9dbde', 'post0.046': '#d9dbde' };
+// Where the camera stood for each robot's picture: degrees round the robot (0 is straight ahead, + its left) and degrees up. The 3D takes over from there.
+export const SHOT = { adapt: [37, 19], arm: [82, 6], lora: [38, 19], teleop: [-23, 15], g1: [-26, 12], chhaya: [1, 3], gantry: [-21, 9], bench: [-56, 16], zing: [64, 17], ming: [64, 17], mingle: [-26, 13] };
+// The moment of the recording that the picture shows, and how far the camera then steps back for a robot that needs room to move.
+const START = { arm: 18, g1: 8, chhaya: 3, mingle: 16.1 }, BACK = { arm: 1.3, teleop: 1.6, zing: 1.4, ming: 1.4, mingle: 2.2 };
+
 async function loadRobot(name, solo, bare) {
-  const file = TWIN[name] ?? name, paint = COLOURS[name] ?? {};
+  const file = TWIN[name] ?? name, paint = COLOURS[name] ?? (solo && name === 'adapt' ? SILVER : {});
   motion ??= fetch(new URL('motion.json?v=4', BASE)).then(r => { if (!r.ok) throw new Error('motion.json ' + r.status); return r.json(); });
   const not = { zing: 'socket', ming: 'tongue' }[name] ?? (name === 'mingle' ? 'socket' : null);
-  const [{ scene }, { joints, clips }] = await Promise.all([name === 'lora' ? { scene: lora() } : loader.loadAsync(new URL(file + '.glb', BASE).href), motion]);
+  const [{ scene }, { joints, clips }] = await Promise.all([name === 'lora' ? { scene: lora() } : loader.loadAsync(new URL(file + (solo && RIG.has(name) ? '-rig' : '') + '.glb', BASE).href), motion]);
+  // Every file but Zing's holds screen colours where light belongs, which looks pale. Put right here; the home page keeps the look of its still pictures.
+  if (solo && file !== 'zing' && name !== 'lora' && name !== 'teleop') new Set(scene.getObjectsByProperty('isMesh', true).map(o => o.material)).forEach(m => m.color.lerp(m.color.clone().convertSRGBToLinear(), 0.8));
   // One mesh per link, with its colours baked in: far fewer draw calls. Meshes that are joints themselves stay whole.
   const jointed = new Set(Object.values(joints[file]).map(j => THREE.PropertyBinding.sanitizeNodeName(j.body))), links = new Map();
   scene.updateMatrixWorld(true);
@@ -71,7 +80,7 @@ async function loadRobot(name, solo, bare) {
     if (j.slide) j.node.position.copy(j.axis).multiplyScalar(v).applyQuaternion(j.q0).add(j.p0);
     else j.node.quaternion.copy(j.q0).multiply(q.setFromAxisAngle(j.axis, v));
   };
-  const robot = { name, group, scene, set, t: 0, tick() {} };
+  const robot = { name, group, scene, set, solo, t: solo && START[name] || 0, tick() {} };
   if (bare) return robot;                                     // someone else moves this one
   if (solo && BEHAVIOUR[name]) BEHAVIOUR[name](robot, clips[name], MATE[name] ? await loadRobot(MATE[name], false, true) : null);
   else if (clips[name + 'gait']) walker(robot, clips[name + 'gait']);
@@ -268,12 +277,12 @@ function follower(node, limit, rate = 5) {
 }
 // Flux looks with its torch, which sits 45 degrees below the wrist. The elbow swings the forearm towards the cursor, the shoulder
 // leans the other way (so the bench arm stays inside its 0.5 m in layout.mjs), the wrist does the rest. Worked out in the arm's own frame, so it also holds for the gantry arm, which hangs upside down. J2-J4 pitch up.
-const fluxAim = (r, slides) => {
+const fluxAim = (r, slides, low = 0.9) => {
   const base = r.scene.getObjectByName('arm_base'), aim = follower(base, 2.6, 10), at = slides.map(() => 0), v = new THREE.Vector3(); let up = 0;
   r.tick = (dt, s) => {
     if (s.point) {
       base.worldToLocal(v.copy(s.point));
-      up += (clamp(Math.atan2(v.z - 0.3, Math.hypot(v.x, v.y) - 0.4), -0.8, 0.9) - up) * (1 - Math.exp(-10 * dt));   // seen from the torch
+      up += (clamp(Math.atan2(v.z - 0.3, Math.hypot(v.x, v.y) - 0.4), -0.8, low) - up) * (1 - Math.exp(-10 * dt));   // seen from the torch
     }
     const lift = clamp(up / 0.35, -1, 1), upper = 1.55 - 0.25 * lift, fore = 0.25 + 0.65 * lift, torch = up + Math.PI / 4;
     r.set('J1', aim(dt, s.point)); r.set('J2', upper); r.set('J3', fore - upper); r.set('J4', torch - fore);
@@ -327,10 +336,10 @@ const AIM = {
     };
   },
   bench(r) {
-    r.scene.position.set(0, 0.18, -1.17);                       // bolted to the floor instead of its bench
+    if (!r.solo) r.scene.position.set(0, 0.18, -1.17);          // on the home page: bolted to the floor instead of its bench
     fluxAim(r, []);
   },
-  gantry(r) { fluxAim(r, [['slide_x', 'x', 0.4], ['slide_y', 'y', -0.12]]); },
+  gantry(r) { fluxAim(r, [['slide_x', 'x', 0.4], ['slide_y', 'y', -0.12]], r.solo ? 0 : 0.9); },          // his own page has the table: stay above it
 };
 AIM.lora = AIM.adapt; AIM.ming = AIM.zing;
 
@@ -371,7 +380,12 @@ export function stage(canvas, names, { labels = {}, orbit = false, light = false
     };
     lamps(); new MutationObserver(lamps).observe(document.documentElement, { attributeFilter: ['data-theme'] });
   }
-  let controls, hover = null, visible = true, raf = 0, last = 0, drawn;
+  if (solo) {                                                 // the light of the pictures: softer from all round, the key light over the camera's left shoulder
+    const a = THREE.MathUtils.degToRad(SHOT[names[0]][0] - 50);
+    air.intensity = 2.2; air.groundColor.set('#8d9199'); sun.color.set('#ffffff'); sun.intensity = 2.5; sun.position.set(3.6 * Math.cos(a), 3.6 * Math.sin(a), 5.4); sun.shadow.radius = 5;
+    rim.intensity = 0.9; rim.position.set(-3 * Math.cos(a), -3 * Math.sin(a), 2.5); floor.material.opacity = 0.12;
+  }
+  let controls, pull, hover = null, visible = true, raf = 0, last = 0, drawn;
   const bounds = new THREE.Box3();
 
   function frame() {
@@ -381,16 +395,37 @@ export function stage(canvas, names, { labels = {}, orbit = false, light = false
     camera.aspect = w / h;
     camera.clearViewOffset();
     if (!controls) {
-      let half = 1.06, wide = 1.72;
-      if (solo) { const s = bounds.getSize(new THREE.Vector3()); bounds.getCenter(target); half = s.z * 0.64; wide = Math.max(s.x, s.y) * (AIM[names[0]] === AIM.adapt ? 0.5 : 0.8); }
-      else target.set(0, 0.12, 0.74);
-      const room = 1 - 2 * Math.abs(shift()), tan = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
-      const dist = Math.max(half / tan, wide / (tan * camera.aspect * Math.max(room, 0.3))) + (solo ? bounds.getSize(new THREE.Vector3()).x / 2 : 1);
-      camera.position.copy(target).add(new THREE.Vector3(1, solo ? -0.42 : 0, solo ? 0.3 : 0.2).normalize().multiplyScalar(dist));
-      camera.lookAt(target);
+      if (solo) { if (robots[0]) shoot(); }
+      else {
+        target.set(0, 0.12, 0.74);
+        const room = 1 - 2 * Math.abs(shift()), tan = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+        camera.position.copy(target).add(new THREE.Vector3(1, 0, 0.2).normalize().multiplyScalar(Math.max(1.06 / tan, 1.72 / (tan * camera.aspect * Math.max(room, 0.3))) + 1));
+        camera.lookAt(target);
+      }
     }
     if (shift()) camera.setViewOffset(w, h, -shift() * w, 0, w, h);
     camera.updateProjectionMatrix();
+  }
+
+  // A robot's own page: the camera stands where it stood for the still picture and the robot fills the canvas as much as the picture does (92%, see .view img).
+  // A robot that needs more room than that (BACK) gets it a moment later: the camera steps back.
+  function shoot() {
+    const [round, up] = SHOT[names[0]].map(THREE.MathUtils.degToRad), dir = new THREE.Vector3(Math.cos(round) * Math.cos(up), Math.sin(round) * Math.cos(up), Math.sin(up));
+    const tan = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)), dots = [], p = new THREE.Vector3(), X = new THREE.Vector3(), Y = new THREE.Vector3();
+    for (const r of robots) r.group.traverse(o => { const a = o.isMesh && o.getWorldScale(p).x > 0.01 && o.geometry.attributes.position; for (let i = 0; a && i < a.count; i += a.count < 500 ? 1 : 5) dots.push(new THREE.Vector3().fromBufferAttribute(a, i).applyMatrix4(o.matrixWorld)); });
+    camera.updateProjectionMatrix(); new THREE.Box3().setFromPoints(dots).getCenter(target);
+    let far = 5;
+    for (let i = 0; i < 8; i++) {
+      camera.position.copy(target).addScaledVector(dir, far); camera.lookAt(target); camera.updateMatrixWorld(); camera.matrixWorld.extractBasis(X, Y, p);
+      let l = Infinity, r = -Infinity, b = Infinity, t = -Infinity;
+      for (const d of dots) { p.copy(d).project(camera); l = Math.min(l, p.x); r = Math.max(r, p.x); b = Math.min(b, p.y); t = Math.max(t, p.y); }
+      target.addScaledVector(X, (l + r) / 2 * far * tan * camera.aspect).addScaledVector(Y, (b + t) / 2 * far * tan);
+      far *= Math.max(r - l, t - b) / 2 / 0.92;
+    }
+    camera.position.copy(target).addScaledVector(dir, far); camera.lookAt(target);
+    const back = BACK[names[0]]; if (!back || reduced.matches) return;
+    const to = robots[0].roams ? bounds.getCenter(new THREE.Vector3()) : target.clone();
+    pull = { f: -0.3, a: camera.position.clone(), b: to.clone().addScaledVector(dir, far * back), from: target.clone(), to };
   }
 
   // how far the circle swept by a robot's arms is from everyone else
@@ -440,6 +475,9 @@ export function stage(canvas, names, { labels = {}, orbit = false, light = false
     }
     heaven?.tick(dt);
     meadow?.tick(dt, robots.filter(r => r.body).flatMap(r => circles(r.body)));
+    if (pull && controls) {
+      const f = ease(clamp(pull.f += dt / 2, 0, 1)); camera.position.lerpVectors(pull.a, pull.b, f); controls.target.lerpVectors(pull.from, pull.to, f); if (f === 1) pull = null;
+    }
     controls?.update();
     renderer.shadowMap.needsUpdate = frames % 2 === 1;
     renderer.render(scene, camera); drawn?.();
@@ -521,6 +559,7 @@ export function stage(canvas, names, { labels = {}, orbit = false, light = false
     if (orbit) {
       controls = new OrbitControls(camera, canvas);
       controls.target.copy(target); controls.enableDamping = true; controls.enablePan = false; controls.enableZoom = false;
+      controls.addEventListener('start', () => { pull = null; });      // the visitor takes over
       controls.maxPolarAngle = Math.PI * 0.495; canvas.style.touchAction = 'pan-y';
     }
     request();

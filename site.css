@@ -180,7 +180,8 @@ dialog video { width: 100%; background: #000; margin-bottom: .8rem; }
 .robot-head h1 { font-size: clamp(2.6rem, 6vw, 4.8rem); font-weight: 900; letter-spacing: -.035em; margin-bottom: 1.1rem; }
 .robot-head .lede { font-size: 1.2rem; line-height: 1.5; margin-bottom: 1.6rem; }
 .view { position: relative; height: min(72svh, 700px); min-height: 320px; }
-.view canvas { width: 100%; height: 100%; display: block; cursor: grab; }
+.view canvas { width: 100%; height: 100%; display: block; cursor: grab; opacity: 0; transition: opacity .5s; }
+.view.live canvas { opacity: 1; }
 .view canvas:active { cursor: grabbing; }
 .demo { position: relative; height: clamp(24rem, 46vw, 38rem); display: grid; place-items: center; background: var(--surface); border-radius: 4px; overflow: hidden; }
 .demo iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
@@ -189,8 +190,8 @@ dialog video { width: 100%; background: #000; margin-bottom: .8rem; }
 .demo img[src$="-demo.webp"] + button { align-self: end; margin-bottom: 1.5rem; }
 p + .demo { margin-top: 1rem; }
 .demo button { grid-area: 1/1; z-index: 1; }
-.view img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
-.view.live img { display: none; }
+.view img { position: absolute; inset: 4% 0; width: 100%; height: 92%; object-fit: contain; pointer-events: none; transition: opacity .4s .25s; }     /* robots.js fills the canvas just as much */
+.view.live img { opacity: 0; }
 .view + .cap { margin-bottom: 1.2rem; }
 .view + .cap, figure .cap, figcaption { font-size: .9rem; color: var(--ink2); }
 .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1.2rem 2rem; padding-block: 1.6rem; border-block: 1px solid var(--line); }
